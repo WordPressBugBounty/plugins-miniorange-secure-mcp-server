@@ -20,6 +20,7 @@ use MoSMCP\Abilities\Packs\Theming\Blocktheme\Pattern_Usage;
 use MoSMCP\Abilities\Packs\Theming\Customize\Customizer_Bridge;
 use MoSMCP\Abilities\Packs\Theming\Customize\Site_Css;
 use MoSMCP\Abilities\Packs\Theming\Customize\Theme_Settings;
+use MoSMCP\Abilities\Packs\Theming\File_Write_Bridge;
 use MoSMCP\Abilities\Packs\Theming\Identity\Site_Identity;
 use MoSMCP\Abilities\Packs\Theming\Theme_Support;
 
@@ -418,14 +419,21 @@ class Theme_Publisher {
 	 * @return string[] Relative paths.
 	 */
 	private static function unwritable_targets( array $draft ) {
-		$live = Theme_Support::live_dir();
-		$bad  = array();
+		$live   = Theme_Support::live_dir();
+		$bad    = array();
+		$probes = array();
 
 		foreach ( array_keys( (array) $draft['files']['touched'] ) as $relative ) {
 			$probe = Theme_Support::nearest_existing( $live . '/' . $relative );
 			if ( ! wp_is_writable( $probe ) ) {
-				$bad[] = $relative;
+				$bad[]    = $relative;
+				$probes[] = $probe;
 			}
+		}
+
+		// Where this request may not write at all, the request that would write is asked instead.
+		if ( ! empty( $bad ) && File_Write_Bridge::writable( $probes ) ) {
+			return array();
 		}
 
 		return $bad;
@@ -1066,6 +1074,9 @@ class Theme_Publisher {
 	 */
 	public static function rollback( array $backup ) {
 		$ok = true;
+
+		// Where writes go through File_Write_Bridge, undoing must be tried even if its last call failed.
+		File_Write_Bridge::retry_after_failure();
 
 		if ( ! empty( $backup['files'] ) ) {
 			$live = untrailingslashit( wp_normalize_path( wp_get_theme( (string) $backup['stylesheet'] )->get_stylesheet_directory() ) );

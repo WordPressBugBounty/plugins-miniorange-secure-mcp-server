@@ -712,11 +712,43 @@ class Theme_Support {
 	/**
 	 * Writes a file, creating parent directories as needed.
 	 *
+	 * Written directly whenever the server allows it. Only when that fails on a
+	 * host that does not let this request write PHP files is it finished in a
+	 * signed-in request to the site's own wp-admin (see File_Write_Bridge).
+	 *
 	 * @param string $path    Absolute path.
 	 * @param string $content Content.
 	 * @return true|WP_Error
 	 */
 	public static function write_file( $path, $content ) {
+		$written = self::write_file_direct( $path, $content );
+		if ( is_wp_error( $written ) && 'mosmcp_theme_write_failed' === $written->get_error_code() ) {
+			$written = self::bridged(
+				array(
+					'op'      => 'write',
+					'path'    => (string) $path,
+					// phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- So the database stores binary files byte for byte; it is file content, not code.
+					'content' => base64_encode( (string) $content ),
+				),
+				$written
+			);
+		}
+
+		if ( true === $written && 'php' === self::extension( $path ) ) {
+			wp_opcache_invalidate( $path, true );
+		}
+
+		return $written;
+	}
+
+	/**
+	 * Writes a file in this request.
+	 *
+	 * @param string $path    Absolute path.
+	 * @param string $content Content.
+	 * @return true|WP_Error
+	 */
+	private static function write_file_direct( $path, $content ) {
 		$fs = self::fs();
 		if ( is_wp_error( $fs ) ) {
 			return $fs;
@@ -748,20 +780,36 @@ class Theme_Support {
 			}
 		}
 
-		if ( 'php' === self::extension( $path ) ) {
-			wp_opcache_invalidate( $path, true );
-		}
-
 		return true;
 	}
 
 	/**
-	 * Deletes a file or a directory tree.
+	 * Deletes a file or a directory tree, directly or, where this request may not
+	 * write, through File_Write_Bridge.
 	 *
 	 * @param string $path Absolute path.
 	 * @return bool
 	 */
 	public static function delete_path( $path ) {
+		if ( self::delete_path_direct( $path ) ) {
+			return true;
+		}
+
+		return File_Write_Bridge::run(
+			array(
+				'op'   => 'delete',
+				'path' => (string) $path,
+			)
+		);
+	}
+
+	/**
+	 * Deletes a file or a directory tree in this request.
+	 *
+	 * @param string $path Absolute path.
+	 * @return bool
+	 */
+	private static function delete_path_direct( $path ) {
 		$fs = self::fs();
 		if ( is_wp_error( $fs ) || ! file_exists( $path ) ) {
 			return ! file_exists( $path );
@@ -771,13 +819,37 @@ class Theme_Support {
 	}
 
 	/**
-	 * Copies a directory tree, skipping tooling folders.
+	 * Copies a directory tree, skipping tooling folders, directly or, where this
+	 * request may not write, through File_Write_Bridge.
 	 *
 	 * @param string $source      Absolute source directory.
 	 * @param string $destination Absolute destination directory.
 	 * @return true|WP_Error
 	 */
 	public static function copy_tree( $source, $destination ) {
+		$copied = self::copy_tree_direct( $source, $destination );
+		if ( is_wp_error( $copied ) && 'mosmcp_theme_write_failed' === $copied->get_error_code() ) {
+			return self::bridged(
+				array(
+					'op'          => 'copy_tree',
+					'source'      => (string) $source,
+					'destination' => (string) $destination,
+				),
+				$copied
+			);
+		}
+
+		return $copied;
+	}
+
+	/**
+	 * Copies a directory tree in this request.
+	 *
+	 * @param string $source      Absolute source directory.
+	 * @param string $destination Absolute destination directory.
+	 * @return true|WP_Error
+	 */
+	private static function copy_tree_direct( $source, $destination ) {
 		$fs = self::fs();
 		if ( is_wp_error( $fs ) ) {
 			return $fs;
@@ -874,13 +946,30 @@ class Theme_Support {
 	 * @return void
 	 */
 	public static function protect_dir( $dir ) {
+		if ( ! self::protect_dir_direct( $dir ) ) {
+			File_Write_Bridge::run(
+				array(
+					'op'  => 'protect_dir',
+					'dir' => (string) $dir,
+				)
+			);
+		}
+	}
+
+	/**
+	 * Writes the protective files in this request.
+	 *
+	 * @param string $dir Absolute directory.
+	 * @return bool Whether both files are in place.
+	 */
+	private static function protect_dir_direct( $dir ) {
 		if ( ! is_dir( $dir ) ) {
 			wp_mkdir_p( $dir );
 		}
 
 		$htaccess = $dir . '/.htaccess';
 		if ( ! file_exists( $htaccess ) ) {
-			self::write_file(
+			self::write_file_direct(
 				$htaccess,
 				"# Written by the theme abilities. PHP here is never requested directly.\n<FilesMatch \"\\.(php|phtml|phar)$\">\n\tRequire all denied\n</FilesMatch>\nOptions -Indexes\n"
 			);
@@ -888,8 +977,10 @@ class Theme_Support {
 
 		$index = $dir . '/index.php';
 		if ( ! file_exists( $index ) ) {
-			self::write_file( $index, "<?php\n// Silence is golden.\n" );
+			self::write_file_direct( $index, "<?php\n// Silence is golden.\n" );
 		}
+
+		return file_exists( $htaccess ) && file_exists( $index );
 	}
 
 	/*
@@ -960,7 +1051,7 @@ class Theme_Support {
 			'is_block_theme'    => self::is_block_theme(),
 			'is_child_theme'    => self::stylesheet() !== self::template(),
 			'filesystem_method' => (string) $method,
-			'files_writable'    => ( 'direct' === $method ) && wp_is_writable( $live ),
+			'files_writable'    => ( 'direct' === $method ) && ( wp_is_writable( $live ) || File_Write_Bridge::known_to_work() ),
 			'file_editing'      => ! ( $blocked instanceof WP_Error ),
 			'file_editing_note' => $blocked instanceof WP_Error ? $blocked->get_error_message() : '',
 			'loopback_ok'       => true === $loopback,
@@ -1036,6 +1127,39 @@ class Theme_Support {
 				'path' => $relative,
 				'line' => (int) $line,
 			)
+		);
+	}
+
+	/**
+	 * Retries a failed write through File_Write_Bridge.
+	 *
+	 * @param array<string, string> $job   The operation.
+	 * @param WP_Error              $error The direct write's refusal.
+	 * @return true|WP_Error True when the bridge completed it; otherwise the
+	 *                       refusal, explained further only when this host blocks
+	 *                       PHP writes and the site could not reach its own wp-admin.
+	 */
+	private static function bridged( array $job, WP_Error $error ) {
+		if ( File_Write_Bridge::run( $job ) ) {
+			return true;
+		}
+		// A loopback that answered but could not write either changes nothing: the refusal stays as it was.
+		if ( ! File_Write_Bridge::unreachable() ) {
+			return $error;
+		}
+
+		$why = File_Write_Bridge::failure();
+		return Site_Support::error(
+			'mosmcp_theme_write_failed',
+			sprintf(
+				/* translators: 1: the original refusal, 2: why the second attempt failed. */
+				__( '%1$s This server does not let requests from AI apps write PHP files (some managed hosts allow it only for a person signed in to wp-admin), and the change could not be finished through a signed-in request to the site\'s own wp-admin either: %2$s. Templates, template parts, global styles, Additional CSS and Customizer settings still work, because they are stored in the database.', 'mosmcp-abilities' ),
+				$error->get_error_message(),
+				'' !== $why ? $why : __( 'no reason was given', 'mosmcp-abilities' )
+			),
+			Site_Support::CAUSE_HOST_ENVIRONMENT,
+			false,
+			array( 'host_blocks_php_writes' => true )
 		);
 	}
 

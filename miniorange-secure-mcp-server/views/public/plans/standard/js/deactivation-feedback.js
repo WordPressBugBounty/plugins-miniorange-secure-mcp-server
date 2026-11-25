@@ -60,6 +60,7 @@
 	}
 
 	function openModal() {
+		setReasonInvalid( false );
 		$( 'mosmcp-df-overlay' ).classList.add( 'mosmcp-df-open' );
 		var first = document.querySelector( 'input[name="mosmcp-df-reason"]' );
 		if ( first ) {
@@ -80,6 +81,40 @@
 	function selectedReason() {
 		var checked = document.querySelector( 'input[name="mosmcp-df-reason"]:checked' );
 		return checked ? checked.value : '';
+	}
+
+	// The focused control is a radio, and a radiogroup's aria-invalid is not
+	// announced on its radios, so the flag has to sit on each radio too.
+	function setReasonInvalid( invalid ) {
+		var group = document.querySelector( '.mosmcp-df-options' );
+		var error = $( 'mosmcp-df-reason-error' );
+		var radios = document.querySelectorAll( 'input[name="mosmcp-df-reason"]' );
+
+		if ( group ) {
+			if ( invalid ) {
+				group.setAttribute( 'aria-invalid', 'true' );
+			} else {
+				group.removeAttribute( 'aria-invalid' );
+			}
+		}
+
+		Array.prototype.forEach.call( radios, function ( radio ) {
+			if ( invalid ) {
+				radio.setAttribute( 'aria-invalid', 'true' );
+				radio.setAttribute( 'aria-describedby', 'mosmcp-df-reason-error' );
+			} else {
+				radio.removeAttribute( 'aria-invalid' );
+				radio.removeAttribute( 'aria-describedby' );
+			}
+		} );
+
+		if ( error ) {
+			if ( invalid ) {
+				error.removeAttribute( 'hidden' );
+			} else {
+				error.setAttribute( 'hidden', '' );
+			}
+		}
 	}
 
 	function greet() {
@@ -332,6 +367,7 @@
 			document.querySelectorAll( 'input[name="mosmcp-df-reason"]' ),
 			function ( radio ) {
 				radio.addEventListener( 'change', function () {
+					setReasonInvalid( false );
 					syncFollowup();
 					renderResponse();
 				} );
@@ -341,6 +377,11 @@
 		$( 'mosmcp-df-submit' ).addEventListener( 'click', function () {
 			var reason = selectedReason();
 			if ( ! reason ) {
+				setReasonInvalid( true );
+				var first = document.querySelector( 'input[name="mosmcp-df-reason"]' );
+				if ( first ) {
+					first.focus();
+				}
 				return;
 			}
 

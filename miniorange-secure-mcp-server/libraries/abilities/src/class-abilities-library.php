@@ -26,6 +26,7 @@ use MoSMCP\Abilities\Packs\Rankmath\Rankmath_Loader;
 use MoSMCP\Abilities\Packs\Theming\Customize\Customizer_Bridge;
 use MoSMCP\Abilities\Packs\Theming\Display_Check;
 use MoSMCP\Abilities\Packs\Theming\Draft\Theme_Preview;
+use MoSMCP\Abilities\Packs\Theming\File_Write_Bridge;
 use MoSMCP\Abilities\Support\Cache_Purger;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -104,6 +105,9 @@ class Abilities_Library {
 
 			// Theme settings run the Customizer in a loopback to wp-admin; this answers it.
 			Customizer_Bridge::boot();
+
+			// Where a host refuses PHP writes to API requests, theme file writes finish in a loopback to wp-admin.
+			File_Write_Bridge::boot();
 
 			// Astra keeps most of its Customizer settings in JavaScript; this hands them to theme settings.
 			Astra_Customizer_Adapter::boot();

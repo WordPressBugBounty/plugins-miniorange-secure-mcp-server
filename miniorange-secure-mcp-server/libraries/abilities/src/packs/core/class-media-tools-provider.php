@@ -9,9 +9,12 @@
 namespace MoSMCP\Abilities\Packs\Core;
 
 use MoSMCP\Abilities\Packs\Core\Support\Image_Edits;
+use MoSMCP\Abilities\Packs\Core\Support\Media_Batch;
 use MoSMCP\Abilities\Packs\Core\Support\Upload_Requests;
 use MoSMCP\Abilities\Packs\Site\Site_Support;
+use MoSMCP\Abilities\Support\Pagination;
 use WP_Error;
+use WP_Query;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -154,45 +157,12 @@ class Media_Tools_Provider {
 		}
 
 		Image_Edits::load();
-		$force  = ! empty( $input['force'] );
-		$batch  = isset( $input['batch'] ) ? max( 1, min( 50, (int) $input['batch'] ) ) : 10;
-		$cursor = isset( $input['cursor'] ) ? max( 0, (int) $input['cursor'] ) : 0;
-		$only   = isset( $input['ids'] ) && is_array( $input['ids'] ) ? array_values( array_filter( array_map( 'absint', $input['ids'] ) ) ) : array();
-
-		global $wpdb;
-		$types = array( 'image/jpeg', 'image/png', 'image/gif', 'image/webp', 'image/avif', 'image/heic' );
-		if ( ! empty( $only ) ) {
-			// A short list given by ID is filtered here rather than in SQL.
-			sort( $only );
-			$todo      = array_values(
-				array_filter(
-					$only,
-					static function ( $id ) use ( $cursor, $types ) {
-						return $id > $cursor && in_array( get_post_mime_type( $id ), $types, true );
-					}
-				)
-			);
-			$ids       = array_slice( $todo, 0, $batch );
-			$remaining = count( $todo );
-		} else {
-			// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Keyset paging by ID over attachments, which WP_Query cannot express; every value is a placeholder.
-			$ids       = $wpdb->get_col(
-				$wpdb->prepare(
-					"SELECT ID FROM {$wpdb->posts} WHERE post_type = 'attachment' AND post_mime_type IN (" . implode( ', ', array_fill( 0, count( $types ), '%s' ) ) . ') AND ID > %d ORDER BY ID ASC LIMIT %d',
-					array_merge( $types, array( $cursor, $batch ) )
-				)
-			);
-			$remaining = (int) $wpdb->get_var(
-				$wpdb->prepare(
-					"SELECT COUNT(*) FROM {$wpdb->posts} WHERE post_type = 'attachment' AND post_mime_type IN (" . implode( ', ', array_fill( 0, count( $types ), '%s' ) ) . ') AND ID > %d',
-					array_merge( $types, array( $cursor ) )
-				)
-			);
-			// phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-		}
+		$force = ! empty( $input['force'] );
+		$read  = Media_Batch::read( $input, 10, 50 );
+		$page  = Media_Batch::next( Media_Batch::IMAGE_TYPES, $read['only'], $read['cursor'], $read['batch'] );
 
 		$done = array();
-		foreach ( $ids as $id ) {
+		foreach ( $page['ids'] as $id ) {
 			$id    = (int) $id;
 			$entry = array(
 				'id'      => $id,
@@ -227,8 +197,7 @@ class Media_Tools_Provider {
 			$done[] = $entry;
 		}
 
-		$next  = empty( $ids ) ? 0 : (int) end( $ids );
-		$left  = max( 0, $remaining - count( $ids ) );
+		$left  = $page['left'];
 		$notes = array();
 		if ( $left > 0 ) {
 			/* translators: %d: number of images left. */
@@ -242,9 +211,144 @@ class Media_Tools_Provider {
 
 		return array(
 			'processed'   => $done,
-			'next_cursor' => $left > 0 ? $next : 0,
+			'next_cursor' => $page['next_cursor'],
 			'remaining'   => $left,
-			'done'        => 0 === $left,
+			'done'        => $page['done'],
+			'notes'       => $notes,
+		);
+	}
+
+	/**
+	 * Lists images with no alt text.
+	 *
+	 * @param array<string, mixed> $input Input.
+	 * @return array<string, mixed>
+	 */
+	public static function list_missing_alt( $input = array() ) {
+		$input    = is_array( $input ) ? $input : array();
+		$per_page = isset( $input['per_page'] ) ? max( 1, min( Pagination::MAX_PER_PAGE, absint( $input['per_page'] ) ) ) : 20;
+		$offset   = isset( $input['offset'] ) ? absint( $input['offset'] ) : 0;
+
+		$query = new WP_Query(
+			array(
+				'post_type'      => 'attachment',
+				'post_status'    => 'inherit',
+				'post_mime_type' => 'image',
+				'posts_per_page' => $per_page,
+				'offset'         => $offset,
+				'orderby'        => 'date',
+				'order'          => 'DESC',
+				// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Alt text lives only in post meta; paged.
+				'meta_query'     => array(
+					'relation' => 'OR',
+					array(
+						'key'     => '_wp_attachment_image_alt',
+						'compare' => 'NOT EXISTS',
+					),
+					array(
+						'key'   => '_wp_attachment_image_alt',
+						'value' => '',
+					),
+				),
+			)
+		);
+
+		$items = array();
+		foreach ( $query->posts as $att ) {
+			$parent  = $att->post_parent ? get_post( $att->post_parent ) : null;
+			$items[] = array(
+				'id'                => (int) $att->ID,
+				'title'             => (string) get_the_title( $att ),
+				'filename'          => wp_basename( (string) get_attached_file( $att->ID ) ),
+				'caption'           => (string) $att->post_excerpt,
+				'url'               => (string) wp_get_attachment_url( $att->ID ),
+				'attached_to_id'    => (int) $att->post_parent,
+				'attached_to_title' => $parent ? (string) get_the_title( $parent ) : '',
+				'edit_url'          => (string) get_edit_post_link( $att->ID, 'raw' ),
+			);
+		}
+
+		$total = (int) $query->found_posts;
+		$notes = array();
+		if ( 0 === $total ) {
+			$notes[] = __( 'Every image has alt text.', 'mosmcp-abilities' );
+		} else {
+			$notes[] = __( 'Write alt text that says what the image shows and why it is there, using its title, caption and the page it is attached to. Set it with mosmcp/media-update-alt-text, or for many images at once with mosmcp/media-bulk-update-alt-text where available. Purely decorative images can keep an empty alt text.', 'mosmcp-abilities' );
+		}
+
+		return array(
+			'showing' => count( $items ),
+			'total'   => $total,
+			'items'   => $items,
+			'notes'   => $notes,
+		);
+	}
+
+	/**
+	 * Reports which image sizes and files each image is missing, a batch at a time.
+	 *
+	 * @param array<string, mixed> $input Input.
+	 * @return array<string, mixed>
+	 */
+	public static function audit_sizes( $input = array() ) {
+		$input    = is_array( $input ) ? $input : array();
+		$read     = Media_Batch::read( $input, 50, 200 );
+		$page     = Media_Batch::next( Media_Batch::IMAGE_TYPES, $read['only'], $read['cursor'], $read['batch'] );
+		$sizes    = wp_get_registered_image_subsizes();
+		$problems = array();
+
+		// wp_get_missing_image_subsizes() is in wp-admin/includes/image.php, absent in API requests.
+		Image_Edits::load();
+		foreach ( $page['ids'] as $id ) {
+			$file = (string) get_attached_file( $id );
+			$meta = wp_get_attachment_metadata( $id );
+			$meta = is_array( $meta ) ? $meta : array();
+			$w    = isset( $meta['width'] ) ? (int) $meta['width'] : 0;
+			$h    = isset( $meta['height'] ) ? (int) $meta['height'] : 0;
+			$have = isset( $meta['sizes'] ) && is_array( $meta['sizes'] ) ? $meta['sizes'] : array();
+
+			// Core's own test, the one media-regenerate-sizes acts on: it measures scaled
+			// uploads against their original and honours the wp_get_missing_image_subsizes filter.
+			$missing = $w > 0 && $h > 0 ? array_map( 'strval', array_keys( (array) wp_get_missing_image_subsizes( $id ) ) ) : array();
+
+			$missing_files = array();
+			$dir           = '' !== $file ? dirname( $file ) : '';
+			foreach ( $have as $name => $size ) {
+				if ( '' !== $dir && ! empty( $size['file'] ) && ! file_exists( $dir . '/' . $size['file'] ) ) {
+					$missing_files[] = (string) $name;
+				}
+			}
+
+			$file_missing = '' === $file || ! file_exists( $file );
+			$no_meta      = 0 === $w || 0 === $h;
+			if ( empty( $missing ) && empty( $missing_files ) && ! $file_missing && ! $no_meta ) {
+				continue;
+			}
+
+			$problems[] = array(
+				'id'            => (int) $id,
+				'title'         => (string) get_the_title( $id ),
+				'width'         => $w,
+				'height'        => $h,
+				'missing_sizes' => $missing,
+				'missing_files' => $missing_files,
+				'file_missing'  => $file_missing,
+				'no_metadata'   => $no_meta,
+			);
+		}
+
+		$notes = array( Media_Batch::progress_note( $page['left'] ) );
+		if ( ! empty( $problems ) ) {
+			$notes[] = __( 'Make missing sizes with mosmcp/media-regenerate-sizes, passing these IDs. For images with missing_files or no_metadata, pass force true so every size is made again. An image whose own file is missing cannot be repaired here: upload it again.', 'mosmcp-abilities' );
+		}
+
+		return array(
+			'checked'     => count( $page['ids'] ),
+			'images'      => $problems,
+			'sizes'       => array_keys( $sizes ),
+			'next_cursor' => $page['next_cursor'],
+			'remaining'   => $page['left'],
+			'done'        => $page['done'],
 			'notes'       => $notes,
 		);
 	}

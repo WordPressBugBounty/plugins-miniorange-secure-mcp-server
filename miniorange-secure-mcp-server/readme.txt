@@ -4,29 +4,39 @@ Tags: mcp-server, mcp, chatgpt, claude, wordpress mcp
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.5.9
+Stable tag: 1.5.10
 License: Expat
 License URI: https://plugins.miniorange.com/mit-license
 
-The #1 secure WordPress MCP server for connecting Claude, ChatGPT, & AI agents (MCP Clients) with 400+ tools for WooCommerce, SEO, Elementor, audit logs etc.
+Secure WordPress MCP server: connect Claude, ChatGPT, Cursor & AI agents to 743 MCP tools for WooCommerce, SEO, page builders, approvals & Undo.
 
 == Description ==
 
-**<a href="https://plugins.miniorange.com/mcp-server-ai-policy-enforcement-wordpress" target="_blank">miniOrange Secure MCP Server </a>** is a complete WordPress MCP server plugin that turns your WordPress site into a fully working Model Context Protocol (MCP) server. Once installed, you can connect Claude to WordPress, connect ChatGPT to WordPress, or link any MCP-compatible AI in just 2 minutes.
+= Secure WordPress MCP Server for Claude, ChatGPT, Cursor, Gemini & Other AI Agents =
 
-Ask AI to write blog posts, edit Elementor and Kadence page layouts, manage custom post types and their custom fields, upload media, update WooCommerce products, manage Yoast SEO, moderate comments, handle contact form submissions, and much more, all through simple chat. With Governed REST API Access, AI can even use REST endpoints from your other plugins, under the same permissions.
+**<a href="https://plugins.miniorange.com/mcp-server-ai-policy-enforcement-wordpress" target="_blank">WordPress MCP server </a>** built for security: miniOrange Secure MCP Server connects Claude, ChatGPT, Gemini, Cursor, Claude Code and any MCP client to your site through the Model Context Protocol (MCP). Each team member connects their own AI agent, limited to their WordPress role. Every tool call is checked, logged and reversible.
 
-Unlike other WordPress MCP server plugins that give AI full admin access, we put you in complete control. Role-based AI permissions, Turn each tool on or off, self-hosted OAuth 2.1 login, and full activity logs are all included, with no restrictions.
+It is the WordPress MCP server built for teams and agencies: 743 MCP tools for WordPress and 45+ popular plugins (489 free, 254 Pro), OAuth 2.1 with PKCE, role-based access, human approval, data loss prevention (DLP) and a full audit log. Connect Claude to WordPress or connect ChatGPT to WordPress in about 2 minutes.
+
+Ask your AI agent to write and publish blog posts, edit Elementor and Kadence layouts block by block, manage custom post types and ACF fields, update WooCommerce products, edit Yoast SEO and Rank Math fields, moderate comments, manage users and handle form entries. You decide which tools each AI agent can use.
+
+Unlike other WordPress MCP server plugins that give AI full admin access, we put you in complete control. Role-based AI permissions, turning each tool on or off, self-hosted OAuth 2.1 login and full activity logs are all included, with no restrictions.
 
 == Quick Links ==
-<a href="https://plugins.miniorange.com/mcp-server-ai-policy-enforcement-wordpress" target="_blank">Official Website</a> | <a href="https://plugins.miniorange.com/setup-chatgpt-to-wordpress-abilities-api-using-mcp" target="_blank">ChatGpt Setup Guide</a> | <a href="https://plugins.miniorange.com/connect-wordpress-with-claude-mcp-guide" target="_blank">Claude Setup Guide</a> | <a href="https://plugins.miniorange.com/mcp-server-documentation" target="_blank">Documentation</a> | <a href="https://plugins.miniorange.com/mcp-server-ai-policy-enforcement-wordpress#demo-form" target="_blank">Book a Demo</a>
+<a href="https://plugins.miniorange.com/mcp-server-ai-policy-enforcement-wordpress" target="_blank">Official Website</a> | <a href="https://plugins.miniorange.com/setup-chatgpt-to-wordpress-abilities-api-using-mcp" target="_blank">ChatGPT Setup Guide</a> | <a href="https://plugins.miniorange.com/connect-wordpress-with-claude-mcp-guide" target="_blank">Claude Setup Guide</a> | <a href="https://plugins.miniorange.com/mcp-server-documentation#plugin-configuration" target="_blank">All Setup Guides</a> | <a href="https://plugins.miniorange.com/mcp-server-documentation" target="_blank">Documentation</a> | <a href="https://plugins.miniorange.com/mcp-server-ai-policy-enforcement-wordpress#demo-form" target="_blank">Book a Demo</a>
 
-==Key Features of the Secure WordPress MCP Server==
+== What is an MCP server for WordPress? ==
+
+The Model Context Protocol (MCP) is an open standard that lets AI assistants call tools on other systems. An MCP server for WordPress exposes your site's actions (create a post, update a product, change a menu) as tools that an AI client such as Claude or ChatGPT can call.
+
+Without guardrails, an AI agent connected to WordPress can do anything its account can do. Secure MCP Server adds the controls a team needs: per-user identity, per-role tool limits, approvals for risky actions, sensitive-data masking and an audit trail of every call.
+
+== Key features of the secure WordPress MCP server ==
 
 Built security-first, so you can let AI work on a live site with confidence:
 
 * **Every user connects their own AI** – each person uses their own ChatGPT or Claude, limited to the tools you allow their role.
-* **483 MCP tools in 34 categories** – WordPress core, the block editor, menus and widgets, WooCommerce, Yoast SEO, Rank Math, Advanced Custom Fields, Elementor, Kadence, Contact Form 7, WPForms, Gravity Forms, Fluent Forms and more.
+* **489 MCP tools in 34 categories** – WordPress core, the block editor, menus and widgets, WooCommerce, Yoast SEO, Rank Math, Advanced Custom Fields, Elementor, Kadence, Contact Form 7, WPForms, Gravity Forms, Fluent Forms and more.
 * **Role-based MCP adapter** – abilities that other plugins register appear in the Agent Registry, ready to grant per role.
 * **Block-by-block page editing** – AI changes one heading, paragraph or button and leaves the rest of the page exactly as it was.
 * **Changes show straight away** – page caches are cleared automatically after every AI change, and drafts can be shared with an expiring preview link.
@@ -40,91 +50,93 @@ Built security-first, so you can let AI work on a live site with confidence:
 
 Everything runs on your own server. No third-party relay sits between your AI client and your site. When you connect through the miniOrange Gateway, your AI client's requests pass through the gateway on their way to your site; the tools still run, and every permission is still checked, on your own WordPress site.
 
+== How to Install the WordPress MCP Server ==
 
-==How to Install the WordPress MCP Server (2 Minutes)==
+= Install and create your first AI agent =
 
-1. Log in to your WordPress admin dashboard.
-2. Go to **Plugins → Add New**.
-3. Search for **Secure MCP Server**.
-4. Click **Install Now**, then **Activate**.
-
-
-= Create Your First AI Agent =
-
-1. Open **Secure MCP Server** from the WordPress admin sidebar.
-2. Click **Register your first agent**.
-3. Enter an agent name and click **Next**.
-4. Choose which abilities each user role can use, then click **Create & Continue**.
-5. Click **Continue**. You'll see **Connect your AI client**.
+1. In your WordPress admin, go to **Plugins → Add New**, search for **Secure MCP Server**, then click **Install Now** and **Activate**.
+2. Open **Secure MCP Server** in the sidebar and click **Register your first agent**.
+3. Name the agent, choose which abilities each user role can use, then click **Create & Continue**.
 
 = How to Connect ChatGPT to WordPress =
 
-1. Under **Connect your AI client**, select **ChatGPT**. A setup panel opens.
-2. Copy **Your Site URL** from the panel.
-3. Click the **MCP Server for WordPress** link in the panel. It opens the app in ChatGPT.
-4. Click **Install Plugin**.
-5. Enter your WordPress Site URL and click **Continue**.
-6. Click **Allow Access**. Now start chatting with your site through ChatGPT.
+1. Under **Connect your AI client**, choose **ChatGPT** and copy **Your Site URL**.
+2. Click the **MCP Server for WordPress** link to open the app in ChatGPT, then click **Install Plugin**.
+3. Paste your site URL, click **Continue**, then **Allow Access**.
 
-Full guide: [Set up ChatGPT with WordPress using MCP](https://plugins.miniorange.com/setup-chatgpt-to-wordpress-abilities-api-using-mcp)
+Each team member connects their own ChatGPT the same way. Full guide: [Connect ChatGPT to WordPress with MCP](https://plugins.miniorange.com/setup-chatgpt-to-wordpress-abilities-api-using-mcp)
 
-Each team member can connect their own ChatGPT the same way.
+**Watch: connect ChatGPT to WordPress in 2 minutes**
+
+[youtube https://www.youtube.com/watch?v=IJ03i7eUONM]
 
 = How to Connect Claude to WordPress =
 
-1. Under **Connect your AI client**, select **Claude**. A setup panel opens.
-2. Open the connector page **miniOrange MCP for WordPress** and click **Connect**.
-3. Enter your site’s address. You’ll land on the sign-in gateway — paste your site’s URL there.
-4.  Log in with your WordPress account and click **Allow access**. Your approved tools now appear in Claude – start chatting with your site.
+1. Under **Connect your AI client**, choose **Claude**.
+2. Open the **miniOrange MCP for WordPress** connector and click **Connect**.
+3. Enter your site URL on the sign-in gateway, log in to WordPress and click **Allow access**.
 
-Full guide: [Connect WordPress with Claude using MCP](https://plugins.miniorange.com/connect-wordpress-with-claude-mcp-guide)
+Your approved tools now appear in Claude. Full guide: [Connect Claude to WordPress with MCP](https://plugins.miniorange.com/connect-wordpress-with-claude-mcp-guide)
 
-**Video: Connect Claude to WordPress Using Secure MCP Server**
+**Watch: connect Claude to WordPress in 2 minutes**
 
 [youtube https://www.youtube.com/watch?v=MUtolq0HRhM]
 
+= How to Connect Cursor to WordPress =
 
-= Connect Gemini, Cursor, Windsurf & Any MCP Client =
+Full guide: [Connect Cursor to WordPress with MCP](https://plugins.miniorange.com/connect-wordpress-with-cursor-mcp-guide)
 
-The plugin follows the open Model Context Protocol standard, so it works with Gemini, Cursor, Windsurf, and any MCP-compatible client. Connect several AI clients at once, each with its own permissions and audit trail.
+**Watch: connect Cursor to WordPress in 2 minutes**
+
+[youtube https://www.youtube.com/watch?v=YRyE1eMnU6w]
+
+= Connect Gemini, Windsurf, Antigravity, Grok & Any MCP Client =
+
+The Secure MCP Server plugin follows the open Model Context Protocol standard, so it works with Gemini, Cursor, Windsurf, and any MCP-compatible client. Connect several AI clients at once, each with its own permissions and audit trail.
 
 Your MCP server endpoint:
 **https://gateway.miniorange.ai/v2/mcp**
 
-==What Your AI Agent Can Do==
+= What your WordPress AI agent can do: 743 MCP tools =
 
-483 tools in 34 categories. Integration tools appear only when the related plugin is active.
+Tools for a plugin appear only while that plugin is active.
 
-**WordPress Content**
+**Free – 489 tools (every plan)**
 
-* **Posts & Pages (56 tools)** – Create, publish, schedule, duplicate, set templates and featured images, trash and restore.
-* **Categories, Tags & Media (45 tools)** – Manage taxonomies, upload media from a URL or file, update alt text and captions, crop and resize images.
-* **Revisions (9 tools)** – List, compare and restore revisions and autosaves.
-* **Comments (21 tools)** – Moderate, reply, search, mark spam and view counts.
-* **Custom Post Types & Fields (19 tools)** – Discover any custom post type and edit its items, terms and fields.
-* **Content Find & Replace (6 tools)** – Change part of a post, custom field or setting without rewriting it.
-* **Block Editor (12 tools)** – Edit one block at a time: change its text or settings, insert, move, duplicate and delete blocks and patterns, and detach synced patterns.
-* **Preview Links (2 tools)** – Expiring links to share a draft without signing in.
+* **Posts (31) and Pages (25)** – create, update, duplicate, publish, schedule, unpublish, trash, restore and delete; set status, templates, featured images, categories and tags.
+* **Categories (11), Tags (10) and Custom Content (19)** – create, rename and delete terms; create and update custom post type items and custom fields.
+* **Media (26)** – upload from a URL or file, edit images, update alt text, titles and captions, find unattached media, and find images with missing thumbnail sizes or no alt text.
+* **Revisions (9), Comments (21) and Content Editing (6)** – restore revisions; approve, reply to, spam or delete comments; find and replace text across posts, fields and settings.
+* **Block Editor (12)** – insert, update, move, duplicate and delete Gutenberg blocks.
+* **Users & Roles (38)** – create, update and delete users, assign roles, reset passwords, update profiles.
+* **Site Administration (73)** – update site settings, activate and update plugins, check site health, clear caches, run cron events, manage menus, widgets, preview links and REST API routes.
+* **Theme Editing (41)** – edit block templates, global styles, patterns, theme files and custom CSS in a draft, then preview, publish or restore a backup.
+* **Page Builders (30)** – Elementor (12) and Kadence (18): read and write layouts, edit element content and styling, insert rows, columns and blocks.
+* **WooCommerce (41)** – create, update and delete products, orders, customers and coupons; change order status, add notes, issue refunds; sales and top-seller reports.
+* **SEO (17)** – Yoast SEO (14): update SEO titles, meta descriptions, focus keywords, canonicals, robots, schema and social cards. Rank Math (1) and read-only SEO data (2).
+* **Advanced Custom Fields (25)** – create field groups; get, update and bulk update fields, repeaters, flexible content and options pages.
+* **Forms & Leads (54)** – Contact Form 7 (with Flamingo), WPForms, Gravity Forms (40) and Fluent Forms (14): list, read, export as CSV and manage entries and notifications.
 
-**Users & Site Management**
+**Pro – 254 more tools (Pro and Business plans)**
 
-* **Users & Roles (38 tools)** – Create users, assign roles, update profiles, send password reset links.
-* **Settings, Plugins, Themes & Updates (34 tools)** – Site title, tagline, homepage, timezone, plugin activation and updates, auto-updates, site health.
-* **Maintenance (8 tools)** – Clear caches, refresh permalinks, run cron events, read the error log.
-* **Theme Editing (41 tools)** – Block templates, global styles, patterns and theme files, logo, site icon, Additional CSS and Customizer settings, with draft, preview, publish and restore.
-* **Menus & Navigation (16 tools)** – Build and reorder menus, assign locations, and edit block-theme Navigation menus.
-* **Widgets & Sidebars (8 tools)** – Add, update, move and delete widgets, including block widgets.
-* **Site Overview (1 tool)** – Tells the AI how your site is built and which tools it may use.
+* **Page Builders (75)** – Elementor Pro (16) popups, Theme Builder and global styles; Divi (9), Divi 5 (13), WPBakery (7), Beaver Builder (7), Bricks (8), Oxygen (5), Breakdance (5) and Avada (5) layouts and elements.
+* **Custom Fields (17)** – ACF PRO (7), Meta Box (6), JetEngine (4).
+* **SEO & Performance (27)** – Rank Math Pro (8), All in One SEO (5), SEOPress (5), Yoast SEO Premium (5): redirects, schema, focus keywords, social meta. WP Rocket (4): clear and preload cache.
+* **Multilingual (16)** – WPML (7), Polylang (5), TranslatePress (4): create translations, set languages, update strings.
+* **E-commerce & Subscriptions (36)** – Easy Digital Downloads (7), WooCommerce Bookings (7), WooCommerce Subscriptions (9), Subscriptions for WooCommerce by WP Swings (7), WooCommerce Memberships (6).
+* **Memberships (11)** – MemberPress (6), Paid Memberships Pro (5).
+* **Learning / LMS (26)** – LearnDash (9), LifterLMS (5), Tutor LMS (12): create courses, lessons and quizzes, enroll students, track progress.
+* **Events (10)** – The Events Calendar (5), Events Calendar Pro (1), Event Tickets (4).
+* **Forms (13)** – Formidable Forms (5), Ninja Forms (4), Forminator (4).
+* **Email Marketing & CRM (11)** – FluentCRM (7), MailPoet (4).
+* **Real Estate (8)** – Houzez properties, agents and listing media.
+* **Media (4)** – find media used nowhere on the site and delete it, resize large images and set alt text in bulk.
 
-**Plugin Integrations**
+Example prompts:
 
-* **WooCommerce (41 tools)** – Products, orders, refunds, customers, coupons and sales reports.
-* **Advanced Custom Fields (25 tools)** – Field groups, repeaters, flexible content, relationships, options pages.
-* **Yoast SEO & Rank Math (17 tools)** – SEO titles, meta descriptions, focus keywords, canonicals, schema, Open Graph, plus read-only SEO reports.
-* **Forms & Leads (54 tools)** – Contact Form 7 (Flamingo), WPForms, Gravity Forms and Fluent Forms entries, with CSV export.
-* **Elementor (12 tools)** – Read, edit, style, move and duplicate Elementor elements, and patch large HTML widgets
-* **Divi 4 & Divi 5** – Read and edit Divi Builder layouts, modules, text, images and styling. Divi support is part of the Pro plan.
-* **Kadence Blocks (18 tools)** – Build Kadence pages, insert rows, columns, headings, buttons and images.
+* "Update the price of every product in the Winter category by 10%."
+* "Rewrite the Yoast meta descriptions for our top 10 pages to under 155 characters."
+* "Change the hero heading on the About page to 'Built for teams'."
 
 **Governed REST API Access: Go Beyond Built-in Tools**
 
@@ -155,8 +167,6 @@ Read and update any ACF field value, in bulk or one at a time. Work with repeate
 
 **Elementor:** read a page layout, change element text, images, links and styling without breaking the design, move, duplicate or delete elements, look up widget schemas and preview the rendered result.
 
-
-
 **Divi 4 & Divi 5:** read Divi Builder layouts and update modules, text, images, links and styling through chat, without opening the visual builder. (Pro plan.)
 
 **Kadence Blocks:** build new Kadence layout pages, insert rows, columns, headings, buttons, icons and images, update block text and styling, and set page layout options.
@@ -164,8 +174,6 @@ Read and update any ACF field value, in bulk or one at a time. Work with repeate
 = Forms & Leads MCP =
 
 Work with **Contact Form 7** (via Flamingo), **WPForms**, **Gravity Forms** and **Fluent Forms**. List forms and fields, read and count entries, mark them read or unread, trash, restore or delete them, and **export entries as CSV**. Inspect form settings and notifications, and for Fluent Forms you can create, update and test notifications and confirmations.
-
-
 
 **Safe Theme & Code Editing**
 
@@ -184,8 +192,6 @@ AI can now edit your theme safely:
 Update site title, tagline, homepage, posts page, timezone and privacy page. List, activate, deactivate and update plugins and set auto-updates. Check WordPress core, plugin and theme updates, site health and server information. Clear caches, refresh permalinks, inspect and run scheduled (cron) events, and read the site error log to troubleshoot problems.
 
 = Smart Content Editing =
-
-
 
 * **Find & replace** inside posts, custom fields and settings – change one sentence without rewriting the whole page.
 * **Page lock** – edits are refused if the page changed after the AI read it.
@@ -212,32 +218,32 @@ If an AI client can't reach your site or sees no tools, open the **Troubleshooti
 * Copy-paste Apache and Nginx fixes for the most common causes.
 * **Copy for support** gives you a redacted report to send to our team.
 
-==Three Layers of Security on Every Call==
+= MCP security: three layers on every call =
 
-1. **The connection is a real WordPress user.** OAuth 2.1 (PKCE) tokens are bound to the user who approved the connection and to your site. Expired, revoked or wrong-site tokens are refused.
-2. **Role-scoped AI grants.** Only the tools allowed for that role through the agent Registry are visible and callable.
-3. **WordPress capability checks.** Each call is checked exactly like wp-admin, down to the individual post, page, comment
-
-
+1. **Identity** – each AI agent signs in through OAuth 2.1 and acts as a specific WordPress user. Tokens are bound to the user who approved the connection and to your site; expired, revoked or wrong-site tokens are refused.
+2. **Policy** – the Agent Registry, per-tool toggles and WordPress capability checks decide what that agent may do. Each call is checked exactly like wp-admin, down to the individual post, page or comment.
+3. **Monitoring** – every call is logged, rate-limited and checked for prompt injection and unusual behavior.
 
 Plus:
 
+* **Confirmation before destructive actions**, and every tool tells the AI client whether it is read-only or destructive.
+* **Human approval** for risky actions (Business plan).
+* **Sensitive data masking** with data rules and DLP that mask emails, phone numbers and secrets (Business plan; you define the rules).
+* **Undo AI changes** within 72 hours.
 * **Per-tool on/off toggles** for every tool. Tools are switched on or off per agent and per WordPress role in the Agent Registry.
 * **Prompt-injection detection** and **behavioral anomaly detection**.
 * **Rate limits and quotas** per AI client, enforced by the miniOrange Gateway.
-* **Data rules & DLP** that mask emails, phone numbers and secrets (Business plan; you define the rules).
-* **Human-in-the-loop approval** for sensitive actions (Business plan).
 * **Clear answers when a tool is off** – the AI is told the tool is switched off for the role, not that it does not exist.
-* **Destructive actions need confirmation**, and every tool tells the AI client whether it is read-only or destructive.
 * **Activity audit log** that records the user, AI identity, client, tool, outcome and time, filterable by agent, status, tool, user and date.
+* **Dashboard** with active agents, executions, success rate and latency.
 
 **Dashboard & Monitoring**
 
 See active agents, executions, success rate and latency at a glance. Members can open "Your AI Access" to see which tools their role allows and how to connect.
 
-= Need Help? =
+= Need help? =
 
-Ask in the [support forum](https://wordpress.org/support/plugin/miniorange-secure-mcp-server/) – our team responds quickly. For private or enterprise questions, email **info@xecurify.com** or use the **Contact Support** button inside the plugin.
+Ask in the [support forum](https://wordpress.org/support/plugin/miniorange-secure-mcp-server/) – our team responds quickly. For private or enterprise questions, email **aisupport@xecurify.com** or use the **Contact Support** button inside the plugin.
 
 == Installation ==
 
@@ -273,9 +279,9 @@ MCP (Model Context Protocol) is an open standard that lets AI assistants use too
 
 = Does Secure MCP Server include an MCP adapter? =
 
-Yes. Alongside its own MCP server, which Claude, ChatGPT and other assistants reach over OAuth 2.1, this WordPress MCP plugin includes an MCP adapter that offers them the abilities your plugins register, next to its own 483 abilities.
+Yes. Alongside its own MCP server, which Claude, ChatGPT and other assistants reach over OAuth 2.1, this WordPress MCP plugin includes an MCP adapter that offers them the abilities your plugins register, next to its own 489 abilities.
 
-= How do I connect ChatGPT to my WordPress site? =
+= How do I connect ChatGPT to WordPress? =
 
 Install and activate Secure MCP Server, create an AI agent, and choose ChatGPT under **Connect your AI client**. Open the **MCP Server for WordPress** app in ChatGPT, enter your site's address and click **Allow Access**. It takes about two minutes, and ChatGPT can then write posts, edit pages, manage WooCommerce products and more, using only the tools you allowed.
 
@@ -289,11 +295,11 @@ Yes. In the Agent Registry you choose, for each WordPress role, which tools an A
 
 = Which AI clients are supported? =
 
-Claude, ChatGPT, Gemini, Cursor, Grok, Windsurf and any MCP-compatible client.
+Claude (Claude.ai, Claude Desktop and Claude Code), ChatGPT, Gemini, Cursor, Windsurf, Grok and any MCP client that supports remote MCP servers.
 
 = How many tools are included? =
 
-483 tools in 34 categories, covering WordPress core, the block editor, menus, widgets, WooCommerce, Yoast SEO, Rank Math, Advanced Custom Fields, Elementor, Divi, Kadence, Contact Form 7, WPForms, Gravity Forms, Fluent Forms, theme editing and site maintenance. Integration tools appear only when the related plugin is active.
+743 tools. 489 are free, in 34 categories, covering WordPress core, the block editor, menus, widgets, WooCommerce, Yoast SEO, Rank Math, Advanced Custom Fields, Elementor, Divi, Kadence, Contact Form 7, WPForms, Gravity Forms, Fluent Forms, theme editing and site maintenance. The Pro and Business plans add 254 more. Integration tools appear only when the related plugin is active.
 
 = What are some example prompts? =
 
@@ -323,7 +329,7 @@ Yes. Secure MCP Server becomes your MCP adapter for every REST route you allow, 
 
 = Can AI break my theme or site? =
 
-Theme changes never touch the live site directly. They go into a draft, PHP is syntax-checked and JSON validated, and you can preview the draft. Publishing takes a backup and rolls back automatically if the site fails to load, and you can restore any earlier publish.
+Theme changes never touch the live site directly. They go into a draft, PHP is syntax-checked and JSON validated, and you can preview the draft. Publishing takes a backup and rolls back automatically if the site fails to load, and you can restore any earlier publish. You can also undo supported AI changes.
 
 = Does it work with WooCommerce? =
 
@@ -365,17 +371,17 @@ Contact Form 7 (with Flamingo for submissions), WPForms, Gravity Forms and Fluen
 
 Yes. Every tool has a global on/off toggle, and the agent Registry controls tools per role. Developers can also limit exposed tools with the `MOSMCP_EXPOSED_PREFIXES` constant. Tools are switched on or off for each agent and WordPress role in the Agent Registry's role/ability matrix; a tool that is off for a user's role is hidden from their AI client, and the AI is told how it can be turned on.
 
-= How do I revoke an AI client's access? =
+= How do I revoke access? =
 
-Click **Revoke** in the agent Registry. Access ends immediately.
+Open **AI Agents** in Secure MCP Server, open the agent and switch it off, or delete it. Access ends immediately.
 
-= Can I connect multiple AI clients at the same time? =
+= Can I connect multiple AI clients? =
 
-Yes. Connect as many as you need, each with separate permissions and its own audit trail.
+Yes. Connect as many clients and agents as you need, each with separate permissions and its own audit trail, and revoke any of them at any time.
 
 = What happens if an AI edit goes wrong? =
 
-Page lock blocks edits to content that changed after the AI read it, post revisions can be restored, theme changes publish with automatic backup and rollback, and destructive actions require confirmation.
+Page lock blocks edits to content that changed after the AI read it, post revisions can be restored, theme changes publish with automatic backup and rollback, and destructive actions require confirmation. Check the audit log to see exactly what changed, then restore from the revision, the theme backup or the Undo feature.
 
 = Does my data go through a third-party server? =
 
@@ -400,6 +406,13 @@ No. Install, follow the onboarding checklist, and paste one URL into your AI cli
 7. WordPress MCP Server Your AI Access page showing permitted tools and connection details 
 
 == Changelog ==
+
+= 1.5.10 =
+* Added two media tools: find images with missing or broken thumbnail sizes, and list images that have no alt text.
+* Improved site connections through miniOrange MCP Gateway.
+* Fixed Sign out and other admin actions failing with a server error on hosts whose firewall rejects requests with no content.
+* Fixed theme drafts failing on managed hosts that don't let AI requests write PHP files.
+* Minor bug fixes.
 
 = 1.5.9 =
 * Improved AI app connections through miniOrange MCP Gateway.
@@ -610,6 +623,9 @@ Fixed: Object-level abilities no longer show false capability conflicts in the r
 * Initial release: read-only viewer for abilities registered through the WordPress Abilities API.
 
 == Upgrade Notice ==
+
+= 1.5.10 =
+Adds two media tools and improves site connections through miniOrange MCP Gateway. Fixes Sign out on some hosts and theme drafts on managed hosts that don't let AI requests write PHP files.
 
 = 1.5.9 =
 Improves AI app connections through miniOrange MCP Gateway and theme file abilities. Minor bug fixes.

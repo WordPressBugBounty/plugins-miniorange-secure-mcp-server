@@ -1,7 +1,8 @@
 <?php
 /**
- * Media tools ability pack: edit images, put an original back, make missing
- * image sizes, and let the person upload a file their AI asked for.
+ * Media tools ability pack: edit images, put an original back, check and make
+ * missing image sizes, find images without alt text, and let the person upload
+ * a file their AI asked for.
  *
  * @package Mosmcp_Abilities_Library
  */
@@ -54,8 +55,111 @@ class Media_Tools_Pack extends Ability_Pack {
 			$this->edit_image(),
 			$this->restore_original(),
 			$this->regenerate_sizes(),
+			$this->audit_sizes(),
+			$this->list_missing_alt(),
 			$this->upload_link_create(),
 			$this->upload_link_status(),
+		);
+	}
+
+	/**
+	 * Defines mosmcp/media-audit-sizes.
+	 *
+	 * @return Ability
+	 */
+	private function audit_sizes() {
+		return new Ability(
+			'mosmcp/media-audit-sizes',
+			array(
+				'label'         => __( 'Check Image Sizes', 'mosmcp-abilities' ),
+				'description'   => __( 'Checks which image sizes (thumbnail, medium, large and any the theme adds) each image is missing, and which size files are gone from the server, without changing anything. Lists only images with a problem. Works through the media library a batch at a time: call again with next_cursor until done is true. Fix what it finds with mosmcp/media-regenerate-sizes. Read-only. Also known as: missing thumbnails, broken thumbnails, thumbnail check.', 'mosmcp-abilities' ),
+				'category'      => Media_Pack::CATEGORY,
+				'capability'    => 'upload_files',
+				'annotations'   => Site_Support::annotations( true, false, true, false ),
+				'execute'       => array( Media_Tools_Provider::class, 'audit_sizes' ),
+				'input_schema'  => Schema::object(
+					array(
+						'ids'    => Schema::arr( Schema::int(), __( 'Only these images; all images when left out.', 'mosmcp-abilities' ) ),
+						'batch'  => Schema::int(
+							__( 'Images per call.', 'mosmcp-abilities' ),
+							array(
+								'minimum' => 1,
+								'maximum' => 200,
+								'default' => 50,
+							)
+						),
+						'cursor' => Schema::int( __( 'next_cursor from the previous call; 0 to start.', 'mosmcp-abilities' ), array( 'minimum' => 0 ) ),
+					)
+				),
+				'output_schema' => Schema::object(
+					array(
+						'checked'     => Schema::int( __( 'Images checked in this call.', 'mosmcp-abilities' ) ),
+						'images'      => Schema::arr(
+							Schema::object(
+								array(
+									'id'            => Schema::int(),
+									'title'         => Schema::str(),
+									'width'         => Schema::int(),
+									'height'        => Schema::int(),
+									'missing_sizes' => Schema::arr( Schema::str(), __( 'Sizes WordPress would make for this image but has not.', 'mosmcp-abilities' ) ),
+									'missing_files' => Schema::arr( Schema::str(), __( 'Sizes recorded for the image whose file is gone.', 'mosmcp-abilities' ) ),
+									'file_missing'  => Schema::boolean( __( 'The image\'s own file is gone from the server.', 'mosmcp-abilities' ) ),
+									'no_metadata'   => Schema::boolean( __( 'WordPress has no record of the image\'s dimensions.', 'mosmcp-abilities' ) ),
+								)
+							)
+						),
+						'sizes'       => Schema::arr( Schema::str(), __( 'The image sizes registered on this site.', 'mosmcp-abilities' ) ),
+						'next_cursor' => Schema::int(),
+						'remaining'   => Schema::int(),
+						'done'        => Schema::boolean(),
+						'notes'       => Schema::arr( Schema::str() ),
+					),
+					array( 'checked', 'images', 'done' )
+				),
+			)
+		);
+	}
+
+	/**
+	 * Defines mosmcp/media-list-missing-alt.
+	 *
+	 * @return Ability
+	 */
+	private function list_missing_alt() {
+		return new Ability(
+			'mosmcp/media-list-missing-alt',
+			array(
+				'label'         => __( 'List Images Missing Alt Text', 'mosmcp-abilities' ),
+				'description'   => __( 'Lists images in the media library with no alt text, newest first, with the title, caption and page each is attached to so suitable alt text can be written. Returns at most per_page items (default 20) plus the total. Read-only. Also known as: accessibility check, images without alt, alt text audit.', 'mosmcp-abilities' ),
+				'category'      => Media_Pack::CATEGORY,
+				'capability'    => 'upload_files',
+				'annotations'   => Site_Support::annotations( true, false, true, false ),
+				'execute'       => array( Media_Tools_Provider::class, 'list_missing_alt' ),
+				'input_schema'  => Schema::object( Schema::pagination_props( __( 'images', 'mosmcp-abilities' ) ) ),
+				'output_schema' => Schema::object(
+					array(
+						'showing' => Schema::int(),
+						'total'   => Schema::int(),
+						'items'   => Schema::arr(
+							Schema::object(
+								array(
+									'id'                => Schema::int(),
+									'title'             => Schema::str(),
+									'filename'          => Schema::str(),
+									'caption'           => Schema::str(),
+									'url'               => Schema::str(),
+									'attached_to_id'    => Schema::int(),
+									'attached_to_title' => Schema::str(),
+									'edit_url'          => Schema::str(),
+								),
+								array( 'id', 'title', 'url' )
+							)
+						),
+						'notes'   => Schema::arr( Schema::str() ),
+					),
+					array( 'showing', 'total', 'items' )
+				),
+			)
 		);
 	}
 

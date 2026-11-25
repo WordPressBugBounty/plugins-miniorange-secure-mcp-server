@@ -38,6 +38,14 @@ class Store {
 	const GATEWAY_MCP_URL = 'https://gateway.miniorange.ai/v2/mcp';
 
 	/**
+	 * Gateway callback paths, one per gateway flow that is sent an authorization code.
+	 */
+	const GATEWAY_CALLBACK_PATHS = array(
+		'/callback',                // An AI app connecting through the gateway.
+		'/v3/sites/claim/callback', // A site being linked from the gateway console.
+	);
+
+	/**
 	 * Values returned by connection_source().
 	 */
 	const SOURCE_GATEWAY = 'gateway';
@@ -105,18 +113,20 @@ class Store {
 	}
 
 	/**
-	 * Redirect URIs an authorization code may be sent to: the gateway's callback.
+	 * Redirect URIs an authorization code may be sent to: the gateway's callbacks.
 	 *
 	 * Registration is open (RFC 7591), so without this list anyone could register an
 	 * address of their own and phish a code with a consent link. AI apps connect
-	 * through the gateway only, so its callback is the one destination needed.
+	 * through the gateway only, so its callbacks are the only destinations needed.
 	 *
 	 * @return string[]
 	 */
 	public static function gateway_redirect_uris() {
 		$uris = array();
 		foreach ( self::GATEWAY_HOSTS as $host ) {
-			$uris[] = 'https://' . $host . '/callback';
+			foreach ( self::GATEWAY_CALLBACK_PATHS as $path ) {
+				$uris[] = 'https://' . $host . $path;
+			}
 		}
 
 		/**

@@ -22,16 +22,16 @@ if ( ! defined( 'ABSPATH' ) ) {
 				</span>
 				<div class="mosmcp-df-head-text">
 					<h3 id="mosmcp-df-title"><?php esc_html_e( 'Before you go…', 'miniorange-secure-mcp-server' ); ?></h3>
-					<p class="mosmcp-df-sub"><?php esc_html_e( 'A quick note on why helps us do better — and we read every one.', 'miniorange-secure-mcp-server' ); ?></p>
+					<p class="mosmcp-df-sub"><?php esc_html_e( 'Choose a reason to submit — we read every one.', 'miniorange-secure-mcp-server' ); ?></p>
 					<p class="mosmcp-df-tenure" id="mosmcp-df-tenure" hidden></p>
 				</div>
 			</div>
 
 			<div class="mosmcp-df-field">
-				<span class="mosmcp-df-label"><?php esc_html_e( 'Why are you deactivating?', 'miniorange-secure-mcp-server' ); ?> <span class="mosmcp-df-req" aria-hidden="true">*</span></span>
-				<div class="mosmcp-df-options" role="radiogroup" aria-label="<?php esc_attr_e( 'Reason for deactivating', 'miniorange-secure-mcp-server' ); ?>">
+				<span class="mosmcp-df-label" id="mosmcp-df-reason-label"><?php esc_html_e( 'Why are you deactivating?', 'miniorange-secure-mcp-server' ); ?> <span class="mosmcp-df-req" aria-hidden="true">* <?php esc_html_e( '(required)', 'miniorange-secure-mcp-server' ); ?></span></span>
+				<div class="mosmcp-df-options" role="radiogroup" aria-labelledby="mosmcp-df-reason-label" aria-required="true">
 					<label class="mosmcp-df-option">
-						<input type="radio" name="mosmcp-df-reason" value="not_working">
+						<input type="radio" name="mosmcp-df-reason" value="not_working" required>
 						<span class="mosmcp-df-option-icon" aria-hidden="true">
 							<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
 						</span>
@@ -85,6 +85,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 						</span>
 					</label>
 				</div>
+				<p id="mosmcp-df-reason-error" class="mosmcp-df-error" role="alert" hidden><?php esc_html_e( 'Choose a reason to submit.', 'miniorange-secure-mcp-server' ); ?></p>
 			</div>
 
 			<div id="mosmcp-df-response" class="mosmcp-df-response" role="status" aria-live="polite" hidden></div>

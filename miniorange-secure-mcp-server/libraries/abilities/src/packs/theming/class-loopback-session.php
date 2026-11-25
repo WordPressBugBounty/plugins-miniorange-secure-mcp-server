@@ -111,6 +111,34 @@ class Loopback_Session {
 	}
 
 	/**
+	 * A nonce that verifies only in requests carrying this session's cookies.
+	 *
+	 * WordPress ties a nonce to the session in the logged-in cookie, and the API
+	 * request making it has no such cookie, so this session's cookie is presented
+	 * for the moment the nonce is made.
+	 *
+	 * @param string $action Nonce action.
+	 * @return string
+	 */
+	public function nonce( $action ) {
+		// phpcs:disable WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- Saved to be put back byte for byte, so neither unslashed nor sanitized.
+		$had      = isset( $_COOKIE[ LOGGED_IN_COOKIE ] );
+		$previous = $had ? $_COOKIE[ LOGGED_IN_COOKIE ] : '';
+		// phpcs:enable WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.ValidatedSanitizedInput.MissingUnslash
+
+		$_COOKIE[ LOGGED_IN_COOKIE ] = $this->cookies[ LOGGED_IN_COOKIE ];
+		try {
+			return wp_create_nonce( $action );
+		} finally {
+			if ( $had ) {
+				$_COOKIE[ LOGGED_IN_COOKIE ] = $previous;
+			} else {
+				unset( $_COOKIE[ LOGGED_IN_COOKIE ] );
+			}
+		}
+	}
+
+	/**
 	 * Deletes the session. Safe to call more than once.
 	 *
 	 * @return void

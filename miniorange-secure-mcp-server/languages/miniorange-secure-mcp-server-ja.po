@@ -3623,69 +3623,69 @@ msgid "We’re listening — tell us more below."
 msgstr "ぜひご意見をお聞かせください。詳しくは下にご記入ください。"
 
 #. translators: %s: the user's first name.
-#: views/public/plans/standard/js/deactivation-feedback.js:88
+#: views/public/plans/standard/js/deactivation-feedback.js:123
 #, js-format
 msgid "Before you go, %s…"
 msgstr "%s さん、無効化する前に…"
 
 #. translators: %s: number of days.
-#: views/public/plans/standard/js/deactivation-feedback.js:112
+#: views/public/plans/standard/js/deactivation-feedback.js:147
 #, js-format
 msgid "%s day"
 msgid_plural "%s days"
 msgstr[0] "%s 日"
 
 #. translators: %s: number of weeks.
-#: views/public/plans/standard/js/deactivation-feedback.js:117
+#: views/public/plans/standard/js/deactivation-feedback.js:152
 #, js-format
 msgid "%s week"
 msgid_plural "%s weeks"
 msgstr[0] "%s 週間"
 
 #. translators: %s: number of months.
-#: views/public/plans/standard/js/deactivation-feedback.js:121
+#: views/public/plans/standard/js/deactivation-feedback.js:156
 #, js-format
 msgid "%s month"
 msgid_plural "%s months"
 msgstr[0] "%s か月"
 
 #. translators: %s: how long the plugin has been active, such as "3 weeks". Keep <strong>%s</strong> exactly as is.
-#: views/public/plans/standard/js/deactivation-feedback.js:131
+#: views/public/plans/standard/js/deactivation-feedback.js:166
 #, js-format
 msgid "You’ve had Secure MCP Server active for <strong>%s</strong>."
 msgstr "Secure MCP Server をご利用いただいて <strong>%s</strong>になります。"
 
 #. translators: %s: the user's email address. Keep <strong>%s</strong> exactly as is.
-#: views/public/plans/standard/js/deactivation-feedback.js:139
+#: views/public/plans/standard/js/deactivation-feedback.js:174
 #, js-format
 msgid "It’s okay to follow up with me at <strong>%s</strong> about this."
 msgstr "この件について <strong>%s</strong> 宛てに連絡してもかまいません。"
 
 #. translators: %s: the user's first name.
-#: views/public/plans/standard/js/deactivation-feedback.js:233
+#: views/public/plans/standard/js/deactivation-feedback.js:268
 #, js-format
 msgid "Thank you, %s!"
 msgstr "%s さん、ありがとうございます！"
 
-#: views/public/plans/standard/js/deactivation-feedback.js:233
+#: views/public/plans/standard/js/deactivation-feedback.js:268
 msgid "Thank you!"
 msgstr "ありがとうございます！"
 
-#: views/public/plans/standard/js/deactivation-feedback.js:234
+#: views/public/plans/standard/js/deactivation-feedback.js:269
 msgid "A real person reads every note. Deactivating now…"
 msgstr "いただいたメッセージはすべてスタッフが読んでいます。無効化しています…"
 
 #. translators: %s: the user's first name.
-#: views/public/plans/standard/js/deactivation-feedback.js:237
+#: views/public/plans/standard/js/deactivation-feedback.js:272
 #, js-format
 msgid "Thanks, %s."
 msgstr "%s さん、ありがとうございます。"
 
-#: views/public/plans/standard/js/deactivation-feedback.js:237
+#: views/public/plans/standard/js/deactivation-feedback.js:272
 msgid "Thanks."
 msgstr "ありがとうございます。"
 
-#: views/public/plans/standard/js/deactivation-feedback.js:238
+#: views/public/plans/standard/js/deactivation-feedback.js:273
 msgid "We couldn’t reach our servers, but no worries — deactivating now…"
 msgstr "サーバーに接続できませんでしたが、問題ありません。無効化しています…"
 
@@ -3869,17 +3869,9 @@ msgstr "%s に戻ります"
 msgid "Before you go…"
 msgstr "無効化する前に…"
 
-#: views/assets/plans/standard/templates/deactivation-feedback.php:25
-msgid "A quick note on why helps us do better — and we read every one."
-msgstr "理由を一言お聞かせいただけると、改善に役立ちます。いただいたご意見はすべて拝見しています。"
-
 #: views/assets/plans/standard/templates/deactivation-feedback.php:31
 msgid "Why are you deactivating?"
 msgstr "無効化する理由は何ですか？"
-
-#: views/assets/plans/standard/templates/deactivation-feedback.php:32
-msgid "Reason for deactivating"
-msgstr "無効化の理由"
 
 #: views/assets/plans/standard/templates/deactivation-feedback.php:38
 msgid "Not working as expected"
@@ -3902,41 +3894,41 @@ msgctxt "deactivation reason"
 msgid "Other"
 msgstr "その他"
 
-#: views/assets/plans/standard/templates/deactivation-feedback.php:98
+#: views/assets/plans/standard/templates/deactivation-feedback.php:99
 msgid "Anything else?"
 msgstr "ほかにご意見はありますか？"
 
-#: views/assets/plans/standard/templates/deactivation-feedback.php:98
+#: views/assets/plans/standard/templates/deactivation-feedback.php:99
 msgid "(optional)"
 msgstr "（任意）"
 
-#: views/assets/plans/standard/templates/deactivation-feedback.php:99
+#: views/assets/plans/standard/templates/deactivation-feedback.php:100
 msgid "Tell us what we could have done better…"
 msgstr "改善できた点を教えてください…"
 
 #. translators: %s: URL of miniOrange support.
-#: views/assets/plans/standard/templates/deactivation-feedback.php:109
+#: views/assets/plans/standard/templates/deactivation-feedback.php:110
 #, php-format
 msgid "Running into trouble? <a href=\"%s\" target=\"_blank\" rel=\"noopener noreferrer\">Talk to support</a> — we can usually help."
 msgstr "問題が発生していますか？<a href=\"%s\" target=\"_blank\" rel=\"noopener noreferrer\">サポートに相談</a>してください。ほとんどの場合、解決をお手伝いできます。"
 
-#: views/assets/plans/standard/templates/deactivation-feedback.php:129
+#: views/assets/plans/standard/templates/deactivation-feedback.php:130
 msgid "It’s okay to follow up with me about this."
 msgstr "この件について連絡してもかまいません。"
 
-#: views/assets/plans/standard/templates/deactivation-feedback.php:133
+#: views/assets/plans/standard/templates/deactivation-feedback.php:134
 msgid "Skip & deactivate"
 msgstr "スキップして無効化"
 
-#: views/assets/plans/standard/templates/deactivation-feedback.php:136
+#: views/assets/plans/standard/templates/deactivation-feedback.php:137
 msgid "Submit & deactivate"
 msgstr "送信して無効化"
 
-#: views/assets/plans/standard/templates/deactivation-feedback.php:145
+#: views/assets/plans/standard/templates/deactivation-feedback.php:146
 msgid "Thanks for the feedback!"
 msgstr "フィードバックをありがとうございます！"
 
-#: views/assets/plans/standard/templates/deactivation-feedback.php:146
+#: views/assets/plans/standard/templates/deactivation-feedback.php:147
 msgid "Deactivating the plugin…"
 msgstr "プラグインを無効化しています…"
 
@@ -4069,3 +4061,15 @@ msgstr "このサイトでは、AI の直接接続を受け付けなくなりま
 #, php-format
 msgid "Connect your AI app through the miniOrange MCP Gateway, using this MCP server URL: %s"
 msgstr "この MCP サーバー URL を使用して、miniOrange MCP Gateway 経由で AI アプリを接続してください：%s"
+
+#: views/assets/plans/standard/templates/deactivation-feedback.php:25
+msgid "Choose a reason to submit — we read every one."
+msgstr ""
+
+#: views/assets/plans/standard/templates/deactivation-feedback.php:31
+msgid "(required)"
+msgstr ""
+
+#: views/assets/plans/standard/templates/deactivation-feedback.php:88
+msgid "Choose a reason to submit."
+msgstr ""

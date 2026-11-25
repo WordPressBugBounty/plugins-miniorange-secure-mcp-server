@@ -3637,13 +3637,13 @@ msgid "We’re listening — tell us more below."
 msgstr "Ti ascoltiamo: raccontaci di più qui sotto."
 
 #. translators: %s: the user's first name.
-#: views/public/plans/standard/js/deactivation-feedback.js:88
+#: views/public/plans/standard/js/deactivation-feedback.js:123
 #, js-format
 msgid "Before you go, %s…"
 msgstr "Prima di andartene, %s…"
 
 #. translators: %s: number of days.
-#: views/public/plans/standard/js/deactivation-feedback.js:112
+#: views/public/plans/standard/js/deactivation-feedback.js:147
 #, js-format
 msgid "%s day"
 msgid_plural "%s days"
@@ -3651,7 +3651,7 @@ msgstr[0] "%s giorno"
 msgstr[1] "%s giorni"
 
 #. translators: %s: number of weeks.
-#: views/public/plans/standard/js/deactivation-feedback.js:117
+#: views/public/plans/standard/js/deactivation-feedback.js:152
 #, js-format
 msgid "%s week"
 msgid_plural "%s weeks"
@@ -3659,7 +3659,7 @@ msgstr[0] "%s settimana"
 msgstr[1] "%s settimane"
 
 #. translators: %s: number of months.
-#: views/public/plans/standard/js/deactivation-feedback.js:121
+#: views/public/plans/standard/js/deactivation-feedback.js:156
 #, js-format
 msgid "%s month"
 msgid_plural "%s months"
@@ -3667,42 +3667,42 @@ msgstr[0] "%s mese"
 msgstr[1] "%s mesi"
 
 #. translators: %s: how long the plugin has been active, such as "3 weeks". Keep <strong>%s</strong> exactly as is.
-#: views/public/plans/standard/js/deactivation-feedback.js:131
+#: views/public/plans/standard/js/deactivation-feedback.js:166
 #, js-format
 msgid "You’ve had Secure MCP Server active for <strong>%s</strong>."
 msgstr "Hai Secure MCP Server attivo da <strong>%s</strong>."
 
 #. translators: %s: the user's email address. Keep <strong>%s</strong> exactly as is.
-#: views/public/plans/standard/js/deactivation-feedback.js:139
+#: views/public/plans/standard/js/deactivation-feedback.js:174
 #, js-format
 msgid "It’s okay to follow up with me at <strong>%s</strong> about this."
 msgstr "Va bene ricontattarmi all’indirizzo <strong>%s</strong> in merito."
 
 #. translators: %s: the user's first name.
-#: views/public/plans/standard/js/deactivation-feedback.js:233
+#: views/public/plans/standard/js/deactivation-feedback.js:268
 #, js-format
 msgid "Thank you, %s!"
 msgstr "Grazie, %s!"
 
-#: views/public/plans/standard/js/deactivation-feedback.js:233
+#: views/public/plans/standard/js/deactivation-feedback.js:268
 msgid "Thank you!"
 msgstr "Grazie!"
 
-#: views/public/plans/standard/js/deactivation-feedback.js:234
+#: views/public/plans/standard/js/deactivation-feedback.js:269
 msgid "A real person reads every note. Deactivating now…"
 msgstr "Ogni nota viene letta da una persona vera. Disattivazione in corso…"
 
 #. translators: %s: the user's first name.
-#: views/public/plans/standard/js/deactivation-feedback.js:237
+#: views/public/plans/standard/js/deactivation-feedback.js:272
 #, js-format
 msgid "Thanks, %s."
 msgstr "Grazie, %s."
 
-#: views/public/plans/standard/js/deactivation-feedback.js:237
+#: views/public/plans/standard/js/deactivation-feedback.js:272
 msgid "Thanks."
 msgstr "Grazie."
 
-#: views/public/plans/standard/js/deactivation-feedback.js:238
+#: views/public/plans/standard/js/deactivation-feedback.js:273
 msgid "We couldn’t reach our servers, but no worries — deactivating now…"
 msgstr "Non siamo riusciti a raggiungere i nostri server, ma nessun problema: disattivazione in corso…"
 
@@ -3887,17 +3887,9 @@ msgstr "Tornerai a %s"
 msgid "Before you go…"
 msgstr "Prima di andartene…"
 
-#: views/assets/plans/standard/templates/deactivation-feedback.php:25
-msgid "A quick note on why helps us do better — and we read every one."
-msgstr "Due righe sul perché ci aiutano a migliorare, e le leggiamo tutte."
-
 #: views/assets/plans/standard/templates/deactivation-feedback.php:31
 msgid "Why are you deactivating?"
 msgstr "Perché stai disattivando il plugin?"
-
-#: views/assets/plans/standard/templates/deactivation-feedback.php:32
-msgid "Reason for deactivating"
-msgstr "Motivo della disattivazione"
 
 #: views/assets/plans/standard/templates/deactivation-feedback.php:38
 msgid "Not working as expected"
@@ -3920,41 +3912,41 @@ msgctxt "deactivation reason"
 msgid "Other"
 msgstr "Altro"
 
-#: views/assets/plans/standard/templates/deactivation-feedback.php:98
+#: views/assets/plans/standard/templates/deactivation-feedback.php:99
 msgid "Anything else?"
 msgstr "Altro da aggiungere?"
 
-#: views/assets/plans/standard/templates/deactivation-feedback.php:98
+#: views/assets/plans/standard/templates/deactivation-feedback.php:99
 msgid "(optional)"
 msgstr "(facoltativo)"
 
-#: views/assets/plans/standard/templates/deactivation-feedback.php:99
+#: views/assets/plans/standard/templates/deactivation-feedback.php:100
 msgid "Tell us what we could have done better…"
 msgstr "Dicci cosa avremmo potuto fare meglio…"
 
 #. translators: %s: URL of miniOrange support.
-#: views/assets/plans/standard/templates/deactivation-feedback.php:109
+#: views/assets/plans/standard/templates/deactivation-feedback.php:110
 #, php-format
 msgid "Running into trouble? <a href=\"%s\" target=\"_blank\" rel=\"noopener noreferrer\">Talk to support</a> — we can usually help."
 msgstr "Hai problemi? <a href=\"%s\" target=\"_blank\" rel=\"noopener noreferrer\">Parla con l’assistenza</a>: di solito possiamo aiutarti."
 
-#: views/assets/plans/standard/templates/deactivation-feedback.php:129
+#: views/assets/plans/standard/templates/deactivation-feedback.php:130
 msgid "It’s okay to follow up with me about this."
 msgstr "Va bene ricontattarmi in merito."
 
-#: views/assets/plans/standard/templates/deactivation-feedback.php:133
+#: views/assets/plans/standard/templates/deactivation-feedback.php:134
 msgid "Skip & deactivate"
 msgstr "Salta e disattiva"
 
-#: views/assets/plans/standard/templates/deactivation-feedback.php:136
+#: views/assets/plans/standard/templates/deactivation-feedback.php:137
 msgid "Submit & deactivate"
 msgstr "Invia e disattiva"
 
-#: views/assets/plans/standard/templates/deactivation-feedback.php:145
+#: views/assets/plans/standard/templates/deactivation-feedback.php:146
 msgid "Thanks for the feedback!"
 msgstr "Grazie per il feedback!"
 
-#: views/assets/plans/standard/templates/deactivation-feedback.php:146
+#: views/assets/plans/standard/templates/deactivation-feedback.php:147
 msgid "Deactivating the plugin…"
 msgstr "Disattivazione del plugin in corso…"
 
@@ -4088,3 +4080,15 @@ msgstr "Questo sito non accetta più connessioni IA dirette."
 #, php-format
 msgid "Connect your AI app through the miniOrange MCP Gateway, using this MCP server URL: %s"
 msgstr "Connetti la tua app di IA tramite il miniOrange MCP Gateway, usando questo URL del server MCP: %s"
+
+#: views/assets/plans/standard/templates/deactivation-feedback.php:25
+msgid "Choose a reason to submit — we read every one."
+msgstr ""
+
+#: views/assets/plans/standard/templates/deactivation-feedback.php:31
+msgid "(required)"
+msgstr ""
+
+#: views/assets/plans/standard/templates/deactivation-feedback.php:88
+msgid "Choose a reason to submit."
+msgstr ""
