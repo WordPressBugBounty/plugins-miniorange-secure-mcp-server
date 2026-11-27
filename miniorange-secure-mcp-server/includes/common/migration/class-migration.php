@@ -41,6 +41,12 @@ class Migration {
 	/** Plugin version the RBAC/other upgrade-only migrations last ran against. */
 	const MIGRATED_VERSION_OPTION = 'mosmcp_migrated_version';
 
+	/** When the plugin was first installed (Unix time). Never overwritten once set. */
+	const INSTALLED_AT_OPTION = 'mosmcp_installed_at';
+
+	/** Set to 1 when that time is an estimate (the site had the plugin before it was recorded). */
+	const INSTALLED_AT_ESTIMATED_OPTION = 'mosmcp_installed_at_estimated';
+
 	/**
 	 * Creates or updates the database schema and records the schema version.
 	 *
@@ -211,10 +217,48 @@ class Migration {
 		self::backfill_nhi_grants();
 		self::deduplicate_ability_grants();
 		self::backfill_rest_read_grants();
+		self::record_installed_at();
 
 		Tokens::ensure_salt();
 
 		update_option( self::DB_VERSION_OPTION, MOSMCP_VERSION, false );
+	}
+
+	/**
+	 * Records when the plugin was first installed, once.
+	 *
+	 * A fresh install (no schema version stored yet) gets the real time. A site that
+	 * already had the plugin before this was recorded gets the earliest date it has
+	 * data from (agent, OAuth client or activity-log entry), or now when it has none,
+	 * and is flagged as an estimate so nobody reads it as exact. Runs wherever the
+	 * schema is installed, so activation and plugin updates both cover it.
+	 *
+	 * @return void
+	 */
+	private static function record_installed_at() {
+		global $wpdb;
+
+		if ( (int) get_option( self::INSTALLED_AT_OPTION, 0 ) > 0 ) {
+			return;
+		}
+
+		// install() stores the schema version last, so none yet means a first install.
+		if ( false === get_option( self::DB_VERSION_OPTION ) ) {
+			add_option( self::INSTALLED_AT_OPTION, time(), '', false );
+			return;
+		}
+
+		$oldest = 0;
+		foreach ( array( NHI_Store::table(), Store::table( 'clients' ), Audit_Store::table() ) as $table ) {
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+			$first = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT MIN(created) FROM %i WHERE created > 0', $table ) );
+			if ( $first > 0 && ( 0 === $oldest || $first < $oldest ) ) {
+				$oldest = $first;
+			}
+		}
+
+		add_option( self::INSTALLED_AT_OPTION, $oldest > 0 ? $oldest : time(), '', false );
+		add_option( self::INSTALLED_AT_ESTIMATED_OPTION, 1, '', false );
 	}
 
 	/**

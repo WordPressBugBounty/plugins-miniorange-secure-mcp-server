@@ -147,6 +147,24 @@ class Connectivity_Checker {
 	}
 
 	/**
+	 * Adds the gateway's outgoing IPs from the last connectivity check to the
+	 * addresses the Wordfence abilities refuse to block, so an agent cannot cut
+	 * off its own connection.
+	 *
+	 * @param mixed $ips Addresses from earlier callbacks.
+	 * @return string[]
+	 */
+	public static function protected_gateway_ips( $ips ) {
+		$ips  = is_array( $ips ) ? $ips : array();
+		$last = self::last_run();
+		if ( null !== $last && ! empty( $last['allowlist_ips'] ) && is_array( $last['allowlist_ips'] ) ) {
+			$ips = array_merge( $ips, $last['allowlist_ips'] );
+		}
+
+		return $ips;
+	}
+
+	/**
 	 * Seconds until another run is allowed, 0 when one is.
 	 *
 	 * @return int

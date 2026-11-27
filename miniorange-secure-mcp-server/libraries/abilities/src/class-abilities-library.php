@@ -23,6 +23,8 @@ use MoSMCP\Abilities\Packs\Kadence\Kadence_Block_Guard;
 use MoSMCP\Abilities\Packs\Kadence\Kadence_Helpers;
 use MoSMCP\Abilities\Packs\Previews\Preview_Links;
 use MoSMCP\Abilities\Packs\Rankmath\Rankmath_Loader;
+use MoSMCP\Abilities\Packs\Updraftplus\Updraftplus_Loader;
+use MoSMCP\Abilities\Packs\Wordfence\Wordfence_Loader;
 use MoSMCP\Abilities\Packs\Theming\Customize\Customizer_Bridge;
 use MoSMCP\Abilities\Packs\Theming\Display_Check;
 use MoSMCP\Abilities\Packs\Theming\Draft\Theme_Preview;
@@ -63,7 +65,7 @@ class Abilities_Library {
 	 *                                      plugin owns their translations. Must be a non-empty string.
 	 *     @type string        $prefix      Ability-name and category-slug prefix (no slash). Default "mosmcp".
 	 *     @type string        $version     Version surfaced in developer notices. Default read from the VERSION file.
-	 *     @type string[]|null $packs       Allow-list of pack groups (core, woocommerce, acf, yoast, forms, kadence). Null = all.
+	 *     @type string[]|null $packs       Allow-list of pack groups (core, woocommerce, acf, yoast, forms, kadence, rankmath, wordfence, updraftplus). Null = all.
 	 * }
 	 * @return void
 	 * @throws \InvalidArgumentException When the required 'text_domain' is missing or empty.
@@ -203,6 +205,12 @@ class Abilities_Library {
 		if ( self::enabled( 'rankmath' ) ) {
 			Rankmath_Loader::register_categories();
 		}
+		if ( self::enabled( 'wordfence' ) ) {
+			Wordfence_Loader::register_categories();
+		}
+		if ( self::enabled( 'updraftplus' ) ) {
+			Updraftplus_Loader::register_categories();
+		}
 	}
 
 	/**
@@ -233,6 +241,12 @@ class Abilities_Library {
 		}
 		if ( self::enabled( 'rankmath' ) ) {
 			Rankmath_Loader::register_abilities();
+		}
+		if ( self::enabled( 'wordfence' ) ) {
+			Wordfence_Loader::register_abilities();
+		}
+		if ( self::enabled( 'updraftplus' ) ) {
+			Updraftplus_Loader::register_abilities();
 		}
 	}
 

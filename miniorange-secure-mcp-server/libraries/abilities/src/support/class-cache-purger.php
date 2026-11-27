@@ -59,7 +59,7 @@ class Cache_Purger {
 	 *
 	 * @var string[]
 	 */
-	const QUIET_OPTIONS = array( '_transient', '_site_transient', 'cron', 'mosmcp_', 'recently_edited', 'recently_activated', 'auto_updater', 'can_compress_scripts', 'db_upgraded', 'fresh_site', 'uninstall_plugins' );
+	const QUIET_OPTIONS = array( '_transient', '_site_transient', 'cron', 'mosmcp_', 'updraft_', 'recently_edited', 'recently_activated', 'auto_updater', 'can_compress_scripts', 'db_upgraded', 'fresh_site', 'uninstall_plugins' );
 
 	/**
 	 * Post meta key prefixes that never affect what visitors see.

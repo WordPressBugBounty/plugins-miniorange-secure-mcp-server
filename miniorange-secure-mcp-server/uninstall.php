@@ -23,6 +23,8 @@ use MoSMCP\Common\Services\OAuth\Tokens;
 Migration::drop_tables();
 
 delete_option( 'mosmcp_settings' );
+delete_option( Migration::INSTALLED_AT_OPTION );
+delete_option( Migration::INSTALLED_AT_ESTIMATED_OPTION );
 delete_option( Migration::DB_VERSION_OPTION );
 delete_option( Migration::GRANTS_BACKFILL_OPTION );
 delete_option( Migration::EXCLUSIVITY_BACKFILL_OPTION );

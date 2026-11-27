@@ -12,6 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 use MoSMCP\Common\Controllers\Contact\Abstract_Contact_Controller;
+use MoSMCP\Common\Migration\Migration;
 use WP_Error;
 use WP_REST_Request;
 use WP_REST_Response;
@@ -55,6 +56,14 @@ class Deactivation_Controller extends Abstract_Contact_Controller {
 		$current_user = wp_get_current_user();
 		$site_url     = get_site_url();
 
+		// Unknown only when no time could be recorded; an estimate is labelled as one.
+		$installed_at = (int) get_option( Migration::INSTALLED_AT_OPTION, 0 );
+		$days_active  = $installed_at > 0 ? (int) floor( ( time() - $installed_at ) / DAY_IN_SECONDS ) : -1;
+		$estimated    = (bool) get_option( Migration::INSTALLED_AT_ESTIMATED_OPTION, 0 );
+		$active_for   = $days_active >= 0
+			? $days_active . ( 1 === $days_active ? ' day' : ' days' ) . ' (installed ' . ( $estimated ? 'about ' : '' ) . gmdate( 'Y-m-d', $installed_at ) . ( $estimated ? ', estimated' : '' ) . ')'
+			: 'Unknown';
+
 		$subject = '[Secure MCP Server : ' . MOSMCP_VERSION . '] ' . $reason_label . ' - ' . $current_user->user_email;
 
 		$query = 'Reason :' . $reason_label;
@@ -72,9 +81,9 @@ class Deactivation_Controller extends Abstract_Contact_Controller {
 			. 'WordPress Version :' . esc_html( get_bloginfo( 'version' ) ) . '<br><br>'
 			. 'PHP Version :' . esc_html( phpversion() ) . '<br><br>'
 			. 'Database Version :' . esc_html( self::db_version() ) . '<br><br>'
+			. 'Plugin Active For :' . esc_html( $active_for ) . '<br><br>'
 			. 'Follow-up OK :' . ( $contact_ok ? 'Yes' : 'No' ) . '<br><br>'
 			. 'Query :' . $query . '<br><br>'
-			. self::plugin_config_snapshot()
 			. '</div>';
 
 		self::notify( $current_user->user_email, $subject, $content, false );

@@ -17,6 +17,7 @@ use MoSMCP\Common\Migration\Migration;
 use MoSMCP\Common\Plans\Plan_Registry;
 use MoSMCP\Common\Repositories\NHI_Store;
 use MoSMCP\Common\Repositories\Store;
+use MoSMCP\Common\Services\MCP\MCP_Server;
 use MoSMCP\Common\Utils\Utils;
 
 /**
@@ -438,6 +439,7 @@ class Admin_App {
 				'category'     => $category,
 				'required_cap' => $required_cap,
 				'object_level' => $object_level,
+				'destructive'  => MCP_Server::is_destructive( $ability ),
 			);
 		}
 

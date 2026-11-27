@@ -17,7 +17,7 @@ msgstr ""
 #. translators: %s: number of abilities.
 #: views/src/common/components/AbilitiesInfoPanel.jsx:29
 #: views/src/common/components/RoleAbilityMatrix.jsx:238
-#: views/src/common/pages/MemberAccessPage.jsx:68
+#: views/src/common/pages/MemberAccessPage.jsx:67
 #: includes/common/views/admin/class-member-dashboard-widget.php:119
 #, js-format,php-format
 msgid "%s ability"
@@ -25,8 +25,8 @@ msgid_plural "%s abilities"
 msgstr[0] "%s 個のアビリティ"
 
 #: views/src/common/components/AbilitiesInfoPanel.jsx:64
-#: views/src/common/pages/AbilitiesPage.jsx:31
-#: views/src/common/pages/DashboardPage.jsx:116
+#: views/src/common/pages/AbilitiesPage.jsx:30
+#: views/src/common/pages/DashboardPage.jsx:120
 msgid "Abilities"
 msgstr "アビリティ"
 
@@ -79,104 +79,106 @@ msgstr "表示を減らす"
 msgid "All agents"
 msgstr "すべてのエージェント"
 
-#: views/src/common/components/ActivityLog.jsx:64
-#: views/src/common/pages/NHIRegistryPage.jsx:155
+#: views/src/common/components/ActivityLog.jsx:61
+#: views/src/common/pages/NHIRegistryPage.jsx:180
 msgid "All statuses"
 msgstr "すべてのステータス"
 
-#: views/src/common/components/ActivityLog.jsx:72
+#: views/src/common/components/ActivityLog.jsx:66
 #: views/src/common/pages/MemberAccessPage.jsx:22
 #: views/src/common/pages/NHIDetailPage.jsx:77
 #: views/src/common/utils/nhiHelpers.js:77
 msgid "All abilities"
 msgstr "すべてのアビリティ"
 
-#: views/src/common/components/ActivityLog.jsx:78
+#: views/src/common/components/ActivityLog.jsx:70
 msgid "Search user…"
 msgstr "ユーザーを検索…"
 
 #. translators: %s: number of events.
-#: views/src/common/components/ActivityLog.jsx:87
+#: views/src/common/components/ActivityLog.jsx:79
 #, js-format
 msgid "%s event"
 msgid_plural "%s events"
 msgstr[0] "%s 件のイベント"
 
-#: views/src/common/components/ActivityLog.jsx:91
-#: views/src/common/components/DebugLogTable.jsx:72
+#: views/src/common/components/ActivityLog.jsx:83
+#: views/src/common/components/DebugLogTable.jsx:67
 #: views/src/common/components/RoleAbilityMatrix.jsx:337
 msgid "Clear"
 msgstr "クリア"
 
-#: views/src/common/components/ActivityLog.jsx:98
+#: views/src/common/components/ActivityLog.jsx:90
 msgid "No events match the current filters."
 msgstr "現在のフィルターに一致するイベントはありません。"
 
-#: views/src/common/components/ActivityLog.jsx:99
+#: views/src/common/components/ActivityLog.jsx:91
 msgid "No activity recorded yet. Events will appear here after the first MCP tool execution."
 msgstr "まだアクティビティは記録されていません。最初の MCP ツールが実行されると、ここにイベントが表示されます。"
 
-#: views/src/common/components/ActivityLog.jsx:104
+#: views/src/common/components/ActivityLog.jsx:55
+#: views/src/common/components/ActivityLog.jsx:96
 #: views/src/common/components/EventDetailPanel.jsx:100
-#: views/src/common/pages/DashboardPage.jsx:114
-#: views/src/common/pages/MemberAccessPage.jsx:63
+#: views/src/common/pages/DashboardPage.jsx:118
+#: views/src/common/pages/MemberAccessPage.jsx:62
 #: views/src/common/pages/NHIDetailPage.jsx:152
-#: views/src/common/pages/NHIRegistryPage.jsx:170
+#: views/src/common/pages/NHIRegistryPage.jsx:193
 msgid "Agent"
 msgstr "エージェント"
 
-#: views/src/common/components/ActivityLog.jsx:105
+#: views/src/common/components/ActivityLog.jsx:65
+#: views/src/common/components/ActivityLog.jsx:97
 #: views/src/common/components/RoleAbilityMatrix.jsx:261
-#: views/src/common/pages/AbilitiesPage.jsx:51
+#: views/src/common/pages/AbilitiesPage.jsx:50
 msgid "Ability"
 msgstr "アビリティ"
 
-#: views/src/common/components/ActivityLog.jsx:106
+#: views/src/common/components/ActivityLog.jsx:98
 #: views/src/common/components/DebugLogDetailPanel.jsx:98
 #: views/src/common/components/EventDetailPanel.jsx:85
 #: views/src/common/pages/NHIDetailPage.jsx:222
 msgid "User"
 msgstr "ユーザー"
 
-#: views/src/common/components/ActivityLog.jsx:107
-#: views/src/common/components/DebugLogTable.jsx:86
+#: views/src/common/components/ActivityLog.jsx:99
+#: views/src/common/components/DebugLogTable.jsx:81
 #: views/src/common/components/EventDetailPanel.jsx:103
 msgid "Client"
 msgstr "クライアント"
 
-#: views/src/common/components/ActivityLog.jsx:108
+#: views/src/common/components/ActivityLog.jsx:100
 #: views/src/common/components/EventDetailPanel.jsx:124
 msgid "Latency"
 msgstr "レイテンシ"
 
-#: views/src/common/components/ActivityLog.jsx:109
-#: views/src/common/components/DebugLogTable.jsx:87
+#: views/src/common/components/ActivityLog.jsx:101
+#: views/src/common/components/DebugLogTable.jsx:82
 msgid "When"
 msgstr "日時"
 
 #. translators: 1: current page number, 2: total number of pages.
-#: views/src/common/components/ActivityLog.jsx:161
-#: views/src/common/components/DebugLogTable.jsx:116
+#: views/src/common/components/ActivityLog.jsx:153
+#: views/src/common/components/DebugLogTable.jsx:111
 #, js-format
 msgid "Page %1$s of %2$s"
 msgstr "%1$s / %2$s ページ"
 
-#: views/src/common/components/ActivityLog.jsx:165
-#: views/src/common/components/DebugLogTable.jsx:120
+#: views/src/common/components/ActivityLog.jsx:157
+#: views/src/common/components/DebugLogTable.jsx:115
 msgid "Prev"
 msgstr "前へ"
 
-#: views/src/common/components/ActivityLog.jsx:168
-#: views/src/common/components/DebugLogTable.jsx:123
+#: views/src/common/components/ActivityLog.jsx:160
+#: views/src/common/components/DebugLogTable.jsx:118
 msgid "Next"
 msgstr "次へ"
 
-#: views/src/common/components/ClientPicker.jsx:88
-#: views/src/common/pages/ConnectPage.jsx:133
+#: views/src/common/components/ClientPicker.jsx:118
+#: views/src/common/pages/ConnectPage.jsx:134
 msgid "Any other AI"
 msgstr "その他の AI"
 
-#: views/src/common/components/ClientPicker.jsx:91
+#: views/src/common/components/ClientPicker.jsx:121
 msgid "AI client"
 msgstr "AI クライアント"
 
@@ -342,17 +344,17 @@ msgstr "ログエントリー"
 
 #: views/src/common/components/DebugLogDetailPanel.jsx:61
 #: views/src/common/components/EventDetailPanel.jsx:56
-#: views/src/common/components/HelpLauncher.jsx:60
+#: views/src/common/components/HelpLauncher.jsx:67
 #: views/src/common/components/Modal.jsx:50
 #: views/src/common/components/RegisterNHIModal.jsx:101
 #: views/src/common/components/RegisterNHIModal.jsx:108
-#: views/src/common/components/SetupGuideDrawer.jsx:178
+#: views/src/common/components/SetupGuideDrawer.jsx:189
 #: views/assets/plans/standard/templates/deactivation-feedback.php:14
 msgid "Close"
 msgstr "閉じる"
 
 #: views/src/common/components/DebugLogDetailPanel.jsx:81
-#: views/src/common/components/DebugLogTable.jsx:84
+#: views/src/common/components/DebugLogTable.jsx:79
 msgid "Message"
 msgstr "メッセージ"
 
@@ -382,7 +384,8 @@ msgid "Timestamp"
 msgstr "タイムスタンプ"
 
 #: views/src/common/components/DebugLogDetailPanel.jsx:97
-#: views/src/common/components/DebugLogTable.jsx:85
+#: views/src/common/components/DebugLogTable.jsx:49
+#: views/src/common/components/DebugLogTable.jsx:80
 msgid "Channel"
 msgstr "チャンネル"
 
@@ -409,37 +412,38 @@ msgstr "コンテキスト"
 msgid "All levels"
 msgstr "すべてのレベル"
 
-#: views/src/common/components/DebugLogTable.jsx:53
+#: views/src/common/components/DebugLogTable.jsx:50
 msgid "All channels"
 msgstr "すべてのチャンネル"
 
-#: views/src/common/components/DebugLogTable.jsx:59
+#: views/src/common/components/DebugLogTable.jsx:54
 msgid "Search messages…"
 msgstr "メッセージを検索…"
 
 #. translators: %s: number of log entries.
-#: views/src/common/components/DebugLogTable.jsx:68
+#: views/src/common/components/DebugLogTable.jsx:63
 #, js-format
 msgid "%s entry"
 msgid_plural "%s entries"
 msgstr[0] "%s 件"
 
-#: views/src/common/components/DebugLogTable.jsx:79
+#: views/src/common/components/DebugLogTable.jsx:74
 msgid "No log entries match the current filters."
 msgstr "現在のフィルターに一致するログエントリーはありません。"
 
-#: views/src/common/components/DebugLogTable.jsx:80
+#: views/src/common/components/DebugLogTable.jsx:75
 msgid "No debug events captured yet. Turn on capture above, then trigger the activity you want to troubleshoot."
 msgstr "まだデバッグイベントは記録されていません。上でキャプチャをオンにしてから、調査したい操作を実行してください。"
 
-#: views/src/common/components/DebugLogTable.jsx:83
+#: views/src/common/components/DebugLogTable.jsx:41
+#: views/src/common/components/DebugLogTable.jsx:78
 msgid "Level"
 msgstr "レベル"
 
 #: views/src/common/components/DirectDeprecationNotice.jsx:46
-#: views/src/common/components/TeamAccess.jsx:73
 #: views/src/common/components/Toast.jsx:11
 #: views/src/common/pages/NHIRegistryPage.jsx:105
+#: views/src/common/pages/NHIRegistryPage.jsx:135
 msgid "Dismiss"
 msgstr "閉じる"
 
@@ -491,20 +495,21 @@ msgstr "イベント ID"
 msgid "Using something else?"
 msgstr "別の環境をお使いですか？"
 
-#: views/src/common/components/HelpLauncher.jsx:54
-#: views/src/common/components/HelpLauncher.jsx:57
+#: views/src/common/components/HelpLauncher.jsx:61
+#: views/src/common/components/HelpLauncher.jsx:64
 msgid "Contact Support"
 msgstr "サポートに問い合わせ"
 
-#: views/src/common/components/HelpLauncher.jsx:58
+#: views/src/common/components/HelpLauncher.jsx:65
 msgid "Get help from the miniOrange team."
 msgstr "miniOrange チームのサポートを受けられます。"
 
-#: views/src/common/components/HelpLauncher.jsx:70
+#: views/src/common/components/HelpfulLinksPanel.jsx:64
+#: views/src/common/components/HelpLauncher.jsx:77
 msgid "Need help?"
 msgstr "お困りですか？"
 
-#: views/src/common/components/HelpLauncher.jsx:71
+#: views/src/common/components/HelpLauncher.jsx:78
 msgid "Contact support"
 msgstr "サポートに問い合わせ"
 
@@ -596,7 +601,7 @@ msgid "Every action stays scoped to the roles and abilities you allow."
 msgstr "すべての操作は、許可した権限グループとアビリティの範囲内に限定されます。"
 
 #: views/src/common/components/QuickStart.jsx:104
-#: views/src/common/pages/NHIRegistryPage.jsx:145
+#: views/src/common/pages/NHIRegistryPage.jsx:172
 msgid "Register your first agent"
 msgstr "最初のエージェントを登録"
 
@@ -609,9 +614,9 @@ msgid "Open the setup guide"
 msgstr "セットアップガイドを開く"
 
 #: views/src/common/components/QuickStart.jsx:129
-#: views/src/common/layouts/AppShell.jsx:129
-#: views/src/common/layouts/AppShell.jsx:131
-#: views/src/common/pages/TroubleshootingPage.jsx:28
+#: views/src/common/layouts/AppShell.jsx:122
+#: views/src/common/layouts/AppShell.jsx:124
+#: views/src/common/pages/TroubleshootingPage.jsx:27
 msgid "Troubleshooting"
 msgstr "トラブルシューティング"
 
@@ -625,10 +630,10 @@ msgid "Role & ability policy"
 msgstr "権限グループとアビリティのポリシー"
 
 #: views/src/common/components/RegisterNHIModal.jsx:17
-#: views/src/common/layouts/AppShell.jsx:31
-#: views/src/common/layouts/AppShell.jsx:111
-#: views/src/common/pages/ConnectPage.jsx:86
-#: views/src/common/pages/MemberAccessPage.jsx:80
+#: views/src/common/layouts/AppShell.jsx:29
+#: views/src/common/layouts/AppShell.jsx:110
+#: views/src/common/pages/ConnectPage.jsx:87
+#: views/src/common/pages/MemberAccessPage.jsx:79
 msgid "Connect to AI"
 msgstr "AI に接続"
 
@@ -641,8 +646,8 @@ msgid "Failed to create agent."
 msgstr "エージェントを作成できませんでした。"
 
 #: views/src/common/components/RegisterNHIModal.jsx:88
-#: views/src/common/pages/AuditLogsPage.jsx:49
-#: views/src/common/pages/DebugLogsPage.jsx:106
+#: views/src/common/pages/AuditLogsPage.jsx:48
+#: views/src/common/pages/DebugLogsPage.jsx:105
 #: views/src/common/pages/NHIDetailPage.jsx:289
 #: includes/common/views/oauth/class-consent-view.php:267
 msgid "Cancel"
@@ -673,7 +678,7 @@ msgid "View Agent"
 msgstr "エージェントを表示"
 
 #: views/src/common/components/RegisterNHIModal.jsx:112
-#: views/src/common/pages/NHIRegistryPage.jsx:124
+#: views/src/common/pages/NHIRegistryPage.jsx:151
 msgid "Register Agent"
 msgstr "エージェントを登録"
 
@@ -758,7 +763,7 @@ msgid "Users"
 msgstr "ユーザー"
 
 #: views/src/common/components/RoleAbilityMatrix.jsx:66
-#: includes/common/views/admin/class-admin-app.php:211
+#: includes/common/views/admin/class-admin-app.php:212
 msgid "Site"
 msgstr "サイト"
 
@@ -776,7 +781,7 @@ msgstr "設定できる権限グループまたはアビリティがありませ
 
 #. translators: %s: number of roles.
 #: views/src/common/components/RoleAbilityMatrix.jsx:231
-#: views/src/common/pages/DashboardPage.jsx:140
+#: views/src/common/pages/DashboardPage.jsx:144
 #: views/src/common/utils/nhiHelpers.js:84
 #, js-format,php-format
 msgid "%s role"
@@ -879,42 +884,42 @@ msgid "Granted but unusable — turn off"
 msgstr "付与済みですが使用できません。オフにしてください"
 
 #. translators: <cap/> is a capability name such as delete_posts.
-#: views/src/common/components/RoleAbilityMatrix.jsx:419
+#: views/src/common/components/RoleAbilityMatrix.jsx:424
 msgid "Requires <cap/>"
 msgstr "<cap/> 権限が必要"
 
 #. translators: 1: role name, 2: route group name.
-#: views/src/common/components/RoleAbilityMatrix.jsx:429
+#: views/src/common/components/RoleAbilityMatrix.jsx:457
 #, js-format
 msgid "%1$s can’t be granted any %2$s route here — each is either owned by another NHI or requires a capability %1$s lacks"
 msgstr "%1$sには、ここでは%2$sのルートを付与できません。いずれも別の NHI が所有しているか、%1$sにない権限が必要です"
 
 #. translators: 1: role name, 2: ability group name such as Content.
-#: views/src/common/components/RoleAbilityMatrix.jsx:432
+#: views/src/common/components/RoleAbilityMatrix.jsx:460
 #, js-format
 msgid "%1$s can’t be granted any %2$s ability here — each is either owned by another NHI or requires a capability %1$s lacks"
 msgstr "%1$sには、ここでは%2$sのアビリティを付与できません。いずれも別の NHI が所有しているか、%1$sにない権限が必要です"
 
 #. translators: 1: route group name, 2: role name, 3: routes granted, 4: routes in the group.
-#: views/src/common/components/RoleAbilityMatrix.jsx:440
+#: views/src/common/components/RoleAbilityMatrix.jsx:468
 #, js-format
 msgid "Clear all %1$s routes for %2$s (%3$s/%4$s)"
 msgstr "%2$sの%1$sルートをすべてクリア（%3$s/%4$s）"
 
 #. translators: 1: route group name, 2: role name, 3: routes granted, 4: routes in the group.
-#: views/src/common/components/RoleAbilityMatrix.jsx:443
+#: views/src/common/components/RoleAbilityMatrix.jsx:471
 #, js-format
 msgid "Grant all %1$s routes for %2$s (%3$s/%4$s)"
 msgstr "%2$sに%1$sルートをすべて付与（%3$s/%4$s）"
 
 #. translators: 1: ability group name such as Content, 2: role name, 3: abilities granted, 4: abilities in the group.
-#: views/src/common/components/RoleAbilityMatrix.jsx:448
+#: views/src/common/components/RoleAbilityMatrix.jsx:476
 #, js-format
 msgid "Clear all %1$s abilities for %2$s (%3$s/%4$s)"
 msgstr "%2$sの%1$sアビリティをすべてクリア（%3$s/%4$s）"
 
 #. translators: 1: ability group name such as Content, 2: role name, 3: abilities granted, 4: abilities in the group.
-#: views/src/common/components/RoleAbilityMatrix.jsx:451
+#: views/src/common/components/RoleAbilityMatrix.jsx:479
 #, js-format
 msgid "Grant all %1$s abilities for %2$s (%3$s/%4$s)"
 msgstr "%2$sに%1$sアビリティをすべて付与（%3$s/%4$s）"
@@ -965,6 +970,7 @@ msgstr "コネクタまたはサーバーの URL を求められた箇所に、�
 #: views/src/common/components/SetupGuideDrawer.jsx:46
 #: views/src/common/components/SetupGuideDrawer.jsx:58
 #: views/src/common/components/SetupGuideDrawer.jsx:71
+#: views/src/common/components/SetupGuideDrawer.jsx:86
 msgid "Enter your site’s address"
 msgstr "サイトのアドレスを入力"
 
@@ -976,6 +982,7 @@ msgstr "接続するサイトを尋ねられたら、サイトの URL を貼り�
 #: views/src/common/components/SetupGuideDrawer.jsx:47
 #: views/src/common/components/SetupGuideDrawer.jsx:59
 #: views/src/common/components/SetupGuideDrawer.jsx:72
+#: views/src/common/components/SetupGuideDrawer.jsx:87
 msgid "Sign in & approve"
 msgstr "ログインして許可"
 
@@ -994,6 +1001,7 @@ msgstr "<a>miniOrange MCP for WordPress</a> を開き、<strong>Connect</strong>
 #: views/src/common/components/SetupGuideDrawer.jsx:46
 #: views/src/common/components/SetupGuideDrawer.jsx:58
 #: views/src/common/components/SetupGuideDrawer.jsx:71
+#: views/src/common/components/SetupGuideDrawer.jsx:86
 msgid "You’ll land on the sign-in gateway — paste your site’s URL there."
 msgstr "ログイン用のゲートウェイ画面が開くので、そこにサイトの URL を貼り付けます。"
 
@@ -1010,6 +1018,7 @@ msgid "Open <a>MCP Server for WordPress</a> and click <strong>Install Plugin</st
 msgstr "<a>MCP Server for WordPress</a> を開き、<strong>Install Plugin</strong> をクリックします。"
 
 #: views/src/common/components/SetupGuideDrawer.jsx:57
+#: views/src/common/components/SetupGuideDrawer.jsx:85
 msgid "Click Sign in"
 msgstr "「Sign in」をクリック"
 
@@ -1018,6 +1027,7 @@ msgid "Open the plugin in ChatGPT and click Sign in."
 msgstr "ChatGPT でプラグインを開き、「Sign in」をクリックします。"
 
 #: views/src/common/components/SetupGuideDrawer.jsx:59
+#: views/src/common/components/SetupGuideDrawer.jsx:87
 msgid "Log in with your WordPress account and click Allow access. That’s it."
 msgstr "WordPress アカウントでログインし、「アクセスを許可」をクリックします。これで完了です。"
 
@@ -1041,60 +1051,59 @@ msgstr "Cursor が開いて確認を求められるので、「Add plugin」を�
 msgid "Log in with your WordPress account and click Allow access. Cursor can now use your allowed tools."
 msgstr "WordPress アカウントでログインし、「アクセスを許可」をクリックします。これで Cursor から許可したツールを使用できます。"
 
-#: views/src/common/components/SetupGuideDrawer.jsx:92
+#: views/src/common/components/SetupGuideDrawer.jsx:103
 msgid "Connect using a <strong>Gemini Pro</strong> plan."
 msgstr "<strong>Gemini Pro</strong> プランで接続してください。"
 
-#: views/src/common/components/SetupGuideDrawer.jsx:95
+#: views/src/common/components/SetupGuideDrawer.jsx:106
 msgid "Needs <strong>Perplexity Pro, Max or Enterprise</strong>."
 msgstr "<strong>Perplexity Pro、Max、または Enterprise</strong> が必要です。"
 
-#: views/src/common/components/SetupGuideDrawer.jsx:96
+#: views/src/common/components/SetupGuideDrawer.jsx:107
 msgid "The free plan has no custom connectors."
 msgstr "無料プランではカスタムコネクタを利用できません。"
 
-#: views/src/common/components/SetupGuideDrawer.jsx:108
+#: views/src/common/components/SetupGuideDrawer.jsx:119
 msgid "Already have the ChatGPT plugin installed, or coming from ChatGPT?"
 msgstr "ChatGPT プラグインをインストール済み、または ChatGPT から移動してきましたか？"
 
-#: views/src/common/components/SetupGuideDrawer.jsx:111
+#: views/src/common/components/SetupGuideDrawer.jsx:122
 msgid "Just go back to that browser tab and click <strong>Re-check</strong> to finish."
 msgstr "元のブラウザーのタブに戻り、<strong>Re-check</strong> をクリックすれば完了です。"
 
 #. translators: %s: AI app name, such as Claude.
-#: views/src/common/components/SetupGuideDrawer.jsx:170
-#: views/src/common/components/SetupGuideDrawer.jsx:176
+#: views/src/common/components/SetupGuideDrawer.jsx:181
+#: views/src/common/components/SetupGuideDrawer.jsx:187
 #, js-format
 msgid "Connect %s"
 msgstr "%s を接続"
 
-#: views/src/common/components/SetupGuideDrawer.jsx:173
-#: views/src/common/pages/ConnectPage.jsx:85
+#: views/src/common/components/SetupGuideDrawer.jsx:184
 msgid "Setup"
 msgstr "セットアップ"
 
-#: views/src/common/components/SetupGuideDrawer.jsx:201
+#: views/src/common/components/SetupGuideDrawer.jsx:212
 msgid "Can’t find “Connectors” or “Add MCP server”?"
 msgstr "「コネクタ」や「MCP サーバーを追加」が見つかりませんか？"
 
-#: views/src/common/components/SetupGuideDrawer.jsx:203
+#: views/src/common/components/SetupGuideDrawer.jsx:214
 msgid "Your AI plan may need that feature enabled first — the full guide has screenshots for each app."
 msgstr "ご利用の AI プランで、先にその機能を有効にする必要がある場合があります。詳しいガイドにはアプリごとのスクリーンショットがあります。"
 
 #. translators: %s: AI app name, such as Gemini.
-#: views/src/common/components/SetupGuideDrawer.jsx:206
+#: views/src/common/components/SetupGuideDrawer.jsx:217
 #, js-format
 msgid "Your %s plan may need that feature enabled first — the full guide has screenshots for each app."
 msgstr "ご利用の %s プランで、先にその機能を有効にする必要がある場合があります。詳しいガイドにはアプリごとのスクリーンショットがあります。"
 
 #. translators: %s: AI app name, such as Claude.
-#: views/src/common/components/SetupGuideDrawer.jsx:216
+#: views/src/common/components/SetupGuideDrawer.jsx:227
 #: views/src/common/pages/ConnectPage.jsx:42
 #, js-format
 msgid "%s setup guide"
 msgstr "%s セットアップガイド"
 
-#: views/src/common/components/SetupGuideDrawer.jsx:217
+#: views/src/common/components/SetupGuideDrawer.jsx:228
 msgid "Full setup guide"
 msgstr "詳しいセットアップガイド"
 
@@ -1123,33 +1132,8 @@ msgid "Nobody shares an admin password or API key, and every action is logged un
 msgstr "管理者パスワードや API キーを共有する必要はなく、すべての操作は実行したユーザーの名前で記録されます。"
 
 #: views/src/common/components/TeamAccess.jsx:38
-#: views/src/common/components/TeamAccess.jsx:45
 msgid "Choose abilities per role"
 msgstr "権限グループごとにアビリティを選択"
-
-#: views/src/common/components/TeamAccess.jsx:45
-msgid "In an agent, tick what each role may use."
-msgstr "エージェントで、各権限グループが使用できるものにチェックを入れます。"
-
-#: views/src/common/components/TeamAccess.jsx:46
-msgid "Each user connects their own AI"
-msgstr "各ユーザーが自分の AI を接続"
-
-#: views/src/common/components/TeamAccess.jsx:46
-msgid "Using their own WordPress credentials."
-msgstr "各自の WordPress のログイン情報を使用します。"
-
-#: views/src/common/components/TeamAccess.jsx:47
-msgid "AI stays within the role"
-msgstr "AI は権限グループの範囲内で動作"
-
-#: views/src/common/components/TeamAccess.jsx:47
-msgid "Every action is logged under their name."
-msgstr "すべての操作はそのユーザーの名前で記録されます。"
-
-#: views/src/common/components/TeamAccess.jsx:70
-msgid "Role-based AI access"
-msgstr "権限グループに基づく AI アクセス"
 
 #: views/src/common/components/TroubleshootingGuide.jsx:36
 msgid "Likely this one"
@@ -1167,145 +1151,104 @@ msgstr "一覧を読み込めませんでした。ページを再読み込みし
 msgid "Other possible causes"
 msgstr "その他の考えられる原因"
 
-#: views/src/common/components/WhatsNew.jsx:29
-#: views/src/common/components/WhatsNew.jsx:34
-#: views/src/common/components/WhatsNew.jsx:36
-msgid "What’s new"
-msgstr "新機能"
-
-#. translators: %s: plugin version number, such as 12.1.0.
-#: views/src/common/components/WhatsNew.jsx:43
-#, js-format
-msgid "Version %s"
-msgstr "バージョン %s"
-
-#: views/src/common/components/WhatsNew.jsx:44
-msgid "Latest"
-msgstr "最新"
-
-#: views/src/common/layouts/AppShell.jsx:20
+#: views/src/common/layouts/AppShell.jsx:18
 #: views/src/common/pages/DashboardPage.jsx:65
 msgid "Dashboard"
 msgstr "ダッシュボード"
 
-#: views/src/common/layouts/AppShell.jsx:21
+#: views/src/common/layouts/AppShell.jsx:19
 #: views/src/common/pages/NHIDetailPage.jsx:148
-#: views/src/common/pages/NHIRegistryPage.jsx:117
+#: views/src/common/pages/NHIRegistryPage.jsx:144
 msgid "AI Agents"
 msgstr "AI エージェント"
 
-#: views/src/common/layouts/AppShell.jsx:21
-#: views/src/common/pages/DashboardPage.jsx:101
+#: views/src/common/layouts/AppShell.jsx:19
+#: views/src/common/pages/DashboardPage.jsx:105
 msgid "Agents"
 msgstr "エージェント"
 
-#: views/src/common/layouts/AppShell.jsx:21
+#: views/src/common/layouts/AppShell.jsx:19
 msgid "Choose what each role's AI can use."
 msgstr "各権限グループの AI が使用できるものを選択します。"
 
-#: views/src/common/layouts/AppShell.jsx:24
+#: views/src/common/layouts/AppShell.jsx:22
 #: views/src/common/pages/NHIDetailPage.jsx:34
 msgid "Activity"
 msgstr "アクティビティ"
 
-#: views/src/common/layouts/AppShell.jsx:27
-#: views/src/common/pages/AuditLogsPage.jsx:30
+#: views/src/common/layouts/AppShell.jsx:25
+#: views/src/common/pages/AuditLogsPage.jsx:29
 msgid "Activity Log"
 msgstr "アクティビティログ"
 
-#: views/src/common/layouts/AppShell.jsx:27
+#: views/src/common/layouts/AppShell.jsx:25
 msgid "Every tool call, with its full trace."
 msgstr "すべてのツール呼び出しとその詳細なトレース。"
 
-#: views/src/common/layouts/AppShell.jsx:28
-#: views/src/common/pages/DebugLogsPage.jsx:58
+#: views/src/common/layouts/AppShell.jsx:26
+#: views/src/common/pages/DebugLogsPage.jsx:57
 msgid "Debug Log"
 msgstr "デバッグログ"
 
-#: views/src/common/layouts/AppShell.jsx:28
+#: views/src/common/layouts/AppShell.jsx:26
 msgid "Low-level events for troubleshooting."
 msgstr "トラブルシューティング用の低レベルイベント。"
 
-#: views/src/common/layouts/AppShell.jsx:107
+#: views/src/common/layouts/AppShell.jsx:106
 msgid "My Access"
 msgstr "マイアクセス"
 
-#: views/src/common/layouts/AppShell.jsx:123
-#: views/src/common/layouts/AppShell.jsx:125
-msgid "Setup Guide"
-msgstr "セットアップガイド"
-
-#: views/src/common/layouts/AppShell.jsx:140
-msgid "View context"
-msgstr "表示モード"
-
-#: views/src/common/layouts/AppShell.jsx:142
-msgid "Admin"
-msgstr "管理者"
-
-#: views/src/common/layouts/AppShell.jsx:145
-msgid "Member"
-msgstr "メンバー"
-
-#: views/src/common/pages/AbilitiesPage.jsx:30
-msgid "Plugin"
-msgstr "プラグイン"
-
-#: views/src/common/pages/AbilitiesPage.jsx:33
+#: views/src/common/pages/AbilitiesPage.jsx:32
 msgid "All abilities registered with the WordPress Abilities API. These are exposed as MCP tools to connected AI clients."
 msgstr "WordPress Abilities API に登録されているすべてのアビリティです。これらは、接続された AI クライアントに MCP ツールとして公開されます。"
 
-#: views/src/common/pages/AbilitiesPage.jsx:46
+#: views/src/common/pages/AbilitiesPage.jsx:45
 msgid "No abilities registered"
 msgstr "登録されているアビリティはありません"
 
-#: views/src/common/pages/AbilitiesPage.jsx:46
+#: views/src/common/pages/AbilitiesPage.jsx:45
 msgid "Abilities are registered by this plugin and other WordPress plugins via the Abilities API. None are registered yet."
 msgstr "アビリティは、このプラグインや他の WordPress プラグインによって Abilities API を通じて登録されます。まだ何も登録されていません。"
 
-#: views/src/common/pages/AbilitiesPage.jsx:52
+#: views/src/common/pages/AbilitiesPage.jsx:51
 msgid "Label"
 msgstr "ラベル"
 
-#: views/src/common/pages/AbilitiesPage.jsx:53
+#: views/src/common/pages/AbilitiesPage.jsx:52
 msgid "Category"
 msgstr "カテゴリー"
 
-#: views/src/common/pages/AbilitiesPage.jsx:79
+#: views/src/common/pages/AbilitiesPage.jsx:78
 msgid "Input schema"
 msgstr "入力スキーマ"
 
-#: views/src/common/pages/AbilitiesPage.jsx:80
+#: views/src/common/pages/AbilitiesPage.jsx:79
 msgid "Output schema"
 msgstr "出力スキーマ"
 
-#: views/src/common/pages/AuditLogsPage.jsx:29
-msgid "Observability"
-msgstr "オブザーバビリティ"
-
-#: views/src/common/pages/AuditLogsPage.jsx:32
+#: views/src/common/pages/AuditLogsPage.jsx:31
 msgid "Every ability execution across every agent. Click a row to inspect the full trace."
 msgstr "すべてのエージェントによるアビリティの実行履歴です。行をクリックすると詳細なトレースを確認できます。"
 
-#: views/src/common/pages/AuditLogsPage.jsx:36
-#: views/src/common/pages/DebugLogsPage.jsx:67
+#: views/src/common/pages/AuditLogsPage.jsx:35
+#: views/src/common/pages/DebugLogsPage.jsx:66
 #: views/src/common/pages/NHIDetailPage.jsx:249
 msgid "Refresh"
 msgstr "更新"
 
-#: views/src/common/pages/AuditLogsPage.jsx:37
+#: views/src/common/pages/AuditLogsPage.jsx:36
 msgid "Clear logs"
 msgstr "ログをクリア"
 
-#: views/src/common/pages/AuditLogsPage.jsx:48
+#: views/src/common/pages/AuditLogsPage.jsx:47
 msgid "Clear activity log"
 msgstr "アクティビティログをクリア"
 
-#: views/src/common/pages/AuditLogsPage.jsx:50
+#: views/src/common/pages/AuditLogsPage.jsx:49
 msgid "Clear all logs"
 msgstr "すべてのログをクリア"
 
-#: views/src/common/pages/AuditLogsPage.jsx:53
+#: views/src/common/pages/AuditLogsPage.jsx:52
 msgid "This will permanently delete all activity log entries. This action cannot be undone."
 msgstr "アクティビティログのすべてのエントリーが完全に削除されます。この操作は取り消せません。"
 
@@ -1319,110 +1262,109 @@ msgstr "対応アプリ"
 msgid "Go to <a>%s</a>"
 msgstr "<a>%s</a> へ移動"
 
-#: views/src/common/pages/ConnectPage.jsx:87
+#: views/src/common/pages/ConnectPage.jsx:88
 msgid "Connect an AI client to your site in four steps."
 msgstr "4 つのステップで AI クライアントをサイトに接続します。"
 
-#: views/src/common/pages/ConnectPage.jsx:99
+#: views/src/common/pages/ConnectPage.jsx:100
 msgid "An agent must be enabled in AI Agents, otherwise no tools appear. Set this up first."
 msgstr "「AI エージェント」でエージェントを有効にしないと、ツールは表示されません。先にこちらを設定してください。"
 
-#: views/src/common/pages/ConnectPage.jsx:101
+#: views/src/common/pages/ConnectPage.jsx:102
 msgid "Open AI Agents"
 msgstr "AI エージェントを開く"
 
 #. translators: %s: step number.
-#: views/src/common/pages/ConnectPage.jsx:109
-#: views/src/common/pages/ConnectPage.jsx:143
-#: views/src/common/pages/ConnectPage.jsx:154
-#: views/src/common/pages/ConnectPage.jsx:162
+#: views/src/common/pages/ConnectPage.jsx:110
+#: views/src/common/pages/ConnectPage.jsx:144
+#: views/src/common/pages/ConnectPage.jsx:155
+#: views/src/common/pages/ConnectPage.jsx:163
 #, js-format
 msgid "Step %s"
 msgstr "ステップ %s"
 
-#: views/src/common/pages/ConnectPage.jsx:110
+#: views/src/common/pages/ConnectPage.jsx:111
 msgid "Create a connector in your AI client (ChatGPT, Claude, Cursor, Gemini, etc.)"
 msgstr "AI クライアント（ChatGPT、Claude、Cursor、Gemini など）でコネクタを作成"
 
-#: views/src/common/pages/ConnectPage.jsx:111
+#: views/src/common/pages/ConnectPage.jsx:112
 msgid "Add a custom connector / remote MCP server. The exact path depends on the client:"
 msgstr "カスタムコネクタ / リモート MCP サーバーを追加します。具体的な手順はクライアントによって異なります："
 
 #. translators: button label in ChatGPT.
-#: views/src/common/pages/ConnectPage.jsx:117
+#: views/src/common/pages/ConnectPage.jsx:118
 msgid "Install Plugin"
 msgstr "Install Plugin"
 
 #. translators: button label in Cursor.
-#: views/src/common/pages/ConnectPage.jsx:127
+#: views/src/common/pages/ConnectPage.jsx:128
 msgid "Add to Cursor"
 msgstr "Add to Cursor"
 
 #. translators: button label in Cursor.
-#: views/src/common/pages/ConnectPage.jsx:129
+#: views/src/common/pages/ConnectPage.jsx:130
 msgid "Add plugin"
 msgstr "Add plugin"
 
 #. translators: %s: Cursor chat command.
-#: views/src/common/pages/ConnectPage.jsx:132
+#: views/src/common/pages/ConnectPage.jsx:133
 #, js-format
 msgid "Or run <code>%s</code> in Cursor’s chat."
 msgstr "または、Cursor のチャットで <code>%s</code> を実行します。"
 
-#: views/src/common/pages/ConnectPage.jsx:133
+#: views/src/common/pages/ConnectPage.jsx:134
 msgid "Look for a “custom connector” or “remote MCP server” option — any client that supports MCP works the same way."
 msgstr "「カスタムコネクタ」または「リモート MCP サーバー」のオプションを探してください。MCP に対応したクライアントであれば、どれも同じ方法で設定できます。"
 
-#: views/src/common/pages/ConnectPage.jsx:144
+#: views/src/common/pages/ConnectPage.jsx:145
 msgid "Paste the MCP URL"
 msgstr "MCP URL を貼り付け"
 
-#: views/src/common/pages/ConnectPage.jsx:145
+#: views/src/common/pages/ConnectPage.jsx:146
 msgid "Point the connector at the <strong>miniOrange Gateway</strong>, then tell it which site to connect. If you used the ChatGPT, Claude or Cursor app above, the gateway URL is already filled in, so you only need to enter your site URL."
 msgstr "コネクタの接続先を <strong>miniOrange Gateway</strong> に設定し、接続するサイトを指定します。上記の ChatGPT、Claude、Cursor アプリを使用した場合は、ゲートウェイ URL がすでに入力されているため、サイトの URL を入力するだけです。"
 
-#: views/src/common/pages/ConnectPage.jsx:155
+#: views/src/common/pages/ConnectPage.jsx:156
 msgid "Sign in and approve"
 msgstr "ログインして許可"
 
-#: views/src/common/pages/ConnectPage.jsx:156
+#: views/src/common/pages/ConnectPage.jsx:157
 msgid "Sign in with your own WordPress account and click <strong>Allow access</strong> on the approval screen. It shows your role and exactly which abilities your AI will get."
 msgstr "ご自身の WordPress アカウントでログインし、同意画面で<strong>アクセスを許可</strong>をクリックします。この画面には、あなたの権限グループと、AI に付与されるアビリティが正確に表示されます。"
 
-#: views/src/common/pages/ConnectPage.jsx:163
+#: views/src/common/pages/ConnectPage.jsx:164
 msgid "Use the abilities"
 msgstr "アビリティを使用"
 
-#: views/src/common/pages/ConnectPage.jsx:164
+#: views/src/common/pages/ConnectPage.jsx:165
 msgid "The abilities granted to your role now appear as tools in the AI client. That's it."
 msgstr "あなたの権限グループに付与されたアビリティが、AI クライアントにツールとして表示されます。これで完了です。"
 
-#: views/src/common/pages/ConnectPage.jsx:170
+#: views/src/common/pages/ConnectPage.jsx:171
 msgid "Need more detail?"
 msgstr "さらに詳しく知りたいですか？"
 
-#: views/src/common/pages/ConnectPage.jsx:171
+#: views/src/common/pages/ConnectPage.jsx:172
 msgid "Screenshots and per-client walkthroughs are in the full setup guide."
 msgstr "スクリーンショットやクライアントごとの手順は、詳しいセットアップガイドに掲載しています。"
 
-#: views/src/common/pages/ConnectPage.jsx:174
+#: views/src/common/pages/ConnectPage.jsx:175
 msgid "Open setup guide"
 msgstr "セットアップガイドを開く"
 
 #. translators: %s: success rate as a whole-number percentage.
-#: views/src/common/pages/DashboardPage.jsx:53
+#: views/src/common/pages/DashboardPage.jsx:54
 #, js-format
 msgid "%s%%"
 msgstr "%s%%"
 
 #. translators: %s: number of successful calls.
-#: views/src/common/pages/DashboardPage.jsx:58
+#: views/src/common/pages/DashboardPage.jsx:59
 #, js-format
 msgid "%s successful"
 msgid_plural "%s successful"
 msgstr[0] "%s 件成功"
 
-#: views/src/common/pages/DashboardPage.jsx:64
 #: views/src/common/pages/NHIDetailPage.jsx:28
 msgid "Overview"
 msgstr "概要"
@@ -1469,42 +1411,42 @@ msgstr "%sms"
 msgid "successful calls"
 msgstr "成功した呼び出し"
 
-#: views/src/common/pages/DashboardPage.jsx:102
+#: views/src/common/pages/DashboardPage.jsx:106
 msgid "Non-human identities with role-based ability policies"
 msgstr "権限グループごとのアビリティポリシーを持つ非人間アイデンティティ"
 
-#: views/src/common/pages/DashboardPage.jsx:108
+#: views/src/common/pages/DashboardPage.jsx:112
 msgid "No agents yet. Create one in AI Agents to allow AI clients to use abilities over MCP."
 msgstr "まだエージェントがありません。「AI エージェント」でエージェントを作成すると、AI クライアントが MCP 経由でアビリティを使用できるようになります。"
 
-#: views/src/common/pages/DashboardPage.jsx:115
+#: views/src/common/pages/DashboardPage.jsx:119
 #: views/src/common/pages/NHIDetailPage.jsx:222
 msgid "Roles"
 msgstr "権限グループ"
 
-#: views/src/common/pages/DashboardPage.jsx:117
+#: views/src/common/pages/DashboardPage.jsx:121
 #: views/src/common/pages/NHIDetailPage.jsx:338
 msgid "Created"
 msgstr "作成日"
 
-#: views/src/common/pages/DashboardPage.jsx:136
+#: views/src/common/pages/DashboardPage.jsx:140
 #: views/src/common/pages/NHIDetailPage.jsx:339
 msgid "None"
 msgstr "なし"
 
-#: views/src/common/pages/DashboardPage.jsx:162
+#: views/src/common/pages/DashboardPage.jsx:166
 msgid "Recent activity"
 msgstr "最近のアクティビティ"
 
-#: views/src/common/pages/DashboardPage.jsx:163
+#: views/src/common/pages/DashboardPage.jsx:167
 msgid "Latest executions"
 msgstr "最新の実行"
 
-#: views/src/common/pages/DashboardPage.jsx:166
+#: views/src/common/pages/DashboardPage.jsx:170
 msgid "View all"
 msgstr "すべて表示"
 
-#: views/src/common/pages/DashboardPage.jsx:173
+#: views/src/common/pages/DashboardPage.jsx:177
 #: views/src/common/pages/NHIDetailPage.jsx:380
 msgid "No executions yet."
 msgstr "まだ実行履歴はありません。"
@@ -1529,79 +1471,74 @@ msgstr "デバッグログをクリアしました。"
 msgid "Failed to refresh debug logs."
 msgstr "デバッグログを更新できませんでした。"
 
-#: views/src/common/pages/DebugLogsPage.jsx:57
-msgid "Diagnostics"
-msgstr "診断"
-
-#: views/src/common/pages/DebugLogsPage.jsx:60
+#: views/src/common/pages/DebugLogsPage.jsx:59
 msgid "Internal diagnostic events for MCP, OAuth, and tool-call troubleshooting — independent of your server’s own PHP/WordPress debug log. Failures are always recorded, without usernames or IP addresses. Turn capture on for full detail."
 msgstr "MCP、OAuth、ツール呼び出しのトラブルシューティング用の内部診断イベントです。サーバー自体の PHP / WordPress デバッグログとは別に記録されます。失敗は常に記録されますが、ユーザー名や IP アドレスは含まれません。詳細をすべて記録するにはキャプチャをオンにしてください。"
 
-#: views/src/common/pages/DebugLogsPage.jsx:65
+#: views/src/common/pages/DebugLogsPage.jsx:64
 msgid "Pause capture"
 msgstr "キャプチャを一時停止"
 
-#: views/src/common/pages/DebugLogsPage.jsx:65
+#: views/src/common/pages/DebugLogsPage.jsx:64
 msgid "Start capture"
 msgstr "キャプチャを開始"
 
 #. translators: %s: maximum number of log entries exported.
-#: views/src/common/pages/DebugLogsPage.jsx:73
+#: views/src/common/pages/DebugLogsPage.jsx:72
 #, js-format
 msgid "Exports the full log (up to %s most recent entries) as a .log file"
 msgstr "ログ全体（最新 %s 件まで）を .log ファイルとしてエクスポートします"
 
-#: views/src/common/pages/DebugLogsPage.jsx:74
+#: views/src/common/pages/DebugLogsPage.jsx:73
 msgid "Download Logs"
 msgstr "ログをダウンロード"
 
-#: views/src/common/pages/DebugLogsPage.jsx:76
+#: views/src/common/pages/DebugLogsPage.jsx:75
 msgid "Clear log"
 msgstr "ログをクリア"
 
-#: views/src/common/pages/DebugLogsPage.jsx:97
+#: views/src/common/pages/DebugLogsPage.jsx:96
 msgid "Capture is on — new MCP, OAuth, and tool-call events are being recorded. Turn it off when you're done so it isn't writing to your database all the time."
 msgstr "キャプチャがオンです。MCP、OAuth、ツール呼び出しの新しいイベントを記録しています。データベースへの書き込みが続かないよう、作業が終わったらオフにしてください。"
 
-#: views/src/common/pages/DebugLogsPage.jsx:98
+#: views/src/common/pages/DebugLogsPage.jsx:97
 msgid "Capture is paused. Failures are still recorded; turn it on to record all new events."
 msgstr "キャプチャは一時停止中です。失敗は引き続き記録されます。新しいイベントをすべて記録するにはオンにしてください。"
 
-#: views/src/common/pages/DebugLogsPage.jsx:105
+#: views/src/common/pages/DebugLogsPage.jsx:104
 msgid "Clear debug log"
 msgstr "デバッグログをクリア"
 
-#: views/src/common/pages/DebugLogsPage.jsx:107
+#: views/src/common/pages/DebugLogsPage.jsx:106
 msgid "Clear all entries"
 msgstr "すべてのエントリーをクリア"
 
-#: views/src/common/pages/DebugLogsPage.jsx:110
+#: views/src/common/pages/DebugLogsPage.jsx:109
 msgid "This will permanently delete every debug log entry. This action cannot be undone."
 msgstr "デバッグログのすべてのエントリーが完全に削除されます。この操作は取り消せません。"
 
-#: views/src/common/pages/MemberAccessPage.jsx:31
 #: views/src/common/pages/NHIDetailPage.jsx:29
-#: views/src/common/pages/NHIRegistryPage.jsx:171
+#: views/src/common/pages/NHIRegistryPage.jsx:194
 msgid "Access"
 msgstr "アクセス"
 
-#: views/src/common/pages/MemberAccessPage.jsx:32
+#: views/src/common/pages/MemberAccessPage.jsx:31
 msgid "Your AI Access"
 msgstr "あなたの AI アクセス"
 
-#: views/src/common/pages/MemberAccessPage.jsx:48
+#: views/src/common/pages/MemberAccessPage.jsx:47
 msgid "No abilities assigned to your role yet"
 msgstr "あなたの権限グループにはまだアビリティが割り当てられていません"
 
-#: views/src/common/pages/MemberAccessPage.jsx:48
+#: views/src/common/pages/MemberAccessPage.jsx:47
 msgid "An administrator needs to grant abilities to your role in an agent before your AI can use any."
 msgstr "AI がアビリティを使用するには、管理者がエージェントであなたの権限グループにアビリティを付与する必要があります。"
 
-#: views/src/common/pages/MemberAccessPage.jsx:54
+#: views/src/common/pages/MemberAccessPage.jsx:53
 msgid "Your role has access to <strong>all abilities</strong> through a migrated agent."
 msgstr "あなたの権限グループは、移行されたエージェントを通じて<strong>すべてのアビリティ</strong>にアクセスできます。"
 
-#: views/src/common/pages/MemberAccessPage.jsx:79
+#: views/src/common/pages/MemberAccessPage.jsx:78
 msgid "Ready to connect? Link your AI client to start using these abilities."
 msgstr "接続の準備はできましたか？AI クライアントを接続して、これらのアビリティを使い始めましょう。"
 
@@ -1616,9 +1553,9 @@ msgid "People connected"
 msgstr "接続中のユーザー"
 
 #: views/src/common/pages/NHIDetailPage.jsx:35
-#: includes/common/hooks/class-hooks.php:371
-#: includes/common/hooks/class-hooks.php:389
-#: includes/common/views/admin/class-admin-app.php:213
+#: includes/common/hooks/class-hooks.php:375
+#: includes/common/hooks/class-hooks.php:393
+#: includes/common/views/admin/class-admin-app.php:214
 msgid "Settings"
 msgstr "設定"
 
@@ -1746,14 +1683,14 @@ msgstr "無効化された NHI は、再度有効にするまで何も付与し�
 
 #: views/src/common/pages/NHIDetailPage.jsx:274
 #: views/src/common/pages/NHIDetailPage.jsx:337
-#: views/src/common/pages/NHIRegistryPage.jsx:156
-#: views/src/common/pages/NHIRegistryPage.jsx:172
+#: views/src/common/pages/NHIRegistryPage.jsx:181
+#: views/src/common/pages/NHIRegistryPage.jsx:195
 msgid "Enabled"
 msgstr "有効"
 
 #: views/src/common/pages/NHIDetailPage.jsx:274
 #: views/src/common/pages/NHIDetailPage.jsx:337
-#: views/src/common/pages/NHIRegistryPage.jsx:157
+#: views/src/common/pages/NHIRegistryPage.jsx:182
 msgid "Disabled"
 msgstr "無効"
 
@@ -1800,7 +1737,9 @@ msgstr "サイト全体のすべての NHI に適用されます。下のルー�
 msgid "Configuration"
 msgstr "構成"
 
+#: views/src/common/components/ActivityLog.jsx:60
 #: views/src/common/pages/NHIDetailPage.jsx:337
+#: views/src/common/pages/NHIRegistryPage.jsx:179
 msgid "Status"
 msgstr "ステータス"
 
@@ -1858,77 +1797,65 @@ msgstr "移行が完了しました"
 msgid "Your existing connections were migrated to role-based access. Each agent keeps the abilities it previously allowed, now assigned to the <strong>Administrator</strong> role only. Review each agent and grant other roles as needed."
 msgstr "既存の接続は権限グループ単位のアクセスに移行されました。各エージェントは以前許可していたアビリティを引き続き保持していますが、割り当て先は<strong>管理者</strong>権限グループのみになっています。各エージェントを確認し、必要に応じて他の権限グループにも付与してください。"
 
-#: views/src/common/pages/NHIRegistryPage.jsx:116
-msgid "Security"
-msgstr "セキュリティ"
-
-#: views/src/common/pages/NHIRegistryPage.jsx:119
-msgid "Choose which abilities each WordPress role’s AI may use. Everyone on your team connects their own AI with their own login, and gets the abilities their role is granted across every enabled agent."
-msgstr "WordPress の各権限グループの AI が使用できるアビリティを選択します。チームの全員が自分のログインで自分の AI を接続し、有効なすべてのエージェントを通じて、自分の権限グループに付与されたアビリティを利用できます。"
-
-#: views/src/common/pages/NHIRegistryPage.jsx:123
+#: views/src/common/pages/NHIRegistryPage.jsx:150
 msgid "Test Connection"
 msgstr "接続テスト"
 
-#: views/src/common/pages/NHIRegistryPage.jsx:142
+#: views/src/common/pages/NHIRegistryPage.jsx:169
 msgid "Sent here by an AI client that couldn’t find an agent? Register one below, then go back to that browser tab and click <strong>Re-check</strong> — no further steps needed here."
 msgstr "エージェントが見つからなかった AI クライアントからこのページに案内されましたか？下でエージェントを登録してから、元のブラウザーのタブに戻って <strong>Re-check</strong> をクリックしてください。ここでの操作はそれ以上必要ありません。"
 
-#: views/src/common/pages/NHIRegistryPage.jsx:145
+#: views/src/common/pages/NHIRegistryPage.jsx:172
 msgid "No agents yet"
 msgstr "エージェントはまだありません"
 
-#: views/src/common/pages/NHIRegistryPage.jsx:145
+#: views/src/common/pages/NHIRegistryPage.jsx:172
 msgid "MCP tool calls are blocked until at least one agent is enabled. Register your first agent and assign, per role, the abilities AI clients may use."
 msgstr "少なくとも 1 つのエージェントが有効になるまで、MCP ツール呼び出しはブロックされます。最初のエージェントを登録し、AI クライアントが使用できるアビリティを権限グループごとに割り当ててください。"
 
-#: views/src/common/pages/NHIRegistryPage.jsx:151
+#: views/src/common/pages/NHIRegistryPage.jsx:177
 msgid "Search agents…"
 msgstr "エージェントを検索…"
 
 #. translators: 1: a count, 2: the total or limit it is out of.
-#: views/src/common/pages/NHIRegistryPage.jsx:164
+#: views/src/common/pages/NHIRegistryPage.jsx:187
 #, js-format
 msgid "%1$s of %2$s"
 msgstr "%1$s / %2$s"
 
-#: views/src/common/pages/NHIRegistryPage.jsx:176
+#: views/src/common/pages/NHIRegistryPage.jsx:199
 msgid "No agents match. Try clearing the filters."
 msgstr "一致するエージェントはありません。フィルターをクリアしてみてください。"
 
-#: views/src/common/pages/TroubleshootingPage.jsx:27
-msgid "Help"
-msgstr "ヘルプ"
-
-#: views/src/common/pages/TroubleshootingPage.jsx:29
+#: views/src/common/pages/TroubleshootingPage.jsx:28
 msgid "Find out why an AI app can’t connect to your site, and how to fix it."
 msgstr "AI アプリがサイトに接続できない原因と、その解決方法を確認します。"
 
-#: views/src/common/pages/TroubleshootingPage.jsx:43
+#: views/src/common/pages/TroubleshootingPage.jsx:42
 msgid "Can AI connect to your site?"
 msgstr "AI はサイトに接続できますか？"
 
-#: views/src/common/pages/TroubleshootingPage.jsx:44
+#: views/src/common/pages/TroubleshootingPage.jsx:43
 msgid "Run a test to find out. It takes a few seconds."
 msgstr "テストを実行して確認してください。数秒で終わります。"
 
-#: views/src/common/pages/TroubleshootingPage.jsx:48
+#: views/src/common/pages/TroubleshootingPage.jsx:47
 msgid "Test again"
 msgstr "再テスト"
 
-#: views/src/common/pages/TroubleshootingPage.jsx:48
+#: views/src/common/pages/TroubleshootingPage.jsx:47
 msgid "Test connection"
 msgstr "接続テスト"
 
-#: views/src/common/pages/TroubleshootingPage.jsx:66
+#: views/src/common/pages/TroubleshootingPage.jsx:65
 msgid "Hide common problems"
 msgstr "よくある問題を閉じる"
 
-#: views/src/common/pages/TroubleshootingPage.jsx:66
+#: views/src/common/pages/TroubleshootingPage.jsx:65
 msgid "Browse common problems"
 msgstr "よくある問題を見る"
 
-#: views/src/common/pages/TroubleshootingPage.jsx:74
+#: views/src/common/pages/TroubleshootingPage.jsx:73
 msgid "Still stuck? Use <strong>Copy for support</strong> after a test and send it with your request. The headset icon, bottom-right, opens support."
 msgstr "解決しない場合は、テスト後に<strong>サポート用にコピー</strong>を使い、お問い合わせと一緒に送信してください。右下のヘッドセットアイコンからサポートを開けます。"
 
@@ -2003,18 +1930,13 @@ msgstr "自分の WordPress アカウントでログインし、「アクセス�
 msgid "To see which abilities your role can use, open: %s"
 msgstr "自分の権限グループで使用できるアビリティを確認するには、次を開いてください：%s"
 
-#: views/src/plans/standard/components/UpgradeLink.jsx:10
+#: views/src/plans/standard/components/UpgradeRow.jsx:19
+msgid "Premium"
+msgstr "プレミアム"
+
+#: views/src/plans/standard/components/UpgradeLink.jsx:11
 msgid "See the Premium plans and pricing (opens in a new tab)"
 msgstr "プレミアムプランと料金を見る（新しいタブで開きます）"
-
-#: views/src/plans/standard/components/UpgradeLink.jsx:15
-msgid "See Premium Plans"
-msgstr "プレミアムプランを見る"
-
-#. Plugin Name of the plugin
-#: miniorange-secure-mcp-server.php
-msgid "Secure MCP Server for Claude, ChatGPT, Gemini, Cursor and other AI Agents"
-msgstr "Claude、ChatGPT、Gemini、Cursor などの AI エージェント向けの Secure MCP Server"
 
 #. Plugin URI of the plugin
 #: miniorange-secure-mcp-server.php
@@ -2037,7 +1959,7 @@ msgid "https://www.miniorange.com/"
 msgstr "https://www.miniorange.com/"
 
 #. translators: %d: HTTP status code returned by the notification API.
-#: includes/common/controllers/contact/class-abstract-contact-controller.php:272
+#: includes/common/controllers/contact/class-abstract-contact-controller.php:117
 #, php-format
 msgid "The notification API returned an error (HTTP %d)."
 msgstr "通知 API がエラーを返しました（HTTP %d）。"
@@ -2105,21 +2027,21 @@ msgstr "1 つ以上のアビリティがすでに別の NHI に割り当てら�
 msgid "Failed to update settings."
 msgstr "設定を更新できませんでした。"
 
-#: includes/common/hooks/class-hooks.php:430
-#: includes/common/hooks/class-hooks.php:431
-#: includes/common/hooks/class-hooks.php:465
-#: includes/common/hooks/class-hooks.php:466
-#: includes/common/views/admin/class-admin-app.php:206
+#: includes/common/hooks/class-hooks.php:434
+#: includes/common/hooks/class-hooks.php:435
+#: includes/common/hooks/class-hooks.php:469
+#: includes/common/hooks/class-hooks.php:470
+#: includes/common/views/admin/class-admin-app.php:207
 #: includes/common/views/oauth/class-consent-view.php:146
 msgid "Secure MCP Server"
 msgstr "Secure MCP Server"
 
-#: includes/common/hooks/class-hooks.php:439
-#: includes/common/hooks/class-hooks.php:440
+#: includes/common/hooks/class-hooks.php:443
+#: includes/common/hooks/class-hooks.php:444
 msgid "My AI Access"
 msgstr "マイ AI アクセス"
 
-#: includes/common/migration/class-migration.php:254
+#: includes/common/migration/class-migration.php:298
 msgid "Migrated client"
 msgstr "移行されたクライアント"
 
@@ -3310,23 +3232,23 @@ msgid "This tool call was refused by the site's policy."
 msgstr "このツールの呼び出しはサイトのポリシーにより拒否されました。"
 
 #. translators: %s: ability name.
-#: includes/common/services/mcp/class-mcp-server.php:1418
+#: includes/common/services/mcp/class-mcp-server.php:1440
 #, php-format
 msgid "Unknown tool: this site has no ability named %s. List the abilities this connection can use, and use one of those names exactly."
 msgstr "不明なツール：このサイトには %s という名前のアビリティはありません。この接続で使用できるアビリティを一覧表示し、そのいずれかの名前を正確に使用してください。"
 
 #. translators: 1: ability name, 2: comma-separated role names, 3: admin page URL.
-#: includes/common/services/mcp/class-mcp-server.php:1429
+#: includes/common/services/mcp/class-mcp-server.php:1451
 #, php-format
 msgid "The ability %1$s exists on this site, but it is not switched on for this account's role (%2$s) in any active AI agent, so it cannot be used through this connection. Tell the person: a site administrator can turn it on in WordPress under Secure MCP Server, AI Agents, then the agent's Access tab: %3$s"
 msgstr "アビリティ %1$s はこのサイトに存在しますが、有効な AI エージェントのいずれにおいても、このアカウントの権限グループ（%2$s）に対して有効になっていないため、この接続では使用できません。利用者には次のように伝えてください：サイト管理者が WordPress の Secure MCP Server > AI エージェント > 該当エージェントの「アクセス」タブで有効にできます。%3$s"
 
-#: includes/common/services/mcp/class-mcp-server.php:1431
+#: includes/common/services/mcp/class-mcp-server.php:1453
 msgid "no role"
 msgstr "権限グループなし"
 
 #. translators: %s: ability name.
-#: includes/common/services/mcp/class-mcp-server.php:1452
+#: includes/common/services/mcp/class-mcp-server.php:1474
 #, php-format
 msgid "The ability %s exists on this site, but the site's configuration hides it from AI clients (the MOSMCP_EXPOSED_PREFIXES setting or a developer filter). Only a site developer can change that."
 msgstr "アビリティ %s はこのサイトに存在しますが、サイトの設定（MOSMCP_EXPOSED_PREFIXES 設定または開発者フィルター）により AI クライアントには表示されません。これを変更できるのはサイトの開発者だけです。"
@@ -3566,7 +3488,7 @@ msgstr "インストール済みテーマの一覧。"
 msgid "WooCommerce"
 msgstr "WooCommerce"
 
-#: includes/plans/standard/controllers/feedback/class-deactivation-controller.php:39
+#: includes/plans/standard/controllers/feedback/class-deactivation-controller.php:40
 msgid "Reason is required."
 msgstr "理由は必須です。"
 
@@ -3650,47 +3572,47 @@ msgid_plural "%s months"
 msgstr[0] "%s か月"
 
 #. translators: %s: how long the plugin has been active, such as "3 weeks". Keep <strong>%s</strong> exactly as is.
-#: views/public/plans/standard/js/deactivation-feedback.js:166
+#: views/public/plans/standard/js/deactivation-feedback.js:171
 #, js-format
 msgid "You’ve had Secure MCP Server active for <strong>%s</strong>."
 msgstr "Secure MCP Server をご利用いただいて <strong>%s</strong>になります。"
 
 #. translators: %s: the user's email address. Keep <strong>%s</strong> exactly as is.
-#: views/public/plans/standard/js/deactivation-feedback.js:174
+#: views/public/plans/standard/js/deactivation-feedback.js:180
 #, js-format
 msgid "It’s okay to follow up with me at <strong>%s</strong> about this."
 msgstr "この件について <strong>%s</strong> 宛てに連絡してもかまいません。"
 
 #. translators: %s: the user's first name.
-#: views/public/plans/standard/js/deactivation-feedback.js:268
+#: views/public/plans/standard/js/deactivation-feedback.js:274
 #, js-format
 msgid "Thank you, %s!"
 msgstr "%s さん、ありがとうございます！"
 
-#: views/public/plans/standard/js/deactivation-feedback.js:268
+#: views/public/plans/standard/js/deactivation-feedback.js:274
 msgid "Thank you!"
 msgstr "ありがとうございます！"
 
-#: views/public/plans/standard/js/deactivation-feedback.js:269
+#: views/public/plans/standard/js/deactivation-feedback.js:275
 msgid "A real person reads every note. Deactivating now…"
 msgstr "いただいたメッセージはすべてスタッフが読んでいます。無効化しています…"
 
 #. translators: %s: the user's first name.
-#: views/public/plans/standard/js/deactivation-feedback.js:272
+#: views/public/plans/standard/js/deactivation-feedback.js:278
 #, js-format
 msgid "Thanks, %s."
 msgstr "%s さん、ありがとうございます。"
 
-#: views/public/plans/standard/js/deactivation-feedback.js:272
+#: views/public/plans/standard/js/deactivation-feedback.js:278
 msgid "Thanks."
 msgstr "ありがとうございます。"
 
-#: views/public/plans/standard/js/deactivation-feedback.js:273
+#: views/public/plans/standard/js/deactivation-feedback.js:279
 msgid "We couldn’t reach our servers, but no worries — deactivating now…"
 msgstr "サーバーに接続できませんでしたが、問題ありません。無効化しています…"
 
-#: includes/common/views/admin/class-admin-app.php:176
-#: includes/common/views/admin/class-admin-app.php:193
+#: includes/common/views/admin/class-admin-app.php:177
+#: includes/common/views/admin/class-admin-app.php:194
 msgid "You do not have permission to access this page."
 msgstr "このページにアクセスする権限がありません。"
 
@@ -3710,27 +3632,27 @@ msgstr "Yoast SEO"
 msgid "Rank Math"
 msgstr "Rank Math"
 
-#: includes/common/views/admin/class-dormant-abilities-provider.php:113
+#: includes/common/views/admin/class-dormant-abilities-provider.php:127
 msgid "Contact Form 7"
 msgstr "Contact Form 7"
 
-#: includes/common/views/admin/class-dormant-abilities-provider.php:120
+#: includes/common/views/admin/class-dormant-abilities-provider.php:134
 msgid "WPForms"
 msgstr "WPForms"
 
-#: includes/common/views/admin/class-dormant-abilities-provider.php:127
+#: includes/common/views/admin/class-dormant-abilities-provider.php:141
 msgid "Gravity Forms"
 msgstr "Gravity Forms"
 
-#: includes/common/views/admin/class-dormant-abilities-provider.php:134
+#: includes/common/views/admin/class-dormant-abilities-provider.php:148
 msgid "Fluent Forms"
 msgstr "Fluent Forms"
 
-#: includes/common/views/admin/class-dormant-abilities-provider.php:141
+#: includes/common/views/admin/class-dormant-abilities-provider.php:155
 msgid "Kadence Blocks"
 msgstr "Kadence Blocks"
 
-#: includes/common/views/admin/class-dormant-abilities-provider.php:148
+#: includes/common/views/admin/class-dormant-abilities-provider.php:162
 msgid "Kadence Theme"
 msgstr "Kadence Theme"
 
@@ -3945,7 +3867,7 @@ msgid_plural "%s roles"
 msgstr[0] "権限グループ：%s"
 
 #. translators: button label in Claude.
-#: views/src/common/pages/ConnectPage.jsx:122
+#: views/src/common/pages/ConnectPage.jsx:123
 msgctxt "button in the Claude app"
 msgid "Connect"
 msgstr "Connect"
@@ -3956,7 +3878,7 @@ msgid "Granting a route is only half of it — this NHI must also be granted <st
 msgstr "ルートを付与するだけでは不十分です。この NHI には、「アクセス」タブで、GET 用の<strong>REST ルートを読み取る</strong>と、書き込み用の<strong>REST ルートを呼び出す</strong>も付与しておく必要があります。"
 
 #. translators: %s: ability name.
-#: includes/common/services/mcp/class-mcp-server.php:1442
+#: includes/common/services/mcp/class-mcp-server.php:1464
 #, php-format
 msgid "The ability %s is not available to this account. On a multisite network, plugin tools work only for a user who is allowed to manage plugins for the whole network."
 msgstr "アビリティ %s は、このアカウントでは利用できません。マルチサイトネットワークでは、プラグイン関連のツールは、ネットワーク全体のプラグインを管理する権限を持つユーザーのみが使用できます。"
@@ -3981,19 +3903,19 @@ msgstr "読み取るルート。パスのプレースホルダーを埋めたも
 msgid "Query parameters for the GET request."
 msgstr "GET リクエストのクエリパラメーター。"
 
-#: includes/common/views/admin/class-admin-app.php:207
+#: includes/common/views/admin/class-admin-app.php:208
 msgid "Agents, connections, and abilities are kept on each site. Choose a site to open its settings."
 msgstr "エージェント、接続、アビリティは各サイトごとに保持されます。サイトを選択して、その設定を開いてください。"
 
-#: includes/common/views/admin/class-admin-app.php:212
+#: includes/common/views/admin/class-admin-app.php:213
 msgid "Address"
 msgstr "アドレス"
 
-#: includes/common/views/admin/class-admin-app.php:219
+#: includes/common/views/admin/class-admin-app.php:220
 msgid "No sites were found on this network."
 msgstr "このネットワークにサイトが見つかりませんでした。"
 
-#: includes/common/views/admin/class-admin-app.php:232
+#: includes/common/views/admin/class-admin-app.php:233
 msgid "Open settings"
 msgstr "設定を開く"
 
@@ -4003,18 +3925,18 @@ msgid "“<name/>” is ready"
 msgstr "「<name/>」の準備ができました"
 
 #. translators: %s: the Apache config file name, shown as code; do not translate it.
-#: views/src/common/pages/TroubleshootingPage.jsx:60
+#: views/src/common/pages/TroubleshootingPage.jsx:59
 #, js-format
 msgid "Back up your <code>%s</code> (or Nginx server block) before changing it."
 msgstr "変更する前に <code>%s</code>（または Nginx のサーバーブロック）をバックアップしてください。"
 
 #. translators: <name/> is the user's display name, in bold. <roles/> is their role names.
-#: views/src/common/pages/MemberAccessPage.jsx:37
+#: views/src/common/pages/MemberAccessPage.jsx:36
 msgid "Signed in as <name/> · role: <roles/>. These are the abilities your AI can use once you connect it."
 msgstr "<name/> としてログイン中 · 権限グループ：<roles/>。AI を接続すると、以下のアビリティを使用できます。"
 
 #. translators: <name/> is the user's display name, in bold.
-#: views/src/common/pages/MemberAccessPage.jsx:40
+#: views/src/common/pages/MemberAccessPage.jsx:39
 msgid "Signed in as <name/>. These are the abilities your AI can use once you connect it."
 msgstr "<name/> としてログイン中。AI を接続すると、以下のアビリティを使用できます。"
 
@@ -4064,12 +3986,116 @@ msgstr "この MCP サーバー URL を使用して、miniOrange MCP Gateway 経
 
 #: views/assets/plans/standard/templates/deactivation-feedback.php:25
 msgid "Choose a reason to submit — we read every one."
-msgstr ""
+msgstr "送信するには理由を選択してください。いただいた回答はすべて読んでいます。"
 
 #: views/assets/plans/standard/templates/deactivation-feedback.php:31
 msgid "(required)"
-msgstr ""
+msgstr "（必須）"
 
 #: views/assets/plans/standard/templates/deactivation-feedback.php:88
 msgid "Choose a reason to submit."
-msgstr ""
+msgstr "送信するには理由を選択してください。"
+
+#. translators: %s: roughly how long the plugin has been active, such as "3 weeks". Keep <strong>%s</strong> exactly as is.
+#: views/public/plans/standard/js/deactivation-feedback.js:168
+#, js-format
+msgid "You’ve had Secure MCP Server for about <strong>%s</strong>."
+msgstr "Secure MCP Server をご利用いただいて約 <strong>%s</strong>になります。"
+
+#: views/src/common/components/HelpfulLinksPanel.jsx:7
+msgid "Request a demo"
+msgstr "デモを依頼"
+
+#: views/src/common/components/HelpfulLinksPanel.jsx:7
+msgid "See it in action with our team."
+msgstr "チームが実際の動作をご案内します。"
+
+#: views/src/common/components/HelpfulLinksPanel.jsx:8
+msgid "Setup guides"
+msgstr "セットアップガイド"
+
+#: views/src/common/components/HelpfulLinksPanel.jsx:8
+msgid "Connect your AI step by step."
+msgstr "AI の接続手順をステップごとに確認できます。"
+
+#: views/src/common/components/HelpfulLinksPanel.jsx:9
+msgid "Supported abilities"
+msgstr "対応アビリティ"
+
+#: views/src/common/components/HelpfulLinksPanel.jsx:9
+msgid "See what your AI can do on WordPress."
+msgstr "WordPress で AI ができることを確認できます。"
+
+#: views/src/common/components/HelpfulLinksPanel.jsx:10
+msgid "Documentation"
+msgstr "ドキュメント"
+
+#: views/src/common/components/HelpfulLinksPanel.jsx:10
+msgid "Learn how the plugin works."
+msgstr "プラグインの仕組みを確認できます。"
+
+#: views/src/common/components/HelpfulLinksPanel.jsx:11
+msgid "Support"
+msgstr "サポート"
+
+#: views/src/common/components/HelpfulLinksPanel.jsx:11
+msgid "Get help from our team."
+msgstr "チームからサポートを受けられます。"
+
+#: views/src/common/components/RoleAbilityMatrix.jsx:404
+msgid "Destructive — grant with care"
+msgstr "破壊的 — 付与は慎重に"
+
+#: views/src/common/components/RoleAbilityMatrix.jsx:431
+#: views/src/common/components/RoleAbilityMatrix.jsx:432
+msgid "Destructive: can delete or remove data. Grant with care."
+msgstr "破壊的：データを削除または消去できます。慎重に付与してください。"
+
+#: views/src/common/components/SetupGuideDrawer.jsx:82
+msgid "Find the plugin"
+msgstr "プラグインを探す"
+
+#: views/src/common/components/SetupGuideDrawer.jsx:83
+msgid "In Codex, open <strong>Plugins</strong> and search for <strong>MCP Server for WordPress</strong>."
+msgstr "Codex で <strong>Plugins</strong> を開き、<strong>MCP Server for WordPress</strong> を検索します。"
+
+#: views/src/common/components/SetupGuideDrawer.jsx:85
+msgid "Open the plugin in Codex and click Sign in."
+msgstr "Codex でプラグインを開き、「Sign in」をクリックします。"
+
+#: views/src/common/layouts/AppShell.jsx:68
+msgid "Switch to admin"
+msgstr "管理者表示に切り替え"
+
+#: views/src/common/layouts/AppShell.jsx:68
+msgid "Switch to member"
+msgstr "メンバー表示に切り替え"
+
+#: views/src/common/pages/NHIRegistryPage.jsx:146
+msgid "Choose which abilities each WordPress role’s AI may use. A role gets the abilities it is granted across every enabled agent."
+msgstr "WordPress の各権限グループの AI が使用できるアビリティを選択します。権限グループには、有効なすべてのエージェントを通じて付与されたアビリティが適用されます。"
+
+#: views/src/plans/standard/components/UpgradeLink.jsx:16
+msgid "Upgrade"
+msgstr "アップグレード"
+
+#: views/src/plans/standard/components/UpgradeRow.jsx:18
+msgid "Compare plans"
+msgstr "プランを比較"
+
+#: views/src/plans/standard/components/UpgradeRow.jsx:21
+msgid "See what each plan adds."
+msgstr "各プランで追加される機能を確認できます。"
+
+#. Plugin Name of the plugin
+#: miniorange-secure-mcp-server.php
+msgid "Secure MCP Server for Claude, ChatGPT, Gemini, Cursor and other AI MCP Agents"
+msgstr "Claude、ChatGPT、Gemini、Cursor などの AI MCP エージェント向けの Secure MCP Server"
+
+#: includes/common/views/admin/class-dormant-abilities-provider.php:113
+msgid "Wordfence Security"
+msgstr "Wordfence Security"
+
+#: includes/common/views/admin/class-dormant-abilities-provider.php:120
+msgid "UpdraftPlus"
+msgstr "UpdraftPlus"

@@ -110,6 +110,20 @@ class Dormant_Abilities_Provider {
 				},
 			),
 			array(
+				'label'  => __( 'Wordfence Security', 'miniorange-secure-mcp-server' ),
+				'count'  => 17,
+				'active' => static function () {
+					return defined( 'WORDFENCE_VERSION' );
+				},
+			),
+			array(
+				'label'  => __( 'UpdraftPlus', 'miniorange-secure-mcp-server' ),
+				'count'  => 12,
+				'active' => static function () {
+					return defined( 'UPDRAFTPLUS_DIR' );
+				},
+			),
+			array(
 				'label'  => __( 'Contact Form 7', 'miniorange-secure-mcp-server' ),
 				'count'  => 12,
 				'active' => static function () {

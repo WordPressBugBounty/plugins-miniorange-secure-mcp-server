@@ -162,8 +162,14 @@
 			return;
 		}
 		var el = $( 'mosmcp-df-tenure' );
-		/* translators: %s: how long the plugin has been active, such as "3 weeks". Keep <strong>%s</strong> exactly as is. */
-		fillWithStrong( el, __( 'You’ve had Secure MCP Server active for <strong>%s</strong>.', 'miniorange-secure-mcp-server' ), 'You’ve had Secure MCP Server active for <strong>%s</strong>.', tenurePhrase( days ) );
+		if ( MOSMCPDeactivation.daysActiveEstimated ) {
+			// The install time was worked out from the site's data rather than recorded, so it is not stated as exact.
+			/* translators: %s: roughly how long the plugin has been active, such as "3 weeks". Keep <strong>%s</strong> exactly as is. */
+			fillWithStrong( el, __( 'You’ve had Secure MCP Server for about <strong>%s</strong>.', 'miniorange-secure-mcp-server' ), 'You’ve had Secure MCP Server for about <strong>%s</strong>.', tenurePhrase( days ) );
+		} else {
+			/* translators: %s: how long the plugin has been active, such as "3 weeks". Keep <strong>%s</strong> exactly as is. */
+			fillWithStrong( el, __( 'You’ve had Secure MCP Server active for <strong>%s</strong>.', 'miniorange-secure-mcp-server' ), 'You’ve had Secure MCP Server active for <strong>%s</strong>.', tenurePhrase( days ) );
+		}
 		el.removeAttribute( 'hidden' );
 	}
 

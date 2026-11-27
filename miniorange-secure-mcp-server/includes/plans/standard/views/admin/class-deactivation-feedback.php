@@ -12,6 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 use MoSMCP\Common\I18n\I18n;
+use MoSMCP\Common\Migration\Migration;
 
 /**
  * Class Deactivation_Feedback
@@ -68,20 +69,21 @@ class Deactivation_Feedback {
 
 		// Whole days the plugin has been active, for the "days active" note.
 		// 0 when the install time is unknown (upgrades from before it was tracked).
-		$installed_at = (int) get_option( 'mosmcp_installed_at', 0 );
+		$installed_at = (int) get_option( Migration::INSTALLED_AT_OPTION, 0 );
 		$days_active  = $installed_at > 0 ? (int) floor( ( time() - $installed_at ) / DAY_IN_SECONDS ) : 0;
 
 		wp_localize_script(
 			'mosmcp-deactivation-feedback',
 			'MOSMCPDeactivation',
 			array(
-				'endpoint'   => rest_url( MOSMCP_REST_NAMESPACE . '/deactivation-feedback' ),
-				'nonce'      => wp_create_nonce( 'wp_rest' ),
-				'pluginSlug' => plugin_basename( MOSMCP_PLUGIN_FILE ),
-				'firstName'  => $first_name,
-				'email'      => $current_user->user_email,
-				'daysActive' => $days_active,
-				'adminUrl'   => admin_url( 'admin.php?page=mosmcp-abilities' ),
+				'endpoint'            => rest_url( MOSMCP_REST_NAMESPACE . '/deactivation-feedback' ),
+				'nonce'               => wp_create_nonce( 'wp_rest' ),
+				'pluginSlug'          => plugin_basename( MOSMCP_PLUGIN_FILE ),
+				'firstName'           => $first_name,
+				'email'               => $current_user->user_email,
+				'daysActive'          => $days_active,
+				'daysActiveEstimated' => (bool) get_option( Migration::INSTALLED_AT_ESTIMATED_OPTION, 0 ),
+				'adminUrl'            => admin_url( 'admin.php?page=mosmcp-abilities' ),
 			)
 		);
 

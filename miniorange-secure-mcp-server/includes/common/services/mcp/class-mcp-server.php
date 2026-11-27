@@ -1301,6 +1301,28 @@ class MCP_Server {
 	}
 
 	/**
+	 * Whether an ability can destroy data, as far as this site can tell.
+	 *
+	 * The same hint AI clients get for WordPress core and this plugin's own
+	 * abilities. Any other ability counts only when its author declared it, so a
+	 * warning is never guessed for something we know nothing about.
+	 *
+	 * @param \WP_Ability $ability The ability.
+	 * @return bool
+	 */
+	public static function is_destructive( $ability ) {
+		$namespace = strtolower( (string) strstr( (string) $ability->get_name(), '/', true ) );
+		if ( in_array( $namespace, array( 'core', 'mosmcp' ), true ) ) {
+			$annotations = self::map_annotations( $ability );
+			return ! empty( $annotations['destructiveHint'] );
+		}
+
+		$source = $ability->get_meta_item( 'annotations' );
+
+		return is_array( $source ) && isset( $source['destructive'] ) && true === $source['destructive'];
+	}
+
+	/**
 	 * Whether an ability only reads, as far as this site can tell.
 	 *
 	 * For WordPress core and this plugin's own abilities, the same read-only hint

@@ -20,6 +20,7 @@ use MoSMCP\Common\Migration\Migration;
 use MoSMCP\Common\Plans\Plan_Registry;
 use MoSMCP\Common\Repositories\Audit_Store;
 use MoSMCP\Common\Repositories\Debug_Store;
+use MoSMCP\Common\Services\Diagnostics\Connectivity_Checker;
 use MoSMCP\Common\Services\Discovery\Discovery;
 use MoSMCP\Common\Services\Http\No_Cache;
 use MoSMCP\Common\Services\Http\Output_Guard;
@@ -63,6 +64,9 @@ class Hooks {
 		register_deactivation_hook( MOSMCP_PLUGIN_FILE, array( __CLASS__, 'unschedule_cron_jobs' ) );
 		add_action( 'plugins_loaded', array( Migration::class, 'maybe_upgrade' ) );
 		add_action( 'admin_init', array( Migration::class, 'maybe_upgrade' ) );
+
+		// The Wordfence abilities never block the gateway's own outgoing addresses.
+		add_filter( 'mosmcp_wordfence_protected_ips', array( Connectivity_Checker::class, 'protected_gateway_ips' ) );
 
 		// Daily retention cleanup for the audit and debug logs.
 		add_action( Audit_Store::CRON_HOOK, array( Audit_Store::class, 'purge' ) );
