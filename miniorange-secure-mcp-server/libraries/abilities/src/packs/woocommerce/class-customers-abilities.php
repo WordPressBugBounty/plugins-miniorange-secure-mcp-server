@@ -774,6 +774,7 @@ class Customers_Abilities {
 				'orderby'  => 'date',
 				'order'    => 'DESC',
 				'paginate' => true,
+				'type'     => 'shop_order', // Orders only, never refund records.
 				'return'   => 'objects',
 			)
 		);

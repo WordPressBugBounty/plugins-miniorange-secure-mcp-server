@@ -18,6 +18,7 @@ use MoSMCP\Abilities\Packs\Core\Support\Post_Fields;
 use MoSMCP\Abilities\Packs\Core\Support\Post_Meta_Diff;
 use MoSMCP\Abilities\Support\Html_Policy;
 use MoSMCP\Abilities\Support\Pagination;
+use MoSMCP\Abilities\Support\Post_Visibility;
 use WP_Error;
 use WP_Query;
 
@@ -778,7 +779,7 @@ class Posts_Provider {
 			$args['author'] = get_current_user_id();
 		}
 
-		$query = new WP_Query( $args );
+		$query = new WP_Query( Post_Visibility::readable_args( $args ) );
 
 		$matches = array();
 		foreach ( $query->posts as $post ) {
@@ -839,7 +840,8 @@ class Posts_Provider {
 
 		$notes = array();
 		foreach ( $query->posts as $found ) {
-			if ( ! current_user_can( 'read_post', $found->ID ) ) {
+			// read_post alone passes for a published post of a type WordPress shows nobody else.
+			if ( ! Post_Visibility::can_read( $found ) ) {
 				continue;
 			}
 
@@ -1231,14 +1233,17 @@ class Posts_Provider {
 		$per_page = min( $per_page, Pagination::MAX_PER_PAGE );
 		$offset   = isset( $input['offset'] ) ? absint( $input['offset'] ) : 0;
 
-		return array_merge(
-			array(
-				'post_type'      => 'post',
-				'posts_per_page' => $per_page,
-				'offset'         => $offset,
-				'order'          => 'DESC',
-			),
-			$overrides
+		// A caller that replaces post_status afterwards keeps the 'perm' limit.
+		return Post_Visibility::readable_args(
+			array_merge(
+				array(
+					'post_type'      => 'post',
+					'posts_per_page' => $per_page,
+					'offset'         => $offset,
+					'order'          => 'DESC',
+				),
+				$overrides
+			)
 		);
 	}
 

@@ -12,6 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 use MoSMCP\Common\Apis\Audit\Audit_Routes;
+use MoSMCP\Common\Apis\Connections\Connections_Routes;
 use MoSMCP\Common\Apis\Contact\Contact_Routes;
 use MoSMCP\Common\Apis\Debug\Debug_Routes;
 use MoSMCP\Common\Apis\Diagnostics\Diagnostics_Routes;
@@ -53,6 +54,7 @@ class Rest_Routes {
 		OAuth_Routes::register();
 		Stats_Routes::register();
 		NHI_Routes::register();
+		Connections_Routes::register();
 		Audit_Routes::register();
 		Debug_Routes::register();
 		Diagnostics_Routes::register();

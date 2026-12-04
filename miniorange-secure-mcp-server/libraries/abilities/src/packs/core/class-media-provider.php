@@ -13,6 +13,7 @@ namespace MoSMCP\Abilities\Packs\Core;
 
 use MoSMCP\Abilities\Packs\Core\Support\Media_Uploader;
 use MoSMCP\Abilities\Support\Pagination;
+use MoSMCP\Abilities\Support\Post_Visibility;
 use WP_Error;
 use WP_Query;
 
@@ -577,7 +578,8 @@ class Media_Provider {
 		$uploader = get_userdata( (int) $att->post_author );
 		$file     = get_attached_file( $att->ID );
 		$size     = ( $file && file_exists( $file ) ) ? (int) filesize( $file ) : 0;
-		$parent   = $att->post_parent ? get_post( $att->post_parent ) : null;
+		// The parent's title only for someone who may read it; WordPress's media API also shows its ID alone.
+		$parent = $att->post_parent && Post_Visibility::can_read( (int) $att->post_parent ) ? get_post( $att->post_parent ) : null;
 
 		return array(
 			'id'                => (int) $att->ID,

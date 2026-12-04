@@ -8,6 +8,7 @@ $baseDir = dirname($vendorDir);
 return array(
     'Composer\\InstalledVersions' => $vendorDir . '/composer/InstalledVersions.php',
     'MoSMCP\\Common\\Apis\\Audit\\Audit_Routes' => $baseDir . '/includes/common/apis/audit/class-audit-routes.php',
+    'MoSMCP\\Common\\Apis\\Connections\\Connections_Routes' => $baseDir . '/includes/common/apis/connections/class-connections-routes.php',
     'MoSMCP\\Common\\Apis\\Contact\\Contact_Routes' => $baseDir . '/includes/common/apis/contact/class-contact-routes.php',
     'MoSMCP\\Common\\Apis\\Debug\\Debug_Routes' => $baseDir . '/includes/common/apis/debug/class-debug-routes.php',
     'MoSMCP\\Common\\Apis\\Diagnostics\\Diagnostics_Routes' => $baseDir . '/includes/common/apis/diagnostics/class-diagnostics-routes.php',
@@ -19,6 +20,7 @@ return array(
     'MoSMCP\\Common\\Apis\\Stats\\Stats_Routes' => $baseDir . '/includes/common/apis/stats/class-stats-routes.php',
     'MoSMCP\\Common\\Controllers\\Abstract_Admin_Controller' => $baseDir . '/includes/common/controllers/class-abstract-admin-controller.php',
     'MoSMCP\\Common\\Controllers\\Audit\\Audit_Controller' => $baseDir . '/includes/common/controllers/audit/class-audit-controller.php',
+    'MoSMCP\\Common\\Controllers\\Connections\\Connections_Controller' => $baseDir . '/includes/common/controllers/connections/class-connections-controller.php',
     'MoSMCP\\Common\\Controllers\\Contact\\Abstract_Contact_Controller' => $baseDir . '/includes/common/controllers/contact/class-abstract-contact-controller.php',
     'MoSMCP\\Common\\Controllers\\Contact\\Contact_Controller' => $baseDir . '/includes/common/controllers/contact/class-contact-controller.php',
     'MoSMCP\\Common\\Controllers\\Debug\\Debug_Controller' => $baseDir . '/includes/common/controllers/debug/class-debug-controller.php',

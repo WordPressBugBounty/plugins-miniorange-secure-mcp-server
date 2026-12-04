@@ -65,7 +65,10 @@ h1{font-size:22px;line-height:1.2;font-weight:590;text-align:center;margin:0 0 8
 .mosmcp-empty svg{flex:0 0 auto;width:20px;height:20px;color:var(--warn);margin-top:1px}
 .mosmcp-empty strong{display:block;font-size:13.5px;color:var(--text);margin-bottom:3px}
 .mosmcp-empty p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.5}
-.mosmcp-note{margin:0 0 20px;font-size:11.5px;line-height:1.5;color:var(--muted);text-align:center}
+.mosmcp-notes{display:grid;gap:12px;margin:0 0 20px;padding-inline:4px}
+.mosmcp-note{display:flex;align-items:flex-start;gap:12px;margin:0;font-size:13px;line-height:1.5;color:var(--muted)}
+.mosmcp-note svg{flex:0 0 auto;width:18px;height:18px;margin-top:1px;color:var(--primary)}
+.mosmcp-note strong{color:var(--text);font-weight:600}
 
 /* Keep the ability list bounded when a role has many tools. */
 .mosmcp-abilities{max-height:214px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--border) transparent}
@@ -75,8 +78,8 @@ h1{font-size:22px;line-height:1.2;font-weight:590;text-align:center;margin:0 0 8
 /* Who is connecting, as which role, and the role's tools grouped by category. */
 .mosmcp-scope__title{font-weight:500;line-height:1.4}
 .mosmcp-scope__title strong{font-weight:600}
-.mosmcp-scope__lead{margin:0;padding:10px 16px 4px;font-size:12.5px;line-height:1.5;color:var(--muted)}
-.mosmcp-groups{max-height:236px;overflow-y:auto;padding:4px 6px 6px;scrollbar-width:thin;scrollbar-color:var(--border) transparent}
+.mosmcp-scope__lead{margin:0;padding:12px 16px 4px;font-size:13.5px;line-height:1.5;color:#3f3f46}
+.mosmcp-groups{flex:none;max-height:236px;overflow-y:auto;padding:4px 6px 6px;scrollbar-width:thin;scrollbar-color:var(--border) transparent}
 .mosmcp-groups::-webkit-scrollbar{width:8px}
 .mosmcp-groups::-webkit-scrollbar-thumb{background:var(--border);border-radius:8px}
 .mosmcp-group summary{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;border-radius:var(--radius-btn);cursor:pointer;list-style:none;font-size:13.5px;color:var(--text)}
@@ -88,6 +91,16 @@ h1{font-size:22px;line-height:1.2;font-weight:590;text-align:center;margin:0 0 8
 .mosmcp-group__name{flex:1;font-weight:500}
 .mosmcp-group__count{flex:0 0 auto;min-width:22px;padding:1px 7px;border-radius:999px;background:var(--soft);color:var(--primary);font-size:11.5px;font-weight:600;text-align:center}
 .mosmcp-group .mosmcp-abilities{max-height:none;overflow:visible;padding:0 0 4px;padding-inline-start:16px}
+
+/* Fit the window: when it is short, a long ability list shrinks and scrolls on its own so Allow access
+   and Deny stay in view; the card itself scrolls only when even the shrunk list cannot fit. */
+.mosmcp-card{display:flex;flex-direction:column;max-height:calc(100vh - 40px);max-height:calc(100dvh - 40px);overflow-y:auto}
+.mosmcp-card > *{flex-shrink:0}
+.mosmcp-card > .mosmcp-scope{display:flex;flex-direction:column}
+/* Only a list long enough to need it shrinks, down to these floors; a short list and the empty state keep their own height. */
+.mosmcp-card > .mosmcp-scope:has(.mosmcp-group:nth-child(4)){flex-shrink:1;min-height:250px}
+.mosmcp-groups:has(> .mosmcp-group:nth-child(4)){flex-shrink:1;min-height:120px}
+.mosmcp-scope__head,.mosmcp-scope__lead{flex:none}
 
 /* ── Right to left (language_attributes() puts dir on <html>) ─────────── */
 [dir="rtl"] .mosmcp-group summary::before{transform:rotate(45deg)}

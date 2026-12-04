@@ -35,6 +35,9 @@ class Migration {
 	/** One-time flag: rest-read has been granted wherever rest-call already was. */
 	const REST_READ_BACKFILL_OPTION = 'mosmcp_rest_read_grants_backfilled';
 
+	/** One-time flag: '*'-role REST route grants have been rewritten as per-role grants. */
+	const ROUTE_WILDCARD_OPTION = 'mosmcp_rest_route_wildcard_expanded';
+
 	/** Schema version last recorded by install()/maybe_upgrade(). */
 	const DB_VERSION_OPTION = 'mosmcp_db_version';
 
@@ -217,6 +220,7 @@ class Migration {
 		self::backfill_nhi_grants();
 		self::deduplicate_ability_grants();
 		self::backfill_rest_read_grants();
+		self::expand_wildcard_route_grants();
 		self::record_installed_at();
 
 		Tokens::ensure_salt();
@@ -484,6 +488,68 @@ class Migration {
 		);
 
 		update_option( self::REST_READ_BACKFILL_OPTION, 1, false );
+	}
+
+	/**
+	 * One-time (option-guarded) rewrite of '*'-role REST route grants as per-role grants.
+	 *
+	 * Early agents were seeded with a '*' role grant the route matrix cannot show, so an
+	 * admin could neither see nor untick it. Access is unchanged for every role that
+	 * exists; the grants are now ordinary cells. INSERT IGNORE is safe if a role already
+	 * holds the same grant.
+	 *
+	 * @return void
+	 */
+	private static function expand_wildcard_route_grants() {
+		global $wpdb;
+
+		if ( get_option( self::ROUTE_WILDCARD_OPTION ) ) {
+			return;
+		}
+
+		$roles = array_keys( wp_roles()->get_names() );
+
+		// With no roles to expand into, deleting the '*' rows would revoke access outright.
+		if ( empty( $roles ) ) {
+			return;
+		}
+
+		$grants = NHI_Store::grants_table();
+
+		foreach ( $roles as $role ) {
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+			$copied = $wpdb->query(
+				$wpdb->prepare(
+					'INSERT IGNORE INTO %i (nhi_id, role, resource_type, resource, created)
+					 SELECT nhi_id, %s, resource_type, resource, created
+					 FROM %i
+					 WHERE resource_type = %s AND role = %s',
+					$grants,
+					(string) $role,
+					$grants,
+					NHI_Store::RESOURCE_TYPE_REST_ROUTE,
+					'*'
+				)
+			);
+
+			// Retry on the next upgrade rather than delete rows that were not fully copied.
+			if ( false === $copied ) {
+				return;
+			}
+		}
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		$deleted = $wpdb->delete(
+			$grants,
+			array(
+				'resource_type' => NHI_Store::RESOURCE_TYPE_REST_ROUTE,
+				'role'          => '*',
+			)
+		);
+
+		if ( false !== $deleted ) {
+			update_option( self::ROUTE_WILDCARD_OPTION, 1, false );
+		}
 	}
 
 	/**

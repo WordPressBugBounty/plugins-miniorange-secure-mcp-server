@@ -9,6 +9,7 @@ class ComposerStaticInit08a96392d045503f5e6cf47ea33148dd
     public static $classMap = array (
         'Composer\\InstalledVersions' => __DIR__ . '/..' . '/composer/InstalledVersions.php',
         'MoSMCP\\Common\\Apis\\Audit\\Audit_Routes' => __DIR__ . '/../..' . '/includes/common/apis/audit/class-audit-routes.php',
+        'MoSMCP\\Common\\Apis\\Connections\\Connections_Routes' => __DIR__ . '/../..' . '/includes/common/apis/connections/class-connections-routes.php',
         'MoSMCP\\Common\\Apis\\Contact\\Contact_Routes' => __DIR__ . '/../..' . '/includes/common/apis/contact/class-contact-routes.php',
         'MoSMCP\\Common\\Apis\\Debug\\Debug_Routes' => __DIR__ . '/../..' . '/includes/common/apis/debug/class-debug-routes.php',
         'MoSMCP\\Common\\Apis\\Diagnostics\\Diagnostics_Routes' => __DIR__ . '/../..' . '/includes/common/apis/diagnostics/class-diagnostics-routes.php',
@@ -20,6 +21,7 @@ class ComposerStaticInit08a96392d045503f5e6cf47ea33148dd
         'MoSMCP\\Common\\Apis\\Stats\\Stats_Routes' => __DIR__ . '/../..' . '/includes/common/apis/stats/class-stats-routes.php',
         'MoSMCP\\Common\\Controllers\\Abstract_Admin_Controller' => __DIR__ . '/../..' . '/includes/common/controllers/class-abstract-admin-controller.php',
         'MoSMCP\\Common\\Controllers\\Audit\\Audit_Controller' => __DIR__ . '/../..' . '/includes/common/controllers/audit/class-audit-controller.php',
+        'MoSMCP\\Common\\Controllers\\Connections\\Connections_Controller' => __DIR__ . '/../..' . '/includes/common/controllers/connections/class-connections-controller.php',
         'MoSMCP\\Common\\Controllers\\Contact\\Abstract_Contact_Controller' => __DIR__ . '/../..' . '/includes/common/controllers/contact/class-abstract-contact-controller.php',
         'MoSMCP\\Common\\Controllers\\Contact\\Contact_Controller' => __DIR__ . '/../..' . '/includes/common/controllers/contact/class-contact-controller.php',
         'MoSMCP\\Common\\Controllers\\Debug\\Debug_Controller' => __DIR__ . '/../..' . '/includes/common/controllers/debug/class-debug-controller.php',

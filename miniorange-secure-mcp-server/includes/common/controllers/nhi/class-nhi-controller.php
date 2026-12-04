@@ -81,7 +81,7 @@ class NHI_Controller extends Abstract_Admin_Controller {
 		// genuinely empty policy can still send role_route_map explicitly as {}.
 		$route_map = isset( $body['role_route_map'] )
 			? self::sanitize_role_route_map( $body['role_route_map'] )
-			: array( '*' => array( 'GET /wp/v2/*' ) );
+			: Rest_Bridge::default_route_map();
 
 		$result = NHI_Store::create(
 			array(

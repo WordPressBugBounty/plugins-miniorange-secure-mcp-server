@@ -27,6 +27,7 @@ use MoSMCP\Common\Services\Http\Output_Guard;
 use MoSMCP\Common\Services\Logging\Debug_Logger;
 use MoSMCP\Common\Services\OAuth\OAuth_Server;
 use MoSMCP\Common\Services\Rest\Rest_Abilities;
+use MoSMCP\Common\Services\Rest\Rest_Bridge;
 use MoSMCP\Common\Services\Rest\Route_Registry;
 use MoSMCP\Common\Utils\Utils;
 use MoSMCP\Common\Views\Admin\Admin_App;
@@ -67,6 +68,9 @@ class Hooks {
 
 		// The Wordfence abilities never block the gateway's own outgoing addresses.
 		add_filter( 'mosmcp_wordfence_protected_ips', array( Connectivity_Checker::class, 'protected_gateway_ips' ) );
+
+		// Abilities that write through rest_do_request() honor the REST bridge write switches too.
+		add_filter( 'mosmcp_pre_rest_write', array( Rest_Bridge::class, 'refuse_ability_write' ), 10, 3 );
 
 		// Daily retention cleanup for the audit and debug logs.
 		add_action( Audit_Store::CRON_HOOK, array( Audit_Store::class, 'purge' ) );
@@ -293,7 +297,9 @@ class Hooks {
 	/**
 	 * Clears another plugin's REST authentication error for this plugin's own
 	 * OAuth/MCP endpoints, so a site-wide "REST requires auth" block can't stop the
-	 * OAuth handshake. Those endpoints enforce their own authentication.
+	 * OAuth handshake. Those endpoints enforce their own authentication. The public
+	 * health probe is included because the gateway checks it before it links a site:
+	 * without it, such a block stops the site being linked at all.
 	 *
 	 * @param \WP_Error|null|true $result The current authentication result.
 	 * @return \WP_Error|null|true
@@ -311,14 +317,16 @@ class Hooks {
 		} elseif ( isset( $GLOBALS['wp'] ) && ! empty( $GLOBALS['wp']->query_vars['rest_route'] ) ) {
 			$route = (string) $GLOBALS['wp']->query_vars['rest_route'];
 		} elseif ( ! empty( $_SERVER['REQUEST_URI'] ) ) {
-			$route = (string) wp_parse_url( sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ) ), PHP_URL_PATH );
+			$path = (string) wp_parse_url( sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ) ), PHP_URL_PATH );
+			// The path still holds the site path and the REST prefix; keep what follows them.
+			$base  = untrailingslashit( (string) wp_parse_url( home_url( rest_get_url_prefix() ), PHP_URL_PATH ) );
+			$route = 0 === strpos( $path, $base . '/' ) ? substr( $path, strlen( $base ) ) : '';
 		}
 
 		$prefix = '/' . MOSMCP_REST_NAMESPACE;
-		foreach ( array( $prefix . '/mcp', $prefix . '/token', $prefix . '/register' ) as $needle ) {
-			if ( false !== strpos( $route, $needle ) ) {
-				return null; // Clear the block; our own permission_callback decides.
-			}
+		// The whole route only: a substring would also match another plugin's route that contains it.
+		if ( in_array( untrailingslashit( $route ), array( $prefix . '/mcp', $prefix . '/token', $prefix . '/register', $prefix . '/health' ), true ) ) {
+			return null; // Clear the block; our own permission_callback decides.
 		}
 
 		return $result;

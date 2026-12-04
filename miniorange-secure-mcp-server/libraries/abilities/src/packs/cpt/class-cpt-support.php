@@ -25,6 +25,7 @@
 namespace MoSMCP\Abilities\Packs\Cpt;
 
 use MoSMCP\Abilities\Config;
+use MoSMCP\Abilities\Support\Post_Visibility;
 use WP_Error;
 use WP_Post;
 
@@ -230,7 +231,8 @@ class Cpt_Support {
 		$id   = isset( $input[ $id_field ] ) ? absint( $input[ $id_field ] ) : 0;
 		$post = $id > 0 ? get_post( $id ) : null;
 
-		if ( ! $post ) {
+		// Another type's item is described only to someone who may read it.
+		if ( ! $post || ( $post->post_type !== $type->name && ! Post_Visibility::can_read( $post ) ) ) {
 			return new WP_Error(
 				'item_not_found',
 				sprintf(
@@ -258,12 +260,40 @@ class Cpt_Support {
 	}
 
 	/**
+	 * Whether this account can see a type at all (Post_Visibility::can_see_type()).
+	 *
+	 * @param \WP_Post_Type $type Post type object.
+	 * @return bool
+	 */
+	public static function visible_type( $type ) {
+		return Post_Visibility::can_see_type( $type->name );
+	}
+
+	/**
+	 * The refusal for a type this account cannot see anywhere in WordPress.
+	 *
+	 * @param \WP_Post_Type $type Post type object.
+	 * @return WP_Error
+	 */
+	public static function type_hidden_error( $type ) {
+		return new WP_Error(
+			'type_not_accessible',
+			sprintf(
+				/* translators: %s: post type name, as the caller gave it */
+				__( 'This account cannot see "%s" items. The type is not public or in the REST API, and WordPress shows its items only to accounts that can edit them.', 'mosmcp-abilities' ),
+				(string) $type->name
+			)
+		);
+	}
+
+	/**
 	 * A readable list of the types this pack handles, for error messages.
+	 * Types this account cannot see are left out.
 	 *
 	 * @return string
 	 */
 	public static function available_list() {
-		$slugs = array_keys( self::eligible_types() );
+		$slugs = array_keys( array_filter( self::eligible_types(), array( __CLASS__, 'visible_type' ) ) );
 
 		if ( ! $slugs ) {
 			return __( 'none — this site has no custom post types', 'mosmcp-abilities' );
@@ -312,7 +342,8 @@ class Cpt_Support {
 		$slug = (string) $type->name;
 
 		$counts = array();
-		foreach ( (array) wp_count_posts( $slug ) as $status => $n ) {
+		// 'readable' counts others' private posts only for those who may read them, as wp-admin's status links do.
+		foreach ( (array) wp_count_posts( $slug, 'readable' ) as $status => $n ) {
 			if ( (int) $n > 0 ) {
 				$counts[ $status ] = (int) $n;
 			}
@@ -379,7 +410,8 @@ class Cpt_Support {
 			'can_create'          => (bool) $can_create,
 			'can_edit'            => (bool) $can_edit,
 			'can_publish'         => (bool) $can_publish,
-			'can_delete_others'   => current_user_can( $caps->delete_others_posts ),
+			// WordPress defines delete_others_posts only for a type with map_meta_cap on.
+			'can_delete_others'   => isset( $caps->delete_others_posts ) && current_user_can( $caps->delete_others_posts ),
 			'create_capability'   => (string) $caps->create_posts,
 			'publish_capability'  => (string) $caps->publish_posts,
 			'uses_own_capabilities' => 'post' !== (string) $type->capability_type,

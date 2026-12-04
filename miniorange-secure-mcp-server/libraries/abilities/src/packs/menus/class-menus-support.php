@@ -20,6 +20,7 @@ namespace MoSMCP\Abilities\Packs\Menus;
 use MoSMCP\Abilities\Packs\Core\Support\Core_Schema as Schema;
 use MoSMCP\Abilities\Packs\Site\Site_Support;
 use MoSMCP\Abilities\Support\Html_Policy;
+use MoSMCP\Abilities\Support\Post_Visibility;
 use WP_Error;
 use WP_Term;
 
@@ -1526,12 +1527,19 @@ class Menus_Support {
 
 			return Site_Support::error(
 				'mosmcp_menu_post_not_linkable',
-				sprintf(
-					/* translators: 1: post ID, 2: post type label. */
-					__( 'ID %1$d is a %2$s, which has no public page of its own, so a menu cannot link to it. Link a page, a post, or another public content type instead.', 'mosmcp-abilities' ),
-					$post_id,
-					$type_object ? (string) $type_object->labels->singular_name : (string) $post->post_type
-				),
+				// The type is named only to someone who may read the item.
+				Post_Visibility::can_read( $post )
+					? sprintf(
+						/* translators: 1: post ID, 2: post type label. */
+						__( 'ID %1$d is a %2$s, which has no public page of its own, so a menu cannot link to it. Link a page, a post, or another public content type instead.', 'mosmcp-abilities' ),
+						$post_id,
+						$type_object ? (string) $type_object->labels->singular_name : (string) $post->post_type
+					)
+					: sprintf(
+						/* translators: %d: post ID. */
+						__( 'ID %d has no public page of its own, so a menu cannot link to it. Link a page, a post, or another public content type instead.', 'mosmcp-abilities' ),
+						$post_id
+					),
 				Site_Support::CAUSE_INVALID_INPUT,
 				false
 			);

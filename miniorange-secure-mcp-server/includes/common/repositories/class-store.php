@@ -62,6 +62,12 @@ class Store {
 	const SUMMARY_TTL       = 300;
 
 	/**
+	 * Set once an AI app has connected, so the Dashboard's first-run guide stays away
+	 * after the site's tokens expire or are revoked.
+	 */
+	const CONNECTED_OPTION = 'mosmcp_has_connected';
+
+	/**
 	 * Returns the prefixed table name for a given short key.
 	 *
 	 * @param string $key One of 'clients', 'codes', 'tokens'.
@@ -441,6 +447,157 @@ class Store {
 	}
 
 	/**
+	 * Users with a live connection: an unexpired access or refresh token whose
+	 * client still exists.
+	 *
+	 * @param string $exclude_prefix Client-id prefix to leave out (the connection test's own client).
+	 * @return list<array{user_id:int, connections:int, last_active:int}> One row per user:
+	 *         how many client registrations they hold, and when their newest token was issued.
+	 */
+	public static function connected_users( $exclude_prefix ) {
+		global $wpdb;
+
+		// Issue time is the expiry minus the lifetime, which differs by token type.
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		$rows = $wpdb->get_results(
+			$wpdb->prepare(
+				'SELECT t.user_id, COUNT(DISTINCT t.client_id) AS connections,
+				        MAX( t.expires - CASE WHEN t.type = %s THEN %d ELSE %d END ) AS last_active
+				 FROM %i AS t INNER JOIN %i AS c ON c.client_id = t.client_id
+				 WHERE t.type IN ( %s, %s ) AND t.expires >= %d AND t.client_id NOT LIKE %s
+				 GROUP BY t.user_id',
+				Tokens::TYPE_REFRESH,
+				Tokens::REFRESH_TTL,
+				Tokens::ACCESS_TTL,
+				self::table( 'tokens' ),
+				self::table( 'clients' ),
+				Tokens::TYPE_ACCESS,
+				Tokens::TYPE_REFRESH,
+				time(),
+				$wpdb->esc_like( $exclude_prefix ) . '%'
+			),
+			ARRAY_A
+		);
+
+		$out = array();
+		foreach ( is_array( $rows ) ? $rows : array() as $row ) {
+			$out[] = array(
+				'user_id'     => (int) $row['user_id'],
+				'connections' => (int) $row['connections'],
+				'last_active' => (int) $row['last_active'],
+			);
+		}
+
+		return $out;
+	}
+
+	/**
+	 * Removes every client registration, authorization code and token, so each AI
+	 * app connected to the site has to connect and be approved again.
+	 *
+	 * Clients go first: a token or code whose client no longer exists is refused
+	 * (REST_Controller::authenticate(), OAuth_Server), so one issued while this runs
+	 * cannot be used either. AI Agents, settings and the logs are left alone.
+	 *
+	 * @return array{clients:int, codes:int, tokens:int}|false Rows removed, or false
+	 *                                                         when a delete failed.
+	 */
+	public static function revoke_all() {
+		global $wpdb;
+
+		// Run for its side effect: it records CONNECTED_OPTION from the refresh tokens about
+		// to be deleted, so the Dashboard does not fall back to the first-run guide.
+		self::has_ever_issued_token();
+
+		$removed = array();
+		foreach ( array( 'clients', 'codes', 'tokens' ) as $key ) {
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+			$result = $wpdb->query( $wpdb->prepare( 'DELETE FROM %i', self::table( $key ) ) );
+			if ( false === $result ) {
+				delete_transient( self::SUMMARY_TRANSIENT );
+				return false;
+			}
+			$removed[ $key ] = (int) $result;
+		}
+
+		delete_transient( self::SUMMARY_TRANSIENT );
+
+		return $removed;
+	}
+
+	/**
+	 * Signs the given users' AI apps out: removes their tokens and authorization
+	 * codes, and every client registration no one outside the set holds a token or
+	 * code for.
+	 *
+	 * Those clients go first, since a token or code whose client is gone is refused
+	 * (REST_Controller::authenticate(), OAuth_Server). A refresh that races this call
+	 * fails either way: its client is gone, or issue_successor() finds its rotated
+	 * marker deleted and drops the new pair. A code already being exchanged can still
+	 * complete; that is the person approving a new connection, the same as
+	 * reconnecting straight after. Other users' connections, AI Agents, settings and
+	 * the logs are left alone.
+	 *
+	 * @param int[] $user_ids WordPress user IDs.
+	 * @return array{clients:int, codes:int, tokens:int}|false Rows removed, or false
+	 *                                                         when a delete failed.
+	 */
+	public static function revoke_users( array $user_ids ) {
+		global $wpdb;
+
+		$user_ids = array_values( array_unique( array_filter( array_map( 'intval', $user_ids ) ) ) );
+		if ( empty( $user_ids ) ) {
+			return array(
+				'clients' => 0,
+				'codes'   => 0,
+				'tokens'  => 0,
+			);
+		}
+
+		$tokens  = self::table( 'tokens' );
+		$codes   = self::table( 'codes' );
+		$clients = self::table( 'clients' );
+		$in      = implode( ', ', array_fill( 0, count( $user_ids ), '%d' ) );
+
+		// Run for its side effect: it records CONNECTED_OPTION from the refresh tokens about
+		// to be deleted, so the Dashboard does not fall back to the first-run guide.
+		self::has_ever_issued_token();
+
+		// The candidate clients are worked out once, as a derived table; an IN ( subquery )
+		// here would rescan both tables for every client row.
+		$sql  = "DELETE c FROM %i AS c
+			INNER JOIN ( SELECT client_id FROM %i WHERE user_id IN ( {$in} ) UNION SELECT client_id FROM %i WHERE user_id IN ( {$in} ) ) AS s
+				ON s.client_id = c.client_id
+			WHERE NOT EXISTS ( SELECT 1 FROM %i AS t WHERE t.client_id = c.client_id AND t.user_id NOT IN ( {$in} ) )
+			AND NOT EXISTS ( SELECT 1 FROM %i AS d WHERE d.client_id = c.client_id AND d.user_id NOT IN ( {$in} ) )";
+		$args = array_merge( array( $clients, $tokens ), $user_ids, array( $codes ), $user_ids, array( $tokens ), $user_ids, array( $codes ), $user_ids );
+		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter
+		$removed_clients = $wpdb->query( $wpdb->prepare( $sql, $args ) );
+
+		$removed = array();
+		$tables  = array(
+			'tokens' => $tokens,
+			'codes'  => $codes,
+		);
+		foreach ( $tables as $key => $table ) {
+			// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter
+			$removed[ $key ] = $wpdb->query( $wpdb->prepare( "DELETE FROM %i WHERE user_id IN ( {$in} )", array_merge( array( $table ), $user_ids ) ) );
+		}
+
+		delete_transient( self::SUMMARY_TRANSIENT );
+
+		if ( false === $removed_clients || false === $removed['tokens'] || false === $removed['codes'] ) {
+			return false;
+		}
+
+		return array(
+			'clients' => (int) $removed_clients,
+			'codes'   => (int) $removed['codes'],
+			'tokens'  => (int) $removed['tokens'],
+		);
+	}
+
+	/**
 	 * Returns the number of non-expired access tokens across all clients.
 	 *
 	 * @return int Active token count.
@@ -481,25 +638,45 @@ class Store {
 	/**
 	 * Whether any client has ever completed a token exchange.
 	 *
-	 * Checks for a refresh token rather than an access token: access tokens are
-	 * deleted on their first expired use (see REST_Controller::authenticate()),
-	 * so they disappear between sessions even though the connection is still
-	 * intact. Refresh tokens only go away via rotation (replaced, not lost) or
-	 * client deletion, making them a durable "connected at least once" signal.
+	 * True once CONNECTED_OPTION is set: when a connection is approved, or when this
+	 * finds a refresh token on a site that connected before the option existed.
+	 * Tokens alone are not a lasting signal: expired ones are purged and
+	 * a revoke removes the rest. Refresh tokens rather than access tokens,
+	 * because access tokens last an hour and the connection test mints only those.
 	 *
 	 * @return bool
 	 */
 	public static function has_ever_issued_token() {
 		global $wpdb;
 
+		if ( get_option( self::CONNECTED_OPTION ) ) {
+			return true;
+		}
+
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-		return (int) $wpdb->get_var(
+		$found = (int) $wpdb->get_var(
 			$wpdb->prepare(
 				'SELECT COUNT(*) FROM %i WHERE type = %s',
 				self::table( 'tokens' ),
 				Tokens::TYPE_REFRESH
 			)
 		) > 0;
+
+		if ( $found ) {
+			self::mark_connected();
+		}
+
+		return $found;
+	}
+
+	/**
+	 * Records that an AI app has connected (see has_ever_issued_token()).
+	 *
+	 * @return void
+	 */
+	public static function mark_connected() {
+		// Not autoloaded: only the plugin's admin pages and the token exchange read it.
+		add_option( self::CONNECTED_OPTION, '1', '', false );
 	}
 
 	/*

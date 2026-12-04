@@ -18,6 +18,7 @@ use MoSMCP\Common\Hooks\Hooks;
 use MoSMCP\Common\Migration\Migration;
 use MoSMCP\Common\Repositories\Audit_Store;
 use MoSMCP\Common\Repositories\Debug_Store;
+use MoSMCP\Common\Repositories\Store;
 use MoSMCP\Common\Services\OAuth\Tokens;
 
 Migration::drop_tables();
@@ -33,6 +34,7 @@ delete_option( Migration::MIGRATED_VERSION_OPTION );
 delete_option( Hooks::REWRITE_VERSION_OPTION );
 delete_option( Hooks::CRON_RECONCILED_OPTION );
 delete_option( Tokens::SALT_CLAIM_OPTION );
+delete_option( Store::CONNECTED_OPTION );
 delete_option( Audit_Store::OPTION_RETENTION );
 delete_option( Debug_Store::OPTION_ENABLED );
 delete_option( Debug_Store::OPTION_RETENTION );

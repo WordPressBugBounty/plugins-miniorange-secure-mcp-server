@@ -11,6 +11,8 @@
 
 namespace MoSMCP\Abilities\Packs\Site;
 
+use MoSMCP\Abilities\Config;
+use MoSMCP\Abilities\Support\Post_Visibility;
 use WP_Error;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -120,6 +122,34 @@ class Site_Support {
 		);
 
 		return new WP_Error( $code, $message, $data );
+	}
+
+	/**
+	 * Asks the host whether an ability may write through an in-process REST request.
+	 *
+	 * An in-process rest_do_request() skips whatever the host enforces on its own
+	 * REST entry points, such as site-wide write switches, so it gets a say here instead.
+	 *
+	 * @param string $method HTTP method.
+	 * @param string $route  REST route the write goes to, e.g. '/wp/v2/global-styles/12'.
+	 * @return WP_Error|null WP_Error when the host refuses the write, null otherwise.
+	 */
+	public static function rest_write_refusal( $method, $route ) {
+		/**
+		 * Filters whether an ability may write through an in-process REST request.
+		 *
+		 * @param null|WP_Error $refusal Null to allow; a WP_Error refuses with its code and message.
+		 * @param string        $method  HTTP method, upper case.
+		 * @param string        $route   REST route the write goes to.
+		 */
+		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound -- Prefixed via Config::prefix(); the library's prefix is host-configurable and cannot be a literal.
+		$refusal = apply_filters( Config::prefix() . '_pre_rest_write', null, strtoupper( (string) $method ), (string) $route );
+
+		if ( ! $refusal instanceof WP_Error ) {
+			return null;
+		}
+
+		return self::error( $refusal->get_error_code(), $refusal->get_error_message(), self::CAUSE_HOST_ENVIRONMENT, false );
 	}
 
 	/**
@@ -607,10 +637,13 @@ class Site_Support {
 			);
 		}
 
+		// A draft or private page's title and link only for someone who may read it.
+		$readable = Post_Visibility::can_read( $page );
+
 		return array(
 			'id'     => (int) $page->ID,
-			'title'  => (string) get_the_title( $page ),
-			'url'    => (string) get_permalink( $page ),
+			'title'  => $readable ? (string) get_the_title( $page ) : '',
+			'url'    => $readable ? (string) get_permalink( $page ) : '',
 			'status' => (string) $page->post_status,
 		);
 	}

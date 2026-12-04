@@ -4,7 +4,7 @@ Tags: mcp-server, mcp, chatgpt, claude, wordpress mcp
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.5.11
+Stable tag: 1.5.12
 License: Expat
 License URI: https://plugins.miniorange.com/mit-license
 
@@ -147,6 +147,18 @@ Plus:
 * Undo AI changes within 72 hours.
 * Dashboard with active agents, executions, success rate and latency.
 
+== External services ==
+
+This plugin relies on the **miniOrange MCP Gateway** (gateway.miniorange.ai), a service run by miniOrange. AI apps such as ChatGPT, Claude, Gemini, Cursor etc. reach your site through it.
+
+The gateway only relays requests between your AI app and your site. It never stores your requests or their results. It has no access to your WordPress admin, database, files or password: it can only pass your AI app's requests to the plugin, limited to the abilities you allow in AI Agents, and you can revoke that access at any time. It keeps only what a connection needs to work i.e. the connection's tokens, in encrypted form. The plugin makes no background or tracking calls to the gateway.
+
+**What is sent, and when:**
+
+**When you connect an AI app.** The gateway registers with your site and reads your site's public connection details: the plugin version, its connection addresses and whether an AI agent is set up. You then sign in to WordPress and approve the connection on your own site. Your site gives the gateway an authorization code, which the gateway exchanges for a token. The gateway stores this token in encrypted format, so your AI app stays connected until you revoke access.
+
+**Each time a connected AI app uses your site.** The request passes through the gateway to your site, and the result passes back through the gateway to the AI app without being stored.
+
 = Need help? =
 
 Ask in the [support forum](https://wordpress.org/support/plugin/miniorange-secure-mcp-server/) – our team responds quickly. For private or enterprise questions, email **aisupport@xecurify.com** or use the **Contact Support** button inside the mcp server plugin.
@@ -228,6 +240,18 @@ Check the audit log to see exactly what changed, then restore from the revision,
 7. WordPress MCP Server Your AI Access page showing permitted tools and connection details
 
 == Changelog ==
+
+= 1.5.12 =
+* Added a Connections page: see who has an AI app connected, and revoke one person, a selection of people, or everyone.
+* Fixed AI showing private posts, pages, products and comments, other people's drafts, unpublished items on custom post types, and comments on password-protected posts or editorial notes to people who can't read them. List totals, media and pattern tools, posts linked from ACF fields and comment pages follow the same rule.
+* Fixed list pages checking every matching post one by one, which was slow on large sites, and comment pages that repeated or skipped comments or ended early.
+* Fixed theme draft publishing, template backup restore and WooCommerce Memberships status changes ignoring the REST bridge write switches. They now follow them.
+* Improved REST route grants: a wildcard grant such as GET /wp/v2/* no longer reaches users, settings, plugins or themes, which need a grant that names the route. New agents get their default read access per role, so it shows on the REST API tab and can be removed, and existing wildcard grants keep the same access.
+* Fixed sites that limit the REST API to signed-in users (Password Protected, Force Login, Disable REST API) not being able to link to miniOrange MCP Gateway.
+* Fixed WooCommerce order and report tools failing or miscounting when the store has refunds.
+* Improved the admin: a refreshed Upgrade button, "No data yet" on the Dashboard tiles that have nothing to show, and setup guides that show your step, wait for the connection and link to the guide for ChatGPT, Claude and Cursor.
+* Improved the Allow access screen: clearer wording, and the list of abilities now fits the window so Allow access and Deny stay in view.
+* Minor bug fixes.
 
 = 1.5.11 =
 * Added 17 Wordfence tools: check protection status, run scans and resolve findings, review attacks, live traffic and failed logins, block or unblock IPs, and audit 2FA coverage and the allowlist. AI can't block the address you're connecting from, the server's own addresses or the miniOrange MCP Gateway.
@@ -455,6 +479,9 @@ Fixed: Object-level abilities no longer show false capability conflicts in the r
 * Initial release: read-only viewer for abilities registered through the WordPress Abilities API.
 
 == Upgrade Notice ==
+
+= 1.5.12 =
+Adds a Connections page to see and revoke AI app connections. Fixes private content, drafts and comments being shown to people who can't read them, and some tools ignoring the REST write switches. Wildcard REST grants no longer reach sensitive routes.
 
 = 1.5.11 =
 Adds 29 tools for Wordfence and UpdraftPlus, Russian, Chinese and German translations, and Codex and Windsurf on the Connect to AI page. Destructive abilities are now flagged in the role matrix.

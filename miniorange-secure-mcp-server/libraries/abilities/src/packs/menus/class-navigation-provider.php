@@ -17,6 +17,7 @@
 namespace MoSMCP\Abilities\Packs\Menus;
 
 use MoSMCP\Abilities\Packs\Site\Site_Support;
+use MoSMCP\Abilities\Support\Post_Visibility;
 use WP_Error;
 use WP_Post;
 use WP_Term;
@@ -1115,6 +1116,11 @@ class Navigation_Provider {
 
 		if ( ctype_digit( $raw ) ) {
 			$post = get_post( (int) $raw );
+
+			// Another type's item is described only to someone who may read it.
+			if ( $post && self::POST_TYPE !== $post->post_type && ! Post_Visibility::can_read( $post ) ) {
+				$post = null;
+			}
 
 			if ( $post && self::POST_TYPE !== $post->post_type ) {
 				return Site_Support::error(

@@ -12,6 +12,7 @@ use MoSMCP\Abilities\Packs\Blocks\Block_Patterns;
 use MoSMCP\Abilities\Packs\Blocks\Block_Tree;
 use MoSMCP\Abilities\Packs\Site\Site_Support;
 use MoSMCP\Abilities\Support\Cache_Purger;
+use MoSMCP\Abilities\Support\Post_Visibility;
 use WP_Error;
 use WP_REST_Request;
 use MoSMCP\Abilities\Packs\Theming\Blocktheme\Block_Templates;
@@ -77,6 +78,14 @@ class Theme_Publisher {
 	 */
 	const KEEP = 5;
 
+	/**
+	 * True while a rollback runs: an undo is exempt from the host's REST write refusal, because
+	 * one that stops part way leaves the site in neither state. restore() checks its writes up front instead.
+	 *
+	 * @var bool
+	 */
+	private static $rolling_back = false;
+
 	/*
 	 * Conflicts
 	 */
@@ -140,6 +149,13 @@ class Theme_Publisher {
 		}
 
 		foreach ( (array) $draft['patterns'] as $entry ) {
+			// The person publishing may not be the one who staged it: patterns need the
+			// pattern type's own rights, as when they were staged.
+			$denied = self::pattern_rights_conflict( $entry );
+			if ( '' !== $denied ) {
+				$conflicts[] = $denied;
+				continue;
+			}
 			if ( 'create' === $entry['action'] ) {
 				continue;
 			}
@@ -261,6 +277,11 @@ class Theme_Publisher {
 				Site_Support::CAUSE_CAPABILITY,
 				false
 			);
+		}
+
+		$refusal = self::refused_write( self::publish_writes( $draft ) );
+		if ( null !== $refusal ) {
+			return $refusal;
 		}
 
 		$notes = array();
@@ -958,6 +979,38 @@ class Theme_Publisher {
 	}
 
 	/**
+	 * Why the current user may not publish a staged pattern change, or '' when
+	 * they may: creating needs the pattern type's create right, changing or
+	 * deleting needs edit or delete rights on the pattern, and detaching needs
+	 * edit rights on every place that uses it.
+	 *
+	 * @param array<string, mixed> $entry Draft pattern entry.
+	 * @return string
+	 */
+	private static function pattern_rights_conflict( array $entry ) {
+		$title = (string) $entry['title'];
+		if ( 'create' === $entry['action'] ) {
+			$type = get_post_type_object( 'wp_block' );
+			$ok   = ! $type || current_user_can( $type->cap->create_posts );
+		} elseif ( 'delete' === $entry['action'] ) {
+			// A pattern already gone is left to the checks that follow.
+			$ok = ! get_post( (int) $entry['id'] ) || current_user_can( 'delete_post', (int) $entry['id'] );
+			if ( $ok && 'detach' === ( isset( $entry['on_usage'] ) ? $entry['on_usage'] : 'refuse' ) ) {
+				$usage = Pattern_Usage::find( (int) $entry['id'] );
+				$ok    = 0 === Pattern_Usage::uneditable_count( $usage['places'] );
+			}
+		} else {
+			$ok = ! get_post( (int) $entry['id'] ) || Post_Visibility::can_edit( (int) $entry['id'] );
+		}
+
+		return $ok ? '' : sprintf(
+			/* translators: %s: pattern title. */
+			__( 'This account may not publish the staged change to the pattern "%s": it lacks the rights to that pattern or to a page that uses it.', 'mosmcp-abilities' ),
+			$title
+		);
+	}
+
+	/**
 	 * Applies the draft's pattern deletes: rewrites every use recorded in the
 	 * backup into ordinary blocks, then moves each pattern to the trash.
 	 *
@@ -1069,10 +1122,28 @@ class Theme_Publisher {
 	/**
 	 * Puts back everything a backup recorded.
 	 *
+	 * Callers check the host's REST write refusal first, so the undo is never refused half way.
+	 *
 	 * @param array<string, mixed> $backup Backup.
 	 * @return bool True when every item was restored.
 	 */
 	public static function rollback( array $backup ) {
+		$was                = self::$rolling_back;
+		self::$rolling_back = true;
+		try {
+			return self::undo( $backup );
+		} finally {
+			self::$rolling_back = $was;
+		}
+	}
+
+	/**
+	 * Restores each item of a backup; see {@see rollback()}.
+	 *
+	 * @param array<string, mixed> $backup Backup.
+	 * @return bool True when every item was restored.
+	 */
+	private static function undo( array $backup ) {
 		$ok = true;
 
 		// Where writes go through File_Write_Bridge, undoing must be tried even if its last call failed.
@@ -1246,6 +1317,11 @@ class Theme_Publisher {
 			}
 		}
 
+		$refusal = self::refused_write( self::restore_writes( $target ) );
+		if ( null !== $refusal ) {
+			return $refusal;
+		}
+
 		$ok = self::rollback( $target );
 		self::mark_restored( $target['id'] );
 
@@ -1400,6 +1476,13 @@ class Theme_Publisher {
 	 * @return array<string, mixed>|WP_Error Response data.
 	 */
 	private static function rest( $method, $route, array $params ) {
+		if ( ! self::$rolling_back ) {
+			$refusal = Site_Support::rest_write_refusal( $method, $route );
+			if ( null !== $refusal ) {
+				return $refusal;
+			}
+		}
+
 		$request = new WP_REST_Request( $method, $route );
 		$request->set_header( 'Content-Type', 'application/json' );
 		$request->set_body( (string) wp_json_encode( $params ) );
@@ -1426,6 +1509,86 @@ class Theme_Publisher {
 
 		$data = $response->get_data();
 		return is_array( $data ) ? $data : array();
+	}
+
+	/**
+	 * The REST writes publishing a draft makes.
+	 *
+	 * @param array<string, mixed> $draft Draft.
+	 * @return list<array{0: string, 1: string}> Method and route pairs.
+	 */
+	private static function publish_writes( array $draft ) {
+		$writes = array();
+		foreach ( (array) $draft['templates'] as $entry ) {
+			$writes[] = 'reset' === $entry['action']
+				? self::reset_write( $entry['type'], $entry['slug'] )
+				: array( \WpOrg\Requests\Requests::POST, self::template_route( $entry['type'], $entry['slug'] ) );
+		}
+		if ( ! empty( $draft['styles'] ) ) {
+			$writes[] = array( \WpOrg\Requests\Requests::POST, self::styles_route() );
+		}
+		return array_values( array_filter( $writes ) );
+	}
+
+	/**
+	 * The REST writes restoring a backup makes; mirrors {@see undo()}.
+	 *
+	 * @param array<string, mixed> $backup Backup.
+	 * @return list<array{0: string, 1: string}> Method and route pairs.
+	 */
+	private static function restore_writes( array $backup ) {
+		$writes = array();
+		foreach ( (array) $backup['templates'] as $entry ) {
+			$writes[] = in_array( $entry['origin'], array( 'customised', 'user' ), true )
+				? array( \WpOrg\Requests\Requests::POST, self::template_route( $entry['type'], $entry['slug'] ) )
+				: self::reset_write( $entry['type'], $entry['slug'] );
+		}
+		if ( is_array( $backup['styles'] ) ) {
+			$writes[] = array( \WpOrg\Requests\Requests::POST, self::styles_route() );
+		}
+		return array_values( array_filter( $writes ) );
+	}
+
+	/**
+	 * The DELETE a reset sends, or null when there is no override to delete.
+	 *
+	 * @param string $type Template type.
+	 * @param string $slug Slug.
+	 * @return array{0: string, 1: string}|null
+	 */
+	private static function reset_write( $type, $slug ) {
+		$live = Block_Templates::live( $type, $slug );
+		return $live && 'custom' === $live->source
+			? array( \WpOrg\Requests\Requests::DELETE, self::template_route( $type, $slug ) )
+			: null;
+	}
+
+	/**
+	 * REST route of the user global styles, without creating the record.
+	 *
+	 * @return string
+	 */
+	private static function styles_route() {
+		$post = class_exists( '\WP_Theme_JSON_Resolver' )
+			? \WP_Theme_JSON_Resolver::get_user_data_from_wp_global_styles( wp_get_theme( Theme_Support::stylesheet() ) )
+			: array();
+		return '/wp/v2/global-styles/' . ( isset( $post['ID'] ) ? (int) $post['ID'] : 0 );
+	}
+
+	/**
+	 * The host's refusal of the first refused write, checked before anything goes live.
+	 *
+	 * @param list<array{0: string, 1: string}> $writes Method and route pairs.
+	 * @return WP_Error|null
+	 */
+	private static function refused_write( array $writes ) {
+		foreach ( $writes as $write ) {
+			$refusal = Site_Support::rest_write_refusal( $write[0], $write[1] );
+			if ( null !== $refusal ) {
+				return $refusal;
+			}
+		}
+		return null;
 	}
 
 	/**

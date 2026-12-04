@@ -17,6 +17,7 @@ use WP_Error;
 use MoSMCP\Abilities\Packs\Theming\Draft\Theme_Draft;
 use MoSMCP\Abilities\Packs\Theming\Draft\Theme_Publisher;
 use MoSMCP\Abilities\Packs\Theming\Theme_Support;
+use MoSMCP\Abilities\Support\Post_Visibility;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -1027,6 +1028,10 @@ class Block_Theme_Provider {
 				)
 			);
 			foreach ( $posts as $post ) {
+				// Another user's draft pattern shows only to someone who may read it.
+				if ( 'publish' !== $post->post_status && ! Post_Visibility::can_read( $post ) ) {
+					continue;
+				}
 				$entry   = Theme_Draft::pattern_entry( $draft, (int) $post->ID );
 				$items[] = array(
 					'kind'       => 'saved',
@@ -1093,7 +1098,7 @@ class Block_Theme_Provider {
 
 		if ( $id > 0 ) {
 			$post = get_post( $id );
-			if ( ! $post || 'wp_block' !== $post->post_type ) {
+			if ( ! $post || 'wp_block' !== $post->post_type || ( 'publish' !== $post->post_status && ! Post_Visibility::can_read( $post ) ) ) {
 				return self::pattern_not_found( (string) $id );
 			}
 			$entry = Theme_Draft::pattern_entry( Theme_Draft::current(), $id );
@@ -1147,6 +1152,13 @@ class Block_Theme_Provider {
 		$content    = isset( $input['content'] ) ? (string) $input['content'] : '';
 		$categories = self::category_input( $input );
 
+		// Theme rights do not cover patterns themselves: WordPress asks for the
+		// pattern type's own rights to create or edit one.
+		$block_type = get_post_type_object( 'wp_block' );
+		if ( 0 === $id && $block_type && ! current_user_can( $block_type->cap->create_posts ) ) {
+			return Site_Support::error( 'mosmcp_pattern_create_forbidden', __( 'You are not allowed to create patterns.', 'mosmcp-abilities' ), Site_Support::CAUSE_CAPABILITY, false );
+		}
+
 		$draft = Theme_Draft::open();
 		if ( is_wp_error( $draft ) ) {
 			return $draft;
@@ -1156,6 +1168,9 @@ class Block_Theme_Provider {
 			$post = get_post( $id );
 			if ( ! $post || 'wp_block' !== $post->post_type ) {
 				return self::pattern_not_found( (string) $id );
+			}
+			if ( ! Post_Visibility::can_edit( $id ) ) {
+				return Site_Support::error( 'mosmcp_pattern_edit_forbidden', __( 'You are not allowed to edit this pattern.', 'mosmcp-abilities' ), Site_Support::CAUSE_CAPABILITY, false );
 			}
 			$existing = Theme_Draft::pattern_entry( $draft, $id );
 			if ( null !== $existing && 'delete' === $existing['action'] ) {
@@ -1280,6 +1295,8 @@ class Block_Theme_Provider {
 		}
 
 		$usage   = Pattern_Usage::find( $id );
+		$places  = Pattern_Usage::visible( $usage['places'] );
+		$hidden  = count( $usage['places'] ) - count( $places );
 		$pending = self::draft_places( Theme_Draft::current(), $id );
 		$synced  = 'unsynced' !== get_post_meta( $id, 'wp_pattern_sync_status', true );
 		$notes   = array();
@@ -1295,6 +1312,13 @@ class Block_Theme_Provider {
 			/* translators: %d: number of places listed. */
 			$notes[] = sprintf( __( 'Only the first %d places are listed.', 'mosmcp-abilities' ), Pattern_Usage::LIMIT );
 		}
+		if ( $hidden > 0 ) {
+			$notes[] = sprintf(
+				/* translators: %d: number of places. */
+				_n( '%d more place uses it, which this account cannot view.', '%d more places use it, which this account cannot view.', $hidden, 'mosmcp-abilities' ),
+				$hidden
+			);
+		}
 
 		return array(
 			'id'        => $id,
@@ -1302,7 +1326,7 @@ class Block_Theme_Provider {
 			'synced'    => $synced,
 			'total'     => (int) $usage['total'],
 			'truncated' => (bool) $usage['truncated'],
-			'places'    => $usage['places'],
+			'places'    => $places,
 			'pending'   => $pending,
 			'notes'     => $notes,
 		);
@@ -1366,7 +1390,7 @@ class Block_Theme_Provider {
 				Site_Support::CAUSE_CONFLICT,
 				true,
 				array(
-					'used_in'     => array_slice( wp_list_pluck( $usage['places'], 'title' ), 0, 20 ),
+					'used_in'     => array_slice( wp_list_pluck( Pattern_Usage::visible( $usage['places'] ), 'title' ), 0, 20 ),
 					'use_instead' => 'mosmcp/theme-pattern-usage',
 				)
 			);
@@ -1375,6 +1399,24 @@ class Block_Theme_Provider {
 		$detachable = Pattern_Usage::detachable( $title, $usage );
 		if ( is_wp_error( $detachable ) ) {
 			return $detachable;
+		}
+		$locked = Pattern_Usage::uneditable_count( $usage['places'] );
+		if ( $locked > 0 ) {
+			return Site_Support::error(
+				'mosmcp_pattern_detach_forbidden',
+				sprintf(
+					/* translators: %d: number of places. */
+					_n(
+						'The pattern is used in %d place this account cannot edit, and detaching would rewrite it. Ask someone who can edit it, or remove the pattern from it first.',
+						'The pattern is used in %d places this account cannot edit, and detaching would rewrite them. Ask someone who can edit them, or remove the pattern from them first.',
+						$locked,
+						'mosmcp-abilities'
+					),
+					$locked
+				),
+				Site_Support::CAUSE_CAPABILITY,
+				false
+			);
 		}
 
 		$draft['patterns'][ 'id:' . $id ] = array(
@@ -1407,9 +1449,20 @@ class Block_Theme_Provider {
 			);
 		}
 
+		// Every place is detached, but only the ones this account may read are named.
+		$shown  = Pattern_Usage::visible( $usage['places'] );
+		$hidden = count( $usage['places'] ) - count( $shown );
+		if ( $hidden > 0 ) {
+			$notes[] = sprintf(
+				/* translators: %d: number of places. */
+				_n( '%d more place uses it, which this account cannot view.', '%d more places use it, which this account cannot view.', $hidden, 'mosmcp-abilities' ),
+				$hidden
+			);
+		}
+
 		$result                = self::staged_result( $draft, sprintf( 'the pattern "%s"', $title ), 'deleted', $notes );
 		$result['usage_count'] = $places;
-		$result['used_in']     = array_merge( array_map( array( __CLASS__, 'place_label' ), $usage['places'] ), $pending );
+		$result['used_in']     = array_merge( array_map( array( __CLASS__, 'place_label' ), $shown ), $pending );
 
 		return $result;
 	}

@@ -12,6 +12,7 @@
 namespace MoSMCP\Abilities\Packs\Core;
 
 use MoSMCP\Abilities\Support\Pagination;
+use MoSMCP\Abilities\Support\Post_Visibility;
 use WP_Error;
 use WP_Query;
 
@@ -273,7 +274,7 @@ class Tags_Provider {
 			$args['author'] = get_current_user_id();
 		}
 
-		$query = new WP_Query( $args );
+		$query = new WP_Query( Post_Visibility::readable_args( $args ) );
 
 		$posts = array();
 		foreach ( $query->posts as $post ) {

@@ -685,6 +685,13 @@ class ACFA_Read_Abilities {
 		$taxonomy = sanitize_key( $input['taxonomy'] );
 		$term_id  = (int) $input['term_id'];
 
+		// A taxonomy kept off the front end and out of the REST API is read only by
+		// those who may edit its terms, as in wp-admin.
+		$tax = get_taxonomy( $taxonomy );
+		if ( $tax && ! is_taxonomy_viewable( $tax ) && empty( $tax->show_in_rest ) && ! current_user_can( 'edit_term', $term_id ) ) {
+			return new WP_Error( ACFA_Helpers::ERR_FORBIDDEN, __( 'This account cannot read the fields of that term, because it cannot edit terms of that taxonomy.', 'mosmcp-abilities' ) );
+		}
+
 		$term = get_term( $term_id, $taxonomy );
 		if ( ! $term || is_wp_error( $term ) ) {
 			return new WP_Error( 'acfa_term_not_found', __( 'The given term_id does not match an existing term in that taxonomy.', 'mosmcp-abilities' ) );

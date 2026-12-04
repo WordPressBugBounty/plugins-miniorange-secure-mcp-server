@@ -14,6 +14,7 @@
 namespace MoSMCP\Abilities\Packs\Kadence;
 
 use MoSMCP\Abilities\Packs\Core\Support\Core_Schema as Schema;
+use MoSMCP\Abilities\Support\Post_Visibility;
 use WP_Block_Type_Registry;
 use WP_Error;
 
@@ -324,6 +325,10 @@ class Kadence_Read_Abilities {
 		$id = isset( $input['id'] ) ? absint( $input['id'] ) : 0;
 
 		if ( $id > 0 ) {
+			// Reading a post's blocks needs edit rights on it, as the other Kadence readers require.
+			if ( ! Post_Visibility::can_edit( $id ) ) {
+				return new WP_Error( 'mosmcp_kadence_forbidden', __( 'This account cannot read the blocks of that post, because it cannot edit it.', 'mosmcp-abilities' ) );
+			}
 			$post = Kadence_Blocks_Helper::require_post( $input );
 			if ( $post instanceof WP_Error ) {
 				return $post;

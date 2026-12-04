@@ -8,6 +8,7 @@
 namespace MoSMCP\Abilities\Packs\Woocommerce;
 
 use MoSMCP\Abilities\Naming;
+use MoSMCP\Abilities\Support\Post_Visibility;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -531,8 +532,16 @@ class Products_Abilities {
 
 		$pagination = WooCommerce_Validator::validate_pagination( $input );
 
+		// An empty status leaves WordPress's default, as it always has: published
+		// products, plus the private ones this account may read.
+		$requested = isset( $input['status'] ) ? trim( (string) $input['status'] ) : 'publish';
+		$statuses  = '' === $requested ? '' : Post_Visibility::statuses( $requested );
+		if ( array() === $statuses ) {
+			return WooCommerce_Response::error( 'wcab_invalid_status', __( 'That product status does not exist on this site.', 'mosmcp-abilities' ) );
+		}
+
 		$args = array(
-			'status'   => isset( $input['status'] ) ? sanitize_key( (string) $input['status'] ) : 'publish',
+			'status'   => $statuses,
 			'page'     => $pagination['page'],
 			'limit'    => $pagination['per_page'],
 			'orderby'  => isset( $input['orderby'] ) ? sanitize_key( (string) $input['orderby'] ) : 'date',
@@ -588,9 +597,66 @@ class Products_Abilities {
 			$args['meta_query'] = $meta_query; // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
 		}
 
-		$result   = wc_get_products( $args );
-		$products = array_map( array( WooCommerce_Helper::class, 'product_summary' ), $result->products );
-		$meta     = WooCommerce_Response::pagination_meta( $result->total, $pagination['page'], $pagination['per_page'] );
+		// Private products show only to their author or to a holder of
+		// read_private_products, as in wp-admin. wc_get_products() hands 'perm' to
+		// WP_Query; the filter checks each private product again with read_post,
+		// which also applies rules other plugins add.
+		$hide_private = ! current_user_can( 'read_private_products' ); // phpcs:ignore WordPress.WP.Capabilities.Unknown -- WooCommerce's own capability.
+		if ( $hide_private ) {
+			$args['perm'] = 'readable';
+		}
+		// Other users' drafts, pending and scheduled products only for someone who
+		// may edit them; wc_get_products() passes the rule through to WP_Query.
+		$args = Post_Visibility::exclude_unreadable_others( $args, 'product' );
+
+		$result = wc_get_products( $args );
+		$found  = $result->products;
+		$total  = (int) $result->total;
+		if ( $hide_private ) {
+			$keep = static function ( $id ) {
+				return ! Post_Visibility::is_hidden_private( $id );
+			};
+
+			$ids = static function ( $count, $only = null ) use ( $args ) {
+				$more = array(
+					'return'   => 'ids',
+					'limit'    => $count,
+					'page'     => 1,
+					'paginate' => false,
+				);
+				if ( null !== $only ) {
+					$more['status'] = $only;
+				}
+				return wc_get_products( array_merge( $args, $more ) );
+			};
+			// The check above can reject only private products, so only those listed are checked.
+			$lists_private = '' === $statuses || in_array( 'private', (array) $statuses, true );
+			// A per-post rule another plugin adds can still hide a product the SQL matched.
+			$exact = Post_Visibility::exact_page(
+				$ids,
+				$keep,
+				( $pagination['page'] - 1 ) * $pagination['per_page'],
+				$pagination['per_page'],
+				$total,
+				static function ( $count ) use ( $ids, $lists_private ) {
+					return $lists_private ? $ids( $count, array( 'private' ) ) : array();
+				}
+			);
+			if ( null !== $exact['ids'] ) {
+				$found = array_filter( array_map( 'wc_get_product', $exact['ids'] ) );
+			}
+			$total = $exact['total'];
+			$found = array_values(
+				array_filter(
+					$found,
+					static function ( $product ) use ( $keep ) {
+						return $keep( $product->get_id() );
+					}
+				)
+			);
+		}
+		$products = array_map( array( WooCommerce_Helper::class, 'product_summary' ), $found );
+		$meta     = WooCommerce_Response::pagination_meta( $total, $pagination['page'], $pagination['per_page'] );
 
 		WooCommerce_Helper::log( 'mosmcp/list-products', 'success', array( 'count' => count( $products ) ) );
 
@@ -725,6 +791,12 @@ class Products_Abilities {
 		if ( ! $product ) {
 			WooCommerce_Helper::log( 'mosmcp/get-product', 'failure', array( 'id' => $product_id ) );
 			return WooCommerce_Response::error( 'wcab_product_not_found', __( 'No product was found with that ID.', 'mosmcp-abilities' ) );
+		}
+		// Another user's private, draft, pending or scheduled product needs the rights
+		// WordPress asks for to read it, as in the REST API.
+		if ( ! Post_Visibility::can_read( $product->get_id() ) ) {
+			WooCommerce_Helper::log( 'mosmcp/get-product', 'failure', array( 'id' => $product_id ) );
+			return WooCommerce_Response::error( 'wcab_product_forbidden', __( 'This account cannot read that product, because it belongs to another user and is not published.', 'mosmcp-abilities' ) );
 		}
 
 		WooCommerce_Helper::log( 'mosmcp/get-product', 'success', array( 'id' => $product_id ) );

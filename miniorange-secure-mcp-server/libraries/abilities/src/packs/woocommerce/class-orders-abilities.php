@@ -88,6 +88,26 @@ class Orders_Abilities {
 			return WooCommerce_Response::error( 'wcab_order_not_found', __( 'No order was found with that ID.', 'mosmcp-abilities' ) );
 		}
 
+		// wc_get_order() also returns refunds (and other order types), which lack the
+		// order methods these abilities call; deleting a refund would also skip the trash.
+		if ( ! $order instanceof \WC_Order || 'shop_order' !== $order->get_type() ) {
+			if ( 'shop_order_refund' === $order->get_type() && $order->get_parent_id() ) {
+				return WooCommerce_Response::error(
+					'wcab_order_not_found',
+					sprintf(
+						/* translators: 1: refund ID, 2: order ID. */
+						__( 'ID %1$d is a refund of order %2$d, not an order. Use the order ID %2$d; mosmcp/list-order-refunds lists its refunds.', 'mosmcp-abilities' ),
+						(int) $order_id,
+						(int) $order->get_parent_id()
+					)
+				);
+			}
+			if ( 'shop_subscription' === $order->get_type() ) {
+				return WooCommerce_Response::error( 'wcab_order_not_found', __( 'That ID is a subscription, not an order. Use the subscription abilities for it.', 'mosmcp-abilities' ) );
+			}
+			return WooCommerce_Response::error( 'wcab_order_not_found', __( 'No order was found with that ID.', 'mosmcp-abilities' ) );
+		}
+
 		return $order;
 	}
 
@@ -384,6 +404,7 @@ class Orders_Abilities {
 			'orderby'  => 'date',
 			'order'    => 'DESC',
 			'paginate' => true,
+			'type'     => 'shop_order', // Orders only: refunds are separate records without order numbers.
 			'return'   => 'objects',
 		);
 

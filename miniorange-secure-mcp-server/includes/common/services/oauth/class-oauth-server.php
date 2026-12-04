@@ -436,7 +436,13 @@ class OAuth_Server {
 			return self::token_error( 'invalid_client', $client_check->get_error_message(), 401 );
 		}
 
-		return self::issue_token_response( $client_id, (int) $row['user_id'], $row['scope'], $row['resource'], 'authorization_code' );
+		$response = self::issue_token_response( $client_id, (int) $row['user_id'], $row['scope'], $row['resource'], 'authorization_code' );
+		if ( 200 === $response->get_status() ) {
+			// Lasting record for the Dashboard: tokens expire and can all be revoked.
+			Store::mark_connected();
+		}
+
+		return $response;
 	}
 
 	/**

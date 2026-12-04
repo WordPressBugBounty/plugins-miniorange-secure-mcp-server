@@ -9,7 +9,9 @@
 namespace MoSMCP\Abilities\Packs\Acf;
 
 use MoSMCP\Abilities\Naming;
+use MoSMCP\Abilities\Support\Post_Visibility;
 use WP_Error;
+use WP_Post;
 use WP_User;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -70,7 +72,202 @@ class ACFA_Helpers {
 		$meta['annotations'] = self::annotations_for( $key );
 		$args['meta']        = $meta;
 
+		// Formatted ACF values can hold whole posts and users; every result passes safe_value().
+		if ( isset( $args['execute_callback'] ) && is_callable( $args['execute_callback'] ) ) {
+			$callback                 = $args['execute_callback'];
+			$args['execute_callback'] = static function ( $input = null ) use ( $callback ) {
+				return self::safe_value( call_user_func( $callback, $input ) );
+			};
+		}
+
 		Naming::register_ability( self::NS . '/' . $key, $args );
+	}
+
+	/**
+	 * A result made safe to return. ACF's "object" return formats put whole
+	 * posts and users into values:
+	 * - a post the current user cannot read becomes { id, available: false };
+	 * - a readable post they cannot edit loses its password, and its content
+	 *   when it is password-protected, as WordPress's REST API does;
+	 * - a user becomes user_summary(), because a WP_User carries the password
+	 *   hash, plus the email for those who may list users.
+	 *
+	 * @param mixed $value Result or part of one.
+	 * @return mixed
+	 */
+	public static function safe_value( $value ) {
+		if ( $value instanceof WP_Post ) {
+			if ( ! Post_Visibility::can_read( $value ) ) {
+				return array(
+					'id'        => (int) $value->ID,
+					'available' => false,
+				);
+			}
+			if ( Post_Visibility::can_edit( $value ) ) {
+				return $value;
+			}
+			$copy                = clone $value;
+			$copy->post_password = '';
+			if ( post_password_required( $value ) ) {
+				$copy->post_content = '';
+				$copy->post_excerpt = '';
+			}
+			return $copy;
+		}
+		if ( $value instanceof WP_User ) {
+			$summary = self::user_summary( $value );
+			if ( current_user_can( 'list_users' ) ) {
+				$summary['user_email'] = (string) $value->user_email;
+			}
+			return $summary;
+		}
+		if ( is_array( $value ) ) {
+			foreach ( $value as $k => $v ) {
+				$value[ $k ] = self::safe_value( $v );
+			}
+		}
+		return $value;
+	}
+
+	/**
+	 * Refuses a value that would link a post the current user cannot see, in a
+	 * relationship, post object or page link field, at any depth of repeaters,
+	 * groups and flexible content. Checked whether or not ACF validation runs.
+	 *
+	 * @param array $field ACF field array.
+	 * @param mixed $value Value about to be saved.
+	 * @return true|WP_Error
+	 */
+	public static function check_linked_posts( array $field, $value ) {
+		$type = isset( $field['type'] ) ? (string) $field['type'] : '';
+
+		if ( in_array( $type, array( 'relationship', 'post_object', 'page_link' ), true ) ) {
+			foreach ( self::linked_ids( $value ) as $id ) {
+				if ( ! Post_Visibility::can_read( $id ) ) {
+					return new WP_Error(
+						'acfa_link_not_readable',
+						sprintf(
+							/* translators: 1: post ID, 2: field name. */
+							__( 'Post %1$d cannot be linked in "%2$s", because it does not exist or this account cannot see it.', 'mosmcp-abilities' ),
+							$id,
+							isset( $field['name'] ) ? (string) $field['name'] : ''
+						)
+					);
+				}
+			}
+			return true;
+		}
+
+		if ( ! is_array( $value ) ) {
+			return true;
+		}
+		if ( 'group' === $type || 'clone' === $type ) {
+			return self::check_linked_row( isset( $field['sub_fields'] ) ? (array) $field['sub_fields'] : array(), $value );
+		}
+		if ( 'repeater' === $type || 'flexible_content' === $type ) {
+			foreach ( $value as $row ) {
+				if ( ! is_array( $row ) ) {
+					continue;
+				}
+				$subs = 'repeater' === $type
+					? ( isset( $field['sub_fields'] ) ? (array) $field['sub_fields'] : array() )
+					: self::layout_sub_fields( $field, $row );
+
+				$checked = self::check_linked_row( $subs, $row );
+				if ( is_wp_error( $checked ) ) {
+					return $checked;
+				}
+			}
+		}
+		return true;
+	}
+
+	/**
+	 * Runs check_linked_posts() on one row of sub fields, matched by key or name.
+	 *
+	 * @param array $sub_fields Sub field arrays.
+	 * @param array $row        Row values.
+	 * @return true|WP_Error
+	 */
+	private static function check_linked_row( array $sub_fields, array $row ) {
+		foreach ( $sub_fields as $sub ) {
+			if ( ! is_array( $sub ) ) {
+				continue;
+			}
+			// A seamless clone puts its fields' values straight into the row.
+			if ( isset( $sub['type'] ) && 'clone' === $sub['type'] && ( empty( $sub['display'] ) || 'seamless' === $sub['display'] ) && ! empty( $sub['sub_fields'] ) ) {
+				$checked = self::check_linked_row( (array) $sub['sub_fields'], $row );
+				if ( is_wp_error( $checked ) ) {
+					return $checked;
+				}
+			}
+			foreach ( array( 'key', 'name' ) as $id_field ) {
+				if ( isset( $sub[ $id_field ] ) && array_key_exists( $sub[ $id_field ], $row ) ) {
+					$checked = self::check_linked_posts( $sub, $row[ $sub[ $id_field ] ] );
+					if ( is_wp_error( $checked ) ) {
+						return $checked;
+					}
+				}
+			}
+		}
+		return true;
+	}
+
+	/**
+	 * The sub fields a flexible content row can hold: its layout's, or every
+	 * layout's when the row does not name one.
+	 *
+	 * @param array $field Flexible content field.
+	 * @param array $row   Row values.
+	 * @return array
+	 */
+	private static function layout_sub_fields( array $field, array $row ) {
+		$subs = array();
+		foreach ( isset( $field['layouts'] ) ? (array) $field['layouts'] : array() as $layout ) {
+			if ( ! is_array( $layout ) || empty( $layout['sub_fields'] ) ) {
+				continue;
+			}
+			if ( isset( $row['acf_fc_layout'] ) && isset( $layout['name'] ) && $layout['name'] !== $row['acf_fc_layout'] ) {
+				continue;
+			}
+			$subs = array_merge( $subs, (array) $layout['sub_fields'] );
+		}
+		return $subs;
+	}
+
+	/**
+	 * The post IDs in a relationship-style value: IDs, numeric or comma-separated
+	 * strings (ACF splits those), posts, or lists of them. Page link URLs are not
+	 * posts and are left alone.
+	 *
+	 * @param mixed $value Value.
+	 * @return int[]
+	 */
+	private static function linked_ids( $value ) {
+		$ids = array();
+		foreach ( is_array( $value ) ? $value : array( $value ) as $item ) {
+			if ( is_object( $item ) && isset( $item->ID ) ) {
+				$ids[] = (int) $item->ID;
+			} elseif ( is_int( $item ) || is_float( $item ) ) {
+				$ids[] = (int) $item;
+			} elseif ( is_string( $item ) ) {
+				foreach ( explode( ',', $item ) as $part ) {
+					if ( is_numeric( trim( $part ) ) ) {
+						$ids[] = (int) trim( $part );
+					}
+				}
+			} elseif ( is_array( $item ) ) {
+				$ids = array_merge( $ids, self::linked_ids( $item ) );
+			}
+		}
+		return array_values(
+			array_filter(
+				array_unique( $ids ),
+				static function ( $id ) {
+					return $id > 0;
+				}
+			)
+		);
 	}
 
 	/**
@@ -389,11 +586,20 @@ class ACFA_Helpers {
 			if ( $id <= 0 ) {
 				continue;
 			}
+			// A linked post the current user cannot read is named by ID only.
+			if ( ! $is_user && get_post( $id ) && ! Post_Visibility::can_read( $id ) ) {
+				$resolved[] = array(
+					'id'        => $id,
+					'available' => false,
+				);
+				continue;
+			}
 			$summary = $is_user ? self::user_summary( $id ) : self::post_summary( $id );
 			if ( ! $summary ) {
 				continue;
 			}
-			if ( 2 === (int) $resolve_depth && ! $is_user ) {
+			// Its own fields only for someone who may edit it, as get-all-fields-for-post requires.
+			if ( 2 === (int) $resolve_depth && ! $is_user && Post_Visibility::can_edit( $id ) ) {
 				$acf_fields            = get_fields( $id );
 				$summary['acf_fields'] = $acf_fields ? $acf_fields : new \stdClass();
 			}

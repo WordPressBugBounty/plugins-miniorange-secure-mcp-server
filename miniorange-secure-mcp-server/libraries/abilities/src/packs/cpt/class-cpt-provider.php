@@ -11,6 +11,7 @@ use MoSMCP\Abilities\Packs\Core\Support\Post_Display;
 use MoSMCP\Abilities\Packs\Core\Support\Post_Duplicator;
 use MoSMCP\Abilities\Packs\Core\Support\Post_Fields;
 use MoSMCP\Abilities\Support\Html_Policy;
+use MoSMCP\Abilities\Support\Post_Visibility;
 use WP_Error;
 use WP_Post;
 use WP_Query;
@@ -53,6 +54,10 @@ class Cpt_Provider {
 		$types = array();
 
 		foreach ( Cpt_Support::eligible_types() as $object ) {
+			// A type this account cannot see anywhere in WordPress is left out, as in wp-admin's menu.
+			if ( ! Post_Visibility::can_see_type( $object->name ) ) {
+				continue;
+			}
 			$types[] = Cpt_Support::describe_type( $object, false );
 		}
 
@@ -76,6 +81,9 @@ class Cpt_Provider {
 		if ( $type instanceof WP_Error ) {
 			return $type;
 		}
+		if ( ! Post_Visibility::can_see_type( $type->name ) ) {
+			return Cpt_Support::type_hidden_error( $type );
+		}
 
 		return Cpt_Support::describe_type( $type, true );
 	}
@@ -95,15 +103,42 @@ class Cpt_Provider {
 		if ( $type instanceof WP_Error ) {
 			return $type;
 		}
+		if ( ! Post_Visibility::can_see_type( $type->name ) ) {
+			return Cpt_Support::type_hidden_error( $type );
+		}
 
 		$per_page = isset( $input['per_page'] ) ? absint( $input['per_page'] ) : 20;
 		$per_page = max( 1, min( $per_page, 100 ) );
 
+		$statuses = array( 'publish', 'draft', 'pending', 'future', 'private' );
+		if ( isset( $input['status'] ) && '' !== $input['status'] ) {
+			$statuses = Post_Visibility::statuses( (string) $input['status'] );
+			if ( empty( $statuses ) ) {
+				return new WP_Error(
+					'invalid_status',
+					sprintf(
+						/* translators: %s: comma-separated list of post statuses */
+						__( 'That status does not exist on this site. Use one of: %s.', 'mosmcp-abilities' ),
+						implode( ', ', array_values( get_post_stati( array( 'show_in_admin_status_list' => true ) ) ) )
+					)
+				);
+			}
+		}
+
+		// Without edit rights on the type, only what is published can be read, as in the REST API.
+		if ( ! current_user_can( $type->cap->edit_posts ) ) {
+			$statuses = array_values( array_intersect( $statuses, get_post_stati( array( 'public' => true ) ) ) );
+			if ( empty( $statuses ) ) {
+				return new WP_Error(
+					'status_not_allowed',
+					__( 'Only published items of this type can be listed, because this account cannot edit them.', 'mosmcp-abilities' )
+				);
+			}
+		}
+
 		$args = array(
 			'post_type'      => $type->name,
-			'post_status'    => isset( $input['status'] ) && '' !== $input['status']
-				? sanitize_key( (string) $input['status'] )
-				: array( 'publish', 'draft', 'pending', 'future', 'private' ),
+			'post_status'    => $statuses,
 			'posts_per_page' => $per_page,
 			'offset'         => isset( $input['offset'] ) ? absint( $input['offset'] ) : 0,
 			'orderby'        => isset( $input['order_by'] ) && 'title' === $input['order_by'] ? 'title' : 'modified',
@@ -149,7 +184,9 @@ class Cpt_Provider {
 			);
 		}
 
-		$query = new WP_Query( $args );
+		// Other users' unpublished items only for someone who may edit them, as in
+		// the REST API.
+		$query = new WP_Query( Post_Visibility::readable_args( Post_Visibility::exclude_unreadable_others( $args, $type->name ) ) );
 		$items = array();
 
 		foreach ( $query->posts as $post ) {

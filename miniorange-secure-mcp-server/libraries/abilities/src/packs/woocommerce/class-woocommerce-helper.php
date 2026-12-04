@@ -63,6 +63,10 @@ class WooCommerce_Helper {
 		}
 		$image_ids = array_unique( array_merge( $image_ids, array_map( 'intval', $product->get_gallery_image_ids() ) ) );
 
+		// A password-protected product's text is for those who know the password
+		// or may edit the product, as on the front end.
+		$locked = '' !== (string) get_post_field( 'post_password', $product->get_id() ) && ! current_user_can( 'edit_post', $product->get_id() );
+
 		return array(
 			'id'                 => $product->get_id(),
 			'name'               => $product->get_name(),
@@ -71,8 +75,8 @@ class WooCommerce_Helper {
 			'status'             => $product->get_status(),
 			'featured'           => $product->is_featured(),
 			'catalog_visibility' => $product->get_catalog_visibility(),
-			'description'        => $product->get_description(),
-			'short_description'  => $product->get_short_description(),
+			'description'        => $locked ? '' : $product->get_description(),
+			'short_description'  => $locked ? '' : $product->get_short_description(),
 			'sku'                => $product->get_sku(),
 			'price'              => (string) $product->get_price(),
 			'regular_price'      => (string) $product->get_regular_price(),

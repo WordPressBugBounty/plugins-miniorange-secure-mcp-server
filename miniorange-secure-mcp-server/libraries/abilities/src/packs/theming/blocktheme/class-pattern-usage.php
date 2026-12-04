@@ -11,6 +11,7 @@ use MoSMCP\Abilities\Packs\Blocks\Block_Patterns;
 use MoSMCP\Abilities\Packs\Blocks\Block_Tree;
 use MoSMCP\Abilities\Packs\Site\Site_Support;
 use MoSMCP\Abilities\Packs\Widgets\Widgets_Support;
+use MoSMCP\Abilities\Support\Post_Visibility;
 use WP_Error;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -256,7 +257,43 @@ class Pattern_Usage {
 	}
 
 	/**
-	 * A one-line description of where a pattern is used.
+	 * The places the current user may see. find() returns every place, because
+	 * deleting a pattern changes all of them, but a post's title is shown only
+	 * to someone who may read the post.
+	 *
+	 * @param array<int, array<string, mixed>> $places Places from find().
+	 * @return array<int, array<string, mixed>>
+	 */
+	public static function visible( array $places ) {
+		$shown = array();
+		foreach ( $places as $place ) {
+			if ( '' !== (string) $place['widget_id'] || Post_Visibility::can_read( (int) $place['id'] ) ) {
+				$shown[] = $place;
+			}
+		}
+		return $shown;
+	}
+
+	/**
+	 * How many places, other than block widgets, the current user may not edit.
+	 * Detaching a pattern rewrites each place, so each needs edit rights.
+	 *
+	 * @param array<int, array<string, mixed>> $places Places from find().
+	 * @return int
+	 */
+	public static function uneditable_count( array $places ) {
+		$count = 0;
+		foreach ( $places as $place ) {
+			if ( '' === (string) $place['widget_id'] && ! Post_Visibility::can_edit( (int) $place['id'] ) ) {
+				++$count;
+			}
+		}
+		return $count;
+	}
+
+	/**
+	 * A one-line description of where a pattern is used. Places the current user
+	 * may not see are counted, not named.
 	 *
 	 * @param array<int, array<string, mixed>> $places Places.
 	 * @param int                              $limit  How many to name.
@@ -264,7 +301,10 @@ class Pattern_Usage {
 	 */
 	public static function describe( array $places, $limit = 5 ) {
 		$names = array();
-		foreach ( array_slice( $places, 0, $limit ) as $place ) {
+		foreach ( self::visible( $places ) as $place ) {
+			if ( count( $names ) >= $limit ) {
+				break;
+			}
 			$names[] = sprintf( '%1$s "%2$s"', strtolower( (string) $place['type_label'] ), (string) $place['title'] );
 		}
 		$more = count( $places ) - count( $names );

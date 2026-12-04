@@ -128,6 +128,8 @@ class Consent_View {
 
 		$check_svg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>';
 		$warn_svg  = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>';
+		$user_svg  = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>';
+		$lock_svg  = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>';
 
 		?>
 <!DOCTYPE html>
@@ -192,11 +194,11 @@ class Consent_View {
 			<p class="mosmcp-scope__lead">
 				<?php
 				echo $unrestricted
-					? esc_html__( 'Every ability on this site is available to your role. Your AI can use these, and only as far as your own WordPress permissions allow:', 'miniorange-secure-mcp-server' )
+					? esc_html__( 'These are the abilities you’re granting this AI: every ability on this site is available to your role.', 'miniorange-secure-mcp-server' )
 					: esc_html(
 						sprintf(
 							/* translators: %s: WordPress role name(s). */
-							__( 'Your site administrator allows these abilities for the %s role. Your AI can use them, and only as far as your own WordPress permissions allow:', 'miniorange-secure-mcp-server' ),
+							__( 'These are the abilities you’re granting this AI for the %s role.', 'miniorange-secure-mcp-server' ),
 							$roles_label
 						)
 					);
@@ -242,9 +244,16 @@ class Consent_View {
 		<?php endif; ?>
 	</div>
 
-	<p class="mosmcp-note">
-		<?php esc_html_e( 'Your AI works as you: every action runs under your own login and is limited to your role. Everyone on this site connects their own AI the same way, each with their own access. Access tokens are stored encrypted and expire automatically.', 'miniorange-secure-mcp-server' ); ?>
-	</p>
+	<div class="mosmcp-notes">
+		<p class="mosmcp-note">
+			<?php echo $user_svg; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG literal. ?>
+			<span><strong><?php esc_html_e( 'Your AI works as you.', 'miniorange-secure-mcp-server' ); ?></strong> <?php esc_html_e( 'Every action runs under your login and can’t go beyond your own WordPress permissions.', 'miniorange-secure-mcp-server' ); ?></span>
+		</p>
+		<p class="mosmcp-note">
+			<?php echo $lock_svg; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG literal. ?>
+			<span><strong><?php esc_html_e( 'Secure tokens.', 'miniorange-secure-mcp-server' ); ?></strong> <?php esc_html_e( 'Access tokens are stored encrypted and expire automatically.', 'miniorange-secure-mcp-server' ); ?></span>
+		</p>
+	</div>
 
 	<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 		<input type="hidden" name="action" value="mosmcp_authorize" />

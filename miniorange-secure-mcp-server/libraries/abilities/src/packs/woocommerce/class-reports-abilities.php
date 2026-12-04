@@ -55,6 +55,13 @@ class Reports_Abilities {
 	const DEFAULT_STATUSES = array( 'completed', 'processing' );
 
 	/**
+	 * Order statuses report-sales counts by default: those WooCommerce's own sales
+	 * report counts, so a fully refunded order shows as sold and refunded (net 0)
+	 * rather than disappearing.
+	 */
+	const SALES_STATUSES = array( 'completed', 'processing', 'on-hold', 'refunded' );
+
+	/**
 	 * Periods report-sales/report-top-sellers accept as a shorthand for an
 	 * explicit date_min/date_max range.
 	 */
@@ -182,7 +189,7 @@ class Reports_Abilities {
 							'status'   => array(
 								'type'        => 'array',
 								'items'       => array( 'type' => 'string' ),
-								'description' => __( 'Order statuses to count as sales. Defaults to completed and processing.', 'mosmcp-abilities' ),
+								'description' => __( 'Order statuses to count as sales. Defaults to completed, processing, on-hold and refunded, as in the WooCommerce sales report.', 'mosmcp-abilities' ),
 							),
 							'category' => array(
 								'type'        => 'integer',
@@ -200,16 +207,41 @@ class Reports_Abilities {
 					array(
 						'type'                 => 'object',
 						'properties'           => array(
-							'total_sales'         => array( 'type' => 'string' ),
-							'net_sales'           => array( 'type' => 'string' ),
+							'total_sales'         => array(
+								'type'        => 'string',
+								'description' => __( 'Order totals minus refunds in the range (the gross sales of the WooCommerce sales report). With a product or category filter: the matching line amounts minus their refunds.', 'mosmcp-abilities' ),
+							),
+							'net_sales'           => array(
+								'type'        => 'string',
+								'description' => __( 'total_sales minus total_tax and total_shipping.', 'mosmcp-abilities' ),
+							),
 							'average_sales'       => array( 'type' => 'string' ),
 							'total_orders'        => array( 'type' => 'integer' ),
 							'total_items'         => array( 'type' => 'integer' ),
-							'total_tax'           => array( 'type' => 'string' ),
-							'total_shipping'      => array( 'type' => 'string' ),
-							'total_refunds'       => array( 'type' => 'integer' ),
-							'total_refund_amount' => array( 'type' => 'string' ),
-							'total_discount'      => array( 'type' => 'integer' ),
+							'total_tax'           => array(
+								'type'        => 'string',
+								'description' => __( 'Tax on the orders minus refunded tax (0 with a product or category filter).', 'mosmcp-abilities' ),
+							),
+							'total_shipping'      => array(
+								'type'        => 'string',
+								'description' => __( 'Shipping on the orders minus refunded shipping (0 with a product or category filter).', 'mosmcp-abilities' ),
+							),
+							'total_refunds'       => array(
+								'type'        => 'integer',
+								'description' => __( 'Number of refunds made in the date range, counted on the date of each refund as in the WooCommerce sales report.', 'mosmcp-abilities' ),
+							),
+							'total_refund_amount' => array(
+								'type'        => 'string',
+								'description' => __( 'Amount refunded in the date range, including refunded tax and shipping. With a product or category filter: the refunded line amounts of matching products only.', 'mosmcp-abilities' ),
+							),
+							'total_discount'      => array(
+								'type'        => 'integer',
+								'description' => __( 'Number of coupons used on the orders. The money value is discount_amount.', 'mosmcp-abilities' ),
+							),
+							'discount_amount'     => array(
+								'type'        => 'string',
+								'description' => __( 'Total value of discounts on the orders (coupons and other discounts).', 'mosmcp-abilities' ),
+							),
 						),
 						'additionalProperties' => false,
 					)
@@ -246,7 +278,7 @@ class Reports_Abilities {
 
 		$statuses = ! empty( $input['status'] ) && is_array( $input['status'] )
 			? array_values( array_filter( array_map( 'sanitize_key', $input['status'] ) ) )
-			: self::DEFAULT_STATUSES;
+			: self::SALES_STATUSES;
 
 		$product_filter  = ! empty( $input['product'] ) ? absint( $input['product'] ) : 0;
 		$category_filter = ! empty( $input['category'] ) ? absint( $input['category'] ) : 0;
@@ -256,6 +288,8 @@ class Reports_Abilities {
 				'status'       => $statuses,
 				'date_created' => $date_min . '...' . $date_max,
 				'limit'        => -1,
+				// Orders only: refunds are read from each order (get_total_refunded and per item).
+				'type'         => 'shop_order',
 				'return'       => 'objects',
 			)
 		);
@@ -265,10 +299,12 @@ class Reports_Abilities {
 		// is an N+1 that scales with every order in the date range.
 		$category_product_ids = $category_filter ? self::product_ids_in_category( $category_filter ) : null;
 
-		$totals = self::aggregate_sales( $orders, $product_filter, $category_filter, $category_product_ids );
+		$refunds = self::refunds_in_range( $date_min, $date_max, $statuses, $orders );
+		$totals  = self::aggregate_sales( $orders, $refunds, $product_filter, $category_filter, $category_product_ids );
 
 		$days          = max( 1, ( strtotime( $date_max ) - strtotime( $date_min ) ) / DAY_IN_SECONDS + 1 );
-		$net_sales     = $totals['total_sales'] - $totals['total_tax'] - $totals['total_shipping'] - $totals['total_refund_amount'];
+		// WooCommerce floors tax at 0 here (refunds of older orders can make it negative).
+		$net_sales     = $totals['total_sales'] - max( 0.0, $totals['total_tax'] ) - $totals['total_shipping'];
 		$average_sales = $net_sales / $days;
 
 		WooCommerce_Helper::log(
@@ -294,6 +330,7 @@ class Reports_Abilities {
 				'total_refunds'       => $totals['total_refunds'],
 				'total_refund_amount' => WooCommerce_Helper::money( $totals['total_refund_amount'] ),
 				'total_discount'      => $totals['total_discount'],
+				'discount_amount'     => WooCommerce_Helper::money( $totals['discount_amount'] ),
 			),
 			__( 'Sales report generated.', 'mosmcp-abilities' ),
 			null,
@@ -322,7 +359,113 @@ class Reports_Abilities {
 	}
 
 	/**
-	 * @param \WC_Order[]          $orders
+	 * The refunds made in a date range on orders with one of the given statuses,
+	 * each counted on its own so refunds spread over several ranges add up once.
+	 * A refund without lines (WooCommerce's "mark as refunded", or an amount-only
+	 * refund) carries no tax, shipping or items; for a fully refunded order the
+	 * last such refund is marked to take back what the order's other refunds had
+	 * not returned (remainder).
+	 *
+	 * @param string      $date_min Start date (Y-m-d).
+	 * @param string      $date_max End date (Y-m-d).
+	 * @param string[]    $statuses Order statuses counted (empty or "any": all).
+	 * @param \WC_Order[] $orders   Orders already loaded, reused as parents.
+	 * @return array<int, array{refund: \WC_Order_Refund, order: \WC_Order, remainder: bool}>
+	 */
+	private static function refunds_in_range( $date_min, $date_max, array $statuses, array $orders = array() ) {
+		$refunds = wc_get_orders(
+			array(
+				'type'         => 'shop_order_refund',
+				'date_created' => $date_min . '...' . $date_max,
+				'limit'        => -1,
+				'return'       => 'objects',
+			)
+		);
+		if ( empty( $refunds ) ) {
+			return array();
+		}
+
+		// Parent orders: those already loaded, then the rest in one query.
+		$parents = array();
+		foreach ( $orders as $order ) {
+			$parents[ (int) $order->get_id() ] = $order;
+		}
+		$missing = array();
+		foreach ( $refunds as $refund ) {
+			$parent_id = (int) $refund->get_parent_id();
+			if ( $parent_id && ! isset( $parents[ $parent_id ] ) ) {
+				$missing[ $parent_id ] = true;
+			}
+		}
+		if ( $missing ) {
+			foreach ( wc_get_orders(
+				array(
+					'type'     => 'shop_order',
+					'post__in' => array_keys( $missing ),
+					'limit'    => -1,
+					'return'   => 'objects',
+				)
+			) as $order ) {
+				$parents[ (int) $order->get_id() ] = $order;
+			}
+		}
+
+		$wanted = array_map(
+			static function ( $status ) {
+				return 0 === strpos( $status, 'wc-' ) ? substr( $status, 3 ) : $status;
+			},
+			$statuses
+		);
+
+		$all  = empty( $wanted ) || in_array( 'any', $wanted, true );
+		$out  = array();
+		$last = array();
+		foreach ( $refunds as $refund ) {
+			$parent_id = (int) $refund->get_parent_id();
+			$order     = isset( $parents[ $parent_id ] ) ? $parents[ $parent_id ] : null;
+			if ( ! $order instanceof \WC_Order || ( ! $all && ! in_array( $order->get_status(), $wanted, true ) ) ) {
+				continue;
+			}
+			if ( 'refunded' === $order->get_status() && ! isset( $last[ $parent_id ] ) ) {
+				$last[ $parent_id ] = self::last_lineless_refund_id( $order );
+			}
+			$out[] = array(
+				'refund'    => $refund,
+				'order'     => $order,
+				'remainder' => isset( $last[ $parent_id ] ) && (int) $refund->get_id() === $last[ $parent_id ],
+			);
+		}
+
+		return $out;
+	}
+
+	/**
+	 * The ID of an order's most recent refund without line items, which for a
+	 * fully refunded order stands for what its itemized refunds did not return.
+	 *
+	 * @param \WC_Order $order Order.
+	 * @return int 0 when every refund has lines.
+	 */
+	private static function last_lineless_refund_id( $order ) {
+		$latest = null;
+		foreach ( $order->get_refunds() as $refund ) {
+			if ( $refund->get_items( 'line_item' ) ) {
+				continue;
+			}
+			$time = $refund->get_date_created() ? $refund->get_date_created()->getTimestamp() : 0;
+			if ( null === $latest || $time > $latest[0] || ( $time === $latest[0] && $refund->get_id() > $latest[1] ) ) {
+				$latest = array( $time, (int) $refund->get_id() );
+			}
+		}
+		return $latest ? $latest[1] : 0;
+	}
+
+	/**
+	 * Sales totals as WooCommerce's sales report computes them: order totals,
+	 * tax and shipping, each net of the refunds made in the range.
+	 *
+	 * @param \WC_Order[]          $orders                Orders created in the range.
+	 * @param array                $refunds               From {@see refunds_in_range()}.
 	 * @param int                  $product_filter        Product ID to restrict to, or 0 for no filter.
 	 * @param int                  $category_filter       Category ID to restrict to, or 0 for no filter.
 	 * @param array<int, int>|null $category_product_ids  Product IDs in $category_filter, keyed by ID for O(1)
@@ -330,16 +473,19 @@ class Reports_Abilities {
 	 *                                                     when $category_filter is 0.
 	 * @return array<string, mixed>
 	 */
-	private static function aggregate_sales( array $orders, $product_filter, $category_filter, $category_product_ids = null ) {
-		$total_orders        = 0;
-		$total_items         = 0;
-		$total_sales         = 0.0;
-		$total_tax           = 0.0;
-		$total_shipping      = 0.0;
-		$total_refunds       = 0;
-		$total_refund_amount = 0.0;
-		$total_discount      = 0;
-		$scoped              = ( $product_filter || $category_filter );
+	private static function aggregate_sales( array $orders, array $refunds, $product_filter, $category_filter, $category_product_ids = null ) {
+		$total_orders    = 0;
+		$total_items     = 0;
+		$order_totals    = 0.0;
+		$order_tax       = 0.0;
+		$order_shipping  = 0.0;
+		$refund_count    = 0;
+		$refund_amount   = 0.0;
+		$refund_tax      = 0.0;
+		$refund_shipping = 0.0;
+		$total_discount  = 0;
+		$discount_amount = 0.0;
+		$scoped          = ( $product_filter || $category_filter );
 
 		foreach ( $orders as $order ) {
 			if ( $scoped ) {
@@ -348,9 +494,10 @@ class Reports_Abilities {
 					if ( ! self::line_item_matches( $item, $product_filter, $category_filter, $category_product_ids ) ) {
 						continue;
 					}
-					$matched      = true;
-					$total_items += (int) $item->get_quantity();
-					$total_sales += (float) $item->get_total();
+					$matched          = true;
+					$total_items     += (int) $item->get_quantity();
+					$order_totals    += (float) $item->get_total();
+					$discount_amount += max( 0.0, (float) $item->get_subtotal() - (float) $item->get_total() );
 				}
 				if ( $matched ) {
 					++$total_orders;
@@ -359,29 +506,62 @@ class Reports_Abilities {
 			}
 
 			++$total_orders;
-			$total_items    += $order->get_item_count();
-			$total_sales    += (float) $order->get_total();
-			$total_tax      += (float) $order->get_total_tax();
-			$total_shipping += (float) $order->get_shipping_total();
+			$total_items     += $order->get_item_count();
+			$order_totals    += (float) $order->get_total();
+			$order_tax       += (float) $order->get_total_tax();
+			$order_shipping  += (float) $order->get_shipping_total();
+			$total_discount  += count( $order->get_items( 'coupon' ) );
+			$discount_amount += (float) $order->get_discount_total();
+		}
 
-			$refunded = (float) $order->get_total_refunded();
-			if ( $refunded > 0 ) {
-				++$total_refunds;
-				$total_refund_amount += $refunded;
+		foreach ( $refunds as $entry ) {
+			$refund = $entry['refund'];
+			$order  = $entry['order'];
+
+			if ( $scoped ) {
+				$amount = 0.0;
+				foreach ( $refund->get_items( 'line_item' ) as $item ) {
+					if ( self::line_item_matches( $item, $product_filter, $category_filter, $category_product_ids ) ) {
+						$amount += abs( (float) $item->get_total() );
+					}
+				}
+				if ( $entry['remainder'] ) {
+					// Matching lines not already returned by the order's itemized refunds.
+					foreach ( $order->get_items( 'line_item' ) as $item ) {
+						if ( self::line_item_matches( $item, $product_filter, $category_filter, $category_product_ids ) ) {
+							$amount += max( 0.0, (float) $item->get_total() - (float) $order->get_total_refunded_for_item( $item->get_id() ) );
+						}
+					}
+				}
+				if ( $amount > 0 ) {
+					++$refund_count;
+					$refund_amount += $amount;
+				}
+				continue;
 			}
 
-			$total_discount += count( $order->get_items( 'coupon' ) );
+			++$refund_count;
+			$refund_amount += (float) $refund->get_amount();
+			// Refund records store tax and shipping as negatives.
+			$refund_tax      += abs( (float) $refund->get_total_tax() );
+			$refund_shipping += abs( (float) $refund->get_shipping_total() );
+			if ( $entry['remainder'] ) {
+				// Tax and shipping not already returned by the order's itemized refunds.
+				$refund_tax      += max( 0.0, (float) $order->get_total_tax() - (float) $order->get_total_tax_refunded() );
+				$refund_shipping += max( 0.0, (float) $order->get_shipping_total() - (float) $order->get_total_shipping_refunded() );
+			}
 		}
 
 		return array(
 			'total_orders'        => $total_orders,
 			'total_items'         => $total_items,
-			'total_sales'         => $total_sales,
-			'total_tax'           => $total_tax,
-			'total_shipping'      => $total_shipping,
-			'total_refunds'       => $total_refunds,
-			'total_refund_amount' => $total_refund_amount,
+			'total_sales'         => $order_totals - $refund_amount,
+			'total_tax'           => $order_tax - $refund_tax,
+			'total_shipping'      => $order_shipping - $refund_shipping,
+			'total_refunds'       => $refund_count,
+			'total_refund_amount' => $refund_amount,
 			'total_discount'      => $total_discount,
+			'discount_amount'     => $discount_amount,
 		);
 	}
 
@@ -510,7 +690,7 @@ class Reports_Abilities {
 
 		$statuses = ! empty( $input['status'] ) && is_array( $input['status'] )
 			? array_values( array_filter( array_map( 'sanitize_key', $input['status'] ) ) )
-			: self::DEFAULT_STATUSES;
+			: self::SALES_STATUSES;
 
 		$limit = isset( $input['limit'] ) ? max( 1, min( 100, absint( $input['limit'] ) ) ) : 10;
 
@@ -519,22 +699,46 @@ class Reports_Abilities {
 				'status'       => $statuses,
 				'date_created' => $date_min . '...' . $date_max,
 				'limit'        => -1,
+				'type'         => 'shop_order',
 				'return'       => 'objects',
 			)
 		);
 
+		// Units sold, less units refunded in the range, as WooCommerce's report counts
+		// them: refund lines are negative; a fully refunded order takes back all its lines.
 		$quantities = array();
+		$count      = static function ( $item, $qty ) use ( &$quantities ) {
+			$product_id = (int) $item->get_product_id();
+			if ( ! isset( $quantities[ $product_id ] ) ) {
+				$quantities[ $product_id ] = array(
+					'title'      => $item->get_name(),
+					'product_id' => $product_id,
+					'quantity'   => 0,
+				);
+			}
+			$quantities[ $product_id ]['quantity'] += $qty;
+		};
 		foreach ( $orders as $order ) {
 			foreach ( $order->get_items( 'line_item' ) as $item ) {
-				$product_id = (int) $item->get_product_id();
-				if ( ! isset( $quantities[ $product_id ] ) ) {
-					$quantities[ $product_id ] = array(
-						'title'      => $item->get_name(),
-						'product_id' => $product_id,
-						'quantity'   => 0,
-					);
+				$count( $item, abs( (int) $item->get_quantity() ) );
+			}
+		}
+		// Each refund takes back its own lines, so refunds spread over several ranges
+		// add up once. For a fully refunded order, its last refund without lines takes
+		// back the units its itemized refunds had not.
+		foreach ( self::refunds_in_range( $date_min, $date_max, $statuses, $orders ) as $entry ) {
+			foreach ( $entry['refund']->get_items( 'line_item' ) as $item ) {
+				$count( $item, -abs( (int) $item->get_quantity() ) );
+			}
+			if ( ! $entry['remainder'] ) {
+				continue;
+			}
+			foreach ( $entry['order']->get_items( 'line_item' ) as $item ) {
+				// Itemized refunds are negative quantities.
+				$left = (int) $item->get_quantity() + (int) $entry['order']->get_qty_refunded_for_item( $item->get_id() );
+				if ( $left > 0 ) {
+					$count( $item, -$left );
 				}
-				$quantities[ $product_id ]['quantity'] += (int) $item->get_quantity();
 			}
 		}
 
@@ -659,6 +863,7 @@ class Reports_Abilities {
 						'date_created' => self::date_range_query( $date_min, $date_max ),
 						'limit'        => 1,
 						'paginate'     => true,
+						'type'         => wc_get_order_types( 'order-count' ),
 						'return'       => 'ids',
 					)
 				);
@@ -963,6 +1168,7 @@ class Reports_Abilities {
 		$order_args = array(
 			'status' => self::DEFAULT_STATUSES,
 			'limit'  => -1,
+			'type'   => 'shop_order', // Orders only; refunds have no coupon lines.
 			'return' => 'objects',
 		);
 		if ( $date_min || $date_max ) {

@@ -49,6 +49,29 @@ class Rest_Bridge {
 	const MASK = '[redacted]';
 
 	/**
+	 * Route grant a new agent starts with: read-only access to core content.
+	 */
+	const DEFAULT_GRANT = 'GET /wp/v2/*';
+
+	/**
+	 * Default route grants for a new agent: DEFAULT_GRANT on every role that exists now.
+	 *
+	 * Per role rather than under the '*' role, so each cell shows in the route matrix and
+	 * an admin can untick it. A role created later starts with nothing.
+	 *
+	 * @return array<string, string[]> Role slug => grants.
+	 */
+	public static function default_route_map() {
+		$map = array();
+
+		foreach ( array_keys( wp_roles()->get_names() ) as $role ) {
+			$map[ (string) $role ] = array( self::DEFAULT_GRANT );
+		}
+
+		return $map;
+	}
+
+	/**
 	 * Route grants for this request; defaults to an empty list (deny all), null means unrestricted.
 	 * Per-request static state: reassigned by the MCP controller before every dispatch.
 	 *
@@ -102,7 +125,7 @@ class Rest_Bridge {
 
 		$agents = array();
 		foreach ( $grants as $grant ) {
-			if ( '*' === $grant['grant'] || self::grant_matches( $grant['grant'], $entry['template'], $entry['accepts'][ $method ] ) ) {
+			if ( '*' === $grant['grant'] || self::grant_covers( $grant['grant'], $entry['template'], $entry['accepts'][ $method ] ) ) {
 				$agents[ $grant['nhi']['id'] ] = $grant['nhi'];
 			}
 		}
@@ -589,6 +612,52 @@ class Rest_Bridge {
 	}
 
 	/**
+	 * `mosmcp_pre_rest_write`: holds an ability's in-process REST write to the same kill switches.
+	 *
+	 * Those abilities call rest_do_request() themselves, so dispatch() never sees them.
+	 *
+	 * @param null|WP_Error $refusal Refusal from an earlier callback, or null.
+	 * @param string        $method  HTTP method.
+	 * @param string        $route   REST route the write goes to.
+	 * @return null|WP_Error
+	 */
+	public static function refuse_ability_write( $refusal, $method, $route ) {
+		if ( is_wp_error( $refusal ) ) {
+			return $refusal;
+		}
+
+		$settings = self::settings();
+		// All on is the default; skip the route table lookup.
+		if ( ! empty( $settings['enable_create'] ) && ! empty( $settings['enable_update'] ) && ! empty( $settings['enable_delete'] ) ) {
+			return null;
+		}
+
+		$method = strtoupper( (string) $method );
+		$entry  = self::find( (string) $route );
+		// Same canonical verb as a bridge call, so a POST to an item route counts as an update.
+		$canonical = ( null !== $entry && isset( $entry['accepts'][ $method ] ) ) ? $entry['accepts'][ $method ] : $method;
+		$category  = self::verb_category( $canonical );
+
+		if ( '' === $category || ! empty( $settings[ 'enable_' . $category ] ) ) {
+			return null;
+		}
+
+		// Its own wording: the agent never called the bridge, so route grants are no help here.
+		switch ( $category ) {
+			case 'create':
+				$message = __( 'This ability saves through the site\'s REST API, and create operations are turned off site-wide in the REST bridge write switches.', 'miniorange-secure-mcp-server' );
+				break;
+			case 'update':
+				$message = __( 'This ability saves through the site\'s REST API, and update operations are turned off site-wide in the REST bridge write switches.', 'miniorange-secure-mcp-server' );
+				break;
+			default:
+				$message = __( 'This ability saves through the site\'s REST API, and delete operations are turned off site-wide in the REST bridge write switches.', 'miniorange-secure-mcp-server' );
+		}
+
+		return new WP_Error( 'mosmcp_rest_verb_disabled', $message );
+	}
+
+	/**
 	 * Checks a canonical method against the site-wide write kill switches.
 	 *
 	 * This is a coarse, emergency override on top of the per-route NHI grant, not a
@@ -634,12 +703,36 @@ class Rest_Bridge {
 		}
 
 		foreach ( self::$allowed_routes as $grant ) {
-			if ( self::grant_matches( (string) $grant, $template, $method ) ) {
+			if ( self::grant_covers( (string) $grant, $template, $method ) ) {
 				return true;
 			}
 		}
 
 		return false;
+	}
+
+	/**
+	 * Whether one route grant lets a call through: grant_matches(), except that a wildcard
+	 * ("GET /wp/v2/*") never reaches a sensitive route (users, settings, plugins, themes).
+	 * Those need a grant naming the route, so the read-everything default stays off them.
+	 *
+	 * @param string $grant    Grant string.
+	 * @param string $template Route template.
+	 * @param string $method   Canonical HTTP method.
+	 * @return bool
+	 */
+	public static function grant_covers( $grant, $template, $method ) {
+		if ( ! self::grant_matches( $grant, $template, $method ) ) {
+			return false;
+		}
+
+		$parts = preg_split( '/\s+/', trim( $grant ), 2 );
+
+		if ( is_array( $parts ) && 2 === count( $parts ) && $parts[1] === $template ) {
+			return true;
+		}
+
+		return '' === Route_Registry::sensitive( $template );
 	}
 
 	/**

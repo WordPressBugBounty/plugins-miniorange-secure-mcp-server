@@ -16,6 +16,7 @@ namespace MoSMCP\Abilities\Packs\Users;
 
 use MoSMCP\Abilities\Support\Pagination;
 use MoSMCP\Abilities\Support\Permissions;
+use MoSMCP\Abilities\Support\Post_Visibility;
 use WP_Error;
 use WP_Query;
 use WP_User_Query;
@@ -320,12 +321,24 @@ class Users_Provider {
 		}
 
 		$post_type = ! empty( $input['post_type'] ) ? sanitize_key( (string) $input['post_type'] ) : 'post';
+		if ( get_current_user_id() !== $id && ! Post_Visibility::can_see_type( $post_type ) ) {
+			return self::type_hidden_error();
+		}
 
 		return array(
 			'id'        => $id,
 			'post_type' => $post_type,
 			'count'     => (int) count_user_posts( $id, $post_type ),
 		);
+	}
+
+	/**
+	 * The refusal for another user's posts of a type this account cannot see.
+	 *
+	 * @return WP_Error
+	 */
+	private static function type_hidden_error() {
+		return new WP_Error( 'mosmcp_type_not_accessible', __( 'This account cannot see posts of that type. It is not public or in the REST API, and WordPress shows its posts only to accounts that can edit them.', 'mosmcp-abilities' ) );
 	}
 
 	/**
@@ -791,35 +804,86 @@ class Users_Provider {
 
 		$paginate  = self::paginate_args( $input );
 		$post_type = ! empty( $input['post_type'] ) ? sanitize_key( (string) $input['post_type'] ) : 'post';
-		$status    = ! empty( $input['status'] ) ? sanitize_key( (string) $input['status'] ) : 'publish';
+		$statuses  = Post_Visibility::statuses( ! empty( $input['status'] ) ? (string) $input['status'] : 'publish' );
 
-		$query = new WP_Query(
-			array(
-				'author'         => $id,
-				'post_type'      => $post_type,
-				'post_status'    => $status,
-				'posts_per_page' => $paginate['per_page'],
-				'paged'          => $paginate['page'],
-			)
+		if ( empty( $statuses ) ) {
+			return new WP_Error( 'mosmcp_invalid_status', __( 'That post status does not exist on this site.', 'mosmcp-abilities' ) );
+		}
+
+		// Seeing a user is no right to their unpublished posts: list only the
+		// statuses in which this account could read another user's posts.
+		if ( get_current_user_id() !== $id ) {
+			if ( 'any' !== $post_type && ! Post_Visibility::can_see_type( $post_type ) ) {
+				return self::type_hidden_error();
+			}
+			$statuses = Post_Visibility::others_readable_statuses( $statuses, $post_type );
+			if ( empty( $statuses ) ) {
+				return new WP_Error( 'mosmcp_status_not_readable', __( 'This account cannot read that user\'s posts in that status.', 'mosmcp-abilities' ) );
+			}
+		}
+
+		// The read rule goes into the SQL, per type, so total and pages are exact.
+		$args  = Post_Visibility::exclude_unreadable_others(
+			Post_Visibility::readable_args(
+				array(
+					'author'         => $id,
+					'post_type'      => $post_type,
+					'post_status'    => $statuses,
+					'posts_per_page' => $paginate['per_page'],
+					'paged'          => $paginate['page'],
+				),
+				true
+			),
+			$post_type
 		);
+		$query = new WP_Query( $args );
+		$found = $query->posts;
 
-		$posts = array_map(
-			static function ( $post ) {
-				return array(
-					'id'     => (int) $post->ID,
-					'title'  => (string) get_the_title( $post ),
-					'status' => (string) $post->post_status,
-					'type'   => (string) $post->post_type,
-					'date'   => (string) $post->post_date,
-					'link'   => (string) get_permalink( $post ),
+		// A per-post rule another plugin adds can still hide a post the SQL matched.
+		$exact = Post_Visibility::exact_page(
+			static function ( $count ) use ( $args ) {
+				$ids = new WP_Query(
+					array_merge(
+						$args,
+						array(
+							'fields'         => 'ids',
+							'posts_per_page' => $count,
+							'paged'          => 1,
+							'no_found_rows'  => true,
+						)
+					)
 				);
+				return $ids->posts;
 			},
-			$query->posts
+			array( Post_Visibility::class, 'can_read' ),
+			( $paginate['page'] - 1 ) * $paginate['per_page'],
+			$paginate['per_page'],
+			(int) $query->found_posts
 		);
+		if ( null !== $exact['ids'] ) {
+			$found = array_filter( array_map( 'get_post', $exact['ids'] ) );
+		}
+		$total = $exact['total'];
+
+		$posts = array();
+		foreach ( $found as $post ) {
+			// A backstop: status rules cannot see per-post restrictions a plugin adds.
+			if ( ! Post_Visibility::can_read( $post ) ) {
+				continue;
+			}
+			$posts[] = array(
+				'id'     => (int) $post->ID,
+				'title'  => (string) get_the_title( $post ),
+				'status' => (string) $post->post_status,
+				'type'   => (string) $post->post_type,
+				'date'   => (string) $post->post_date,
+				'link'   => (string) get_permalink( $post ),
+			);
+		}
 
 		return array(
 			'posts'    => $posts,
-			'total'    => (int) $query->found_posts,
+			'total'    => $total,
 			'page'     => $paginate['page'],
 			'per_page' => $paginate['per_page'],
 		);

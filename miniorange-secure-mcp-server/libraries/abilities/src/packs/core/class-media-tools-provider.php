@@ -13,6 +13,7 @@ use MoSMCP\Abilities\Packs\Core\Support\Media_Batch;
 use MoSMCP\Abilities\Packs\Core\Support\Upload_Requests;
 use MoSMCP\Abilities\Packs\Site\Site_Support;
 use MoSMCP\Abilities\Support\Pagination;
+use MoSMCP\Abilities\Support\Post_Visibility;
 use WP_Error;
 use WP_Query;
 
@@ -255,7 +256,8 @@ class Media_Tools_Provider {
 
 		$items = array();
 		foreach ( $query->posts as $att ) {
-			$parent  = $att->post_parent ? get_post( $att->post_parent ) : null;
+			// The parent's title only for someone who may read it.
+			$parent  = $att->post_parent && Post_Visibility::can_read( (int) $att->post_parent ) ? get_post( $att->post_parent ) : null;
 			$items[] = array(
 				'id'                => (int) $att->ID,
 				'title'             => (string) get_the_title( $att ),

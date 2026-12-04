@@ -7,6 +7,7 @@
 
 namespace MoSMCP\Abilities\Packs\Acf;
 
+use MoSMCP\Abilities\Support\Post_Visibility;
 use WP_Error;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -408,6 +409,11 @@ class ACFA_Write_Abilities {
 				return new WP_Error( 'acfa_validation_failed', implode( ' ', $validation['errors'] ), array( 'errors' => $validation['errors'] ) );
 			}
 		}
+		// Not part of ACF validation, so validate:false never skips it.
+		$linked = ACFA_Helpers::check_linked_posts( $field, $value );
+		if ( is_wp_error( $linked ) ) {
+			return $linked;
+		}
 
 		$success = update_field( $field['key'], $value, $post_id );
 		return array(
@@ -456,6 +462,10 @@ class ACFA_Write_Abilities {
 			if ( empty( $input['row_values'] ) || ! is_array( $input['row_values'] ) ) {
 				return new WP_Error( 'acfa_missing_row_values', __( 'row_values is required when action is "update".', 'mosmcp-abilities' ) );
 			}
+			$linked = ACFA_Helpers::check_linked_posts( $field, array( $input['row_values'] ) );
+			if ( is_wp_error( $linked ) ) {
+				return $linked;
+			}
 			$success = update_row( $field['key'], $acf_index, $input['row_values'], $post_id );
 		} else {
 			$success = delete_row( $field['key'], $acf_index, $post_id );
@@ -485,6 +495,10 @@ class ACFA_Write_Abilities {
 		}
 		if ( empty( $input['row_values'] ) || ! is_array( $input['row_values'] ) ) {
 			return new WP_Error( 'acfa_missing_row_values', __( 'row_values must be a non-empty object of sub-field name/value pairs.', 'mosmcp-abilities' ) );
+		}
+		$linked = ACFA_Helpers::check_linked_posts( $field, array( $input['row_values'] ) );
+		if ( is_wp_error( $linked ) ) {
+			return $linked;
 		}
 
 		$new_count = add_row( $field['key'], $input['row_values'], $post_id );
@@ -559,7 +573,7 @@ class ACFA_Write_Abilities {
 					if ( ! isset( $existing_ids[ $target_id ] ) ) {
 						return new WP_Error( 'acfa_invalid_target', sprintf( /* translators: %d: user ID. */ __( 'No user found with ID %d.', 'mosmcp-abilities' ), $target_id ) );
 					}
-				} elseif ( ! isset( $existing_ids[ $target_id ] ) || ! current_user_can( 'read_post', $target_id ) ) {
+				} elseif ( ! isset( $existing_ids[ $target_id ] ) || ! Post_Visibility::can_read( $target_id ) ) {
 						return new WP_Error( 'acfa_invalid_target', sprintf( /* translators: %d: post ID. */ __( 'No readable post found with ID %d.', 'mosmcp-abilities' ), $target_id ) );
 				}
 			}
@@ -638,6 +652,10 @@ class ACFA_Write_Abilities {
 			if ( ! empty( $input['layout_values'] ) && is_array( $input['layout_values'] ) ) {
 				$new_row = array_merge( $new_row, $input['layout_values'] );
 			}
+			$linked = ACFA_Helpers::check_linked_posts( $field, array( $new_row ) );
+			if ( is_wp_error( $linked ) ) {
+				return $linked;
+			}
 
 			$position = isset( $input['position'] ) ? max( 0, min( (int) $input['position'], count( $rows ) ) ) : count( $rows );
 			array_splice( $rows, $position, 0, array( $new_row ) );
@@ -713,8 +731,12 @@ class ACFA_Write_Abilities {
 				$all_ok            = false;
 			} else {
 				$validation = ACFA_Helpers::validate_value( $field, $value );
+				$linked     = ACFA_Helpers::check_linked_posts( $field, $value );
 				if ( ! $validation['valid'] ) {
 					$entry['errors'] = $validation['errors'] ? $validation['errors'] : array( __( 'Validation failed.', 'mosmcp-abilities' ) );
+					$all_ok          = false;
+				} elseif ( is_wp_error( $linked ) ) {
+					$entry['errors'] = array( $linked->get_error_message() );
 					$all_ok          = false;
 				} else {
 					$queue[ $index ] = array( $field, $value );
