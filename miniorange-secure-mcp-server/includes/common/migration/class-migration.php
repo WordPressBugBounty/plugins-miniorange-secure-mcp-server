@@ -104,7 +104,8 @@ class Migration {
 			resource text NOT NULL,
 			expires bigint(20) unsigned NOT NULL DEFAULT 0,
 			used tinyint(1) NOT NULL DEFAULT 0,
-			PRIMARY KEY  (code_hash)
+			PRIMARY KEY  (code_hash),
+			KEY user_id (user_id)
 		) {$table_opts};";
 
 		$sql[] = "CREATE TABLE {$tokens} (
@@ -118,7 +119,8 @@ class Migration {
 			parent_hash varchar(64) DEFAULT NULL,
 			PRIMARY KEY  (token_hash),
 			KEY type (type),
-			KEY expires (expires)
+			KEY expires (expires),
+			KEY user_id (user_id)
 		) {$table_opts};";
 
 		// NHIs (role-scoped ability policies). Per-role grants live in the grants table;

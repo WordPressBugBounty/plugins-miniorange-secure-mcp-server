@@ -150,7 +150,7 @@ msgstr "تعذّر الوصول إلى خوادمنا، لكن لا داعي ل�
 
 #. translators: %s: number of abilities.
 #: views/src/common/components/AbilitiesInfoPanel.jsx:29
-#: views/src/common/components/RoleAbilityMatrix.jsx:273
+#: views/src/common/components/RoleAbilityMatrix.jsx:279
 #: views/src/common/pages/MemberAccessPage.jsx:67
 #: includes/common/views/admin/class-member-dashboard-widget.php:119
 #, js-format,php-format
@@ -230,7 +230,7 @@ msgstr "كل الحالات"
 
 #: views/src/common/components/ActivityLog.jsx:66
 #: views/src/common/pages/MemberAccessPage.jsx:22
-#: views/src/common/pages/NHIDetailPage.jsx:77
+#: views/src/common/pages/NHIDetailPage.jsx:78
 #: views/src/common/utils/nhiHelpers.js:77
 msgid "All abilities"
 msgstr "كل القدرات"
@@ -253,7 +253,7 @@ msgstr[5] "%s حدث"
 
 #: views/src/common/components/ActivityLog.jsx:83
 #: views/src/common/components/DebugLogTable.jsx:67
-#: views/src/common/components/RoleAbilityMatrix.jsx:370
+#: views/src/common/components/RoleAbilityMatrix.jsx:376
 msgid "Clear"
 msgstr "مسح"
 
@@ -270,14 +270,14 @@ msgstr "لم يُسجَّل أي نشاط بعد. ستظهر الأحداث هن
 #: views/src/common/components/EventDetailPanel.jsx:100
 #: views/src/common/pages/DashboardPage.jsx:122
 #: views/src/common/pages/MemberAccessPage.jsx:62
-#: views/src/common/pages/NHIDetailPage.jsx:181
+#: views/src/common/pages/NHIDetailPage.jsx:182
 #: views/src/common/pages/NHIRegistryPage.jsx:193
 msgid "Agent"
 msgstr "الوكيل"
 
 #: views/src/common/components/ActivityLog.jsx:65
 #: views/src/common/components/ActivityLog.jsx:97
-#: views/src/common/components/RoleAbilityMatrix.jsx:296
+#: views/src/common/components/RoleAbilityMatrix.jsx:302
 #: views/src/common/pages/AbilitiesPage.jsx:50
 msgid "Ability"
 msgstr "القدرة"
@@ -286,7 +286,7 @@ msgstr "القدرة"
 #: views/src/common/components/DebugLogDetailPanel.jsx:98
 #: views/src/common/components/EventDetailPanel.jsx:85
 #: views/src/common/pages/ConnectionsPage.jsx:181
-#: views/src/common/pages/NHIDetailPage.jsx:274
+#: views/src/common/pages/NHIDetailPage.jsx:275
 msgid "User"
 msgstr "المستخدم"
 
@@ -324,7 +324,7 @@ msgid "Next"
 msgstr "التالي"
 
 #: views/src/common/components/ClientPicker.jsx:118
-#: views/src/common/pages/ConnectPage.jsx:134
+#: views/src/common/pages/ConnectPage.jsx:107
 msgid "Any other AI"
 msgstr "أي ذكاء اصطناعي آخر"
 
@@ -440,7 +440,7 @@ msgid "Then, when it asks which site to connect, enter:"
 msgstr "ثم عندما يسألك عن الموقع المراد الاتصال به، أدخل:"
 
 #: views/src/common/components/ConnectWays.jsx:38
-#: views/src/common/components/SetupGuideDrawer.jsx:19
+#: views/src/common/components/SetupGuideDrawer.jsx:21
 msgid "Your site URL"
 msgstr "عنوان URL لموقعك"
 
@@ -503,7 +503,7 @@ msgstr "إدخال السجل"
 #: views/src/common/components/Modal.jsx:50
 #: views/src/common/components/RegisterNHIModal.jsx:101
 #: views/src/common/components/RegisterNHIModal.jsx:108
-#: views/src/common/components/SetupGuideDrawer.jsx:195
+#: views/src/common/components/SetupGuideDrawer.jsx:207
 #: views/assets/plans/standard/templates/deactivation-feedback.php:14
 msgid "Close"
 msgstr "إغلاق"
@@ -521,7 +521,7 @@ msgstr "عميل MCP"
 #: views/src/common/components/EventDetailPanel.jsx:102
 #: views/src/common/components/RegisterNHIModal.jsx:15
 #: views/src/common/components/RegisterNHIModal.jsx:117
-#: views/src/common/pages/NHIDetailPage.jsx:311
+#: views/src/common/pages/NHIDetailPage.jsx:312
 msgid "Name"
 msgstr "الاسم"
 
@@ -623,7 +623,7 @@ msgid "REST request"
 msgstr "طلب REST"
 
 #: views/src/common/components/EventDetailPanel.jsx:110
-#: views/src/common/components/RoleAbilityMatrix.jsx:296
+#: views/src/common/components/RoleAbilityMatrix.jsx:302
 msgid "Route"
 msgstr "المسار"
 
@@ -664,7 +664,7 @@ msgstr "الاتصال بالدعم"
 msgid "Get help from the miniOrange team."
 msgstr "احصل على مساعدة من فريق miniOrange."
 
-#: views/src/common/components/HelpfulLinksPanel.jsx:64
+#: views/src/common/components/HelpfulLinksPanel.jsx:67
 msgid "Helpful resources"
 msgstr "موارد مفيدة"
 
@@ -702,93 +702,94 @@ msgstr "الدولة"
 msgid "No matches"
 msgstr "لا توجد نتائج مطابقة"
 
-#: views/src/common/components/QuickStart.jsx:57
+#: views/src/common/components/QuickStart.jsx:60
 msgid "Register an agent & grant abilities"
 msgstr "تسجيل وكيل ومنح القدرات"
 
-#: views/src/common/components/QuickStart.jsx:59
+#: views/src/common/components/QuickStart.jsx:62
 msgid "Choose, per WordPress role, which abilities AI may use — posts, media, users, and more."
 msgstr "اختر لكل دور في WordPress القدرات التي يمكن للذكاء الاصطناعي استخدامها — المقالات والوسائط والمستخدمون والمزيد."
 
-#: views/src/common/components/QuickStart.jsx:63
+#: views/src/common/components/QuickStart.jsx:66
 #: views/src/common/components/RegisterNHIModal.jsx:148
 msgid "Connect your AI client"
 msgstr "اتصال عميل الذكاء الاصطناعي"
 
-#: views/src/common/components/QuickStart.jsx:66
+#: views/src/common/components/QuickStart.jsx:69
 msgid "Pick the AI app you’re using — we’ll show the exact steps, including where to enter your site’s URL."
 msgstr "اختر تطبيق الذكاء الاصطناعي الذي تستخدمه — وسنعرض لك الخطوات بالتحديد، بما في ذلك مكان إدخال عنوان URL لموقعك."
 
-#: views/src/common/components/QuickStart.jsx:75
+#: views/src/common/components/QuickStart.jsx:78
 msgid "Already connected your AI client?"
 msgstr "هل اتصل عميل الذكاء الاصطناعي لديك بالموقع بالفعل؟"
 
-#: views/src/common/components/QuickStart.jsx:76
+#: views/src/common/components/QuickStart.jsx:79
 msgid "<strong>Refresh this page</strong> to update your progress."
 msgstr "<strong>أعد تحميل هذه الصفحة</strong> لتحديث تقدّمك."
 
-#: views/src/common/components/QuickStart.jsx:82
+#: views/src/common/components/QuickStart.jsx:85
 msgid "Sign in & approve access"
 msgstr "تسجيل الدخول والموافقة على الوصول"
 
-#: views/src/common/components/QuickStart.jsx:85
+#: views/src/common/components/QuickStart.jsx:88
 msgid "Log in with your WordPress account and click <strong>Allow access</strong>."
 msgstr "سجّل الدخول بحساب WordPress وانقر على <strong>السماح بالوصول</strong>."
 
-#: views/src/common/components/QuickStart.jsx:86
+#: views/src/common/components/QuickStart.jsx:89
 msgid "The abilities granted to your role then appear as tools in the AI client."
 msgstr "تظهر بعد ذلك القدرات الممنوحة لدورك كأدوات في عميل الذكاء الاصطناعي."
 
-#: views/src/common/components/QuickStart.jsx:89
+#: views/src/common/components/QuickStart.jsx:92
 msgid "Open the full connect guide"
 msgstr "فتح دليل الاتصال الكامل"
 
-#: views/src/common/components/QuickStart.jsx:106
+#: views/src/common/components/QuickStart.jsx:109
 msgid "Your AI is connected to WordPress."
 msgstr "الذكاء الاصطناعي لديك متصل بـ WordPress."
 
-#: views/src/common/components/QuickStart.jsx:106
+#: views/src/common/components/QuickStart.jsx:109
 msgid "Secure, governed AI access to WordPress."
 msgstr "وصول آمن ومُحكَم للذكاء الاصطناعي إلى WordPress."
 
-#: views/src/common/components/QuickStart.jsx:110
+#: views/src/common/components/QuickStart.jsx:113
 msgid "Metrics and activity will appear below as your AI client makes calls."
 msgstr "ستظهر المقاييس والنشاط أدناه عندما يُجري عميل الذكاء الاصطناعي استدعاءات."
 
-#: views/src/common/components/QuickStart.jsx:112
+#: views/src/common/components/QuickStart.jsx:115
 msgid "Securely Connect Claude, ChatGPT, Gemini, Cursor or any other AI Client to this site."
 msgstr "أنشئ اتصالًا آمنًا بين هذا الموقع وClaude أو ChatGPT أو Gemini أو Cursor أو أي عميل ذكاء اصطناعي آخر."
 
-#: views/src/common/components/QuickStart.jsx:113
+#: views/src/common/components/QuickStart.jsx:116
 msgid "Every action stays scoped to the roles and abilities you allow."
 msgstr "يبقى كل إجراء ضمن نطاق الأدوار والقدرات التي تسمح بها."
 
-#: views/src/common/components/QuickStart.jsx:118
+#: views/src/common/components/QuickStart.jsx:121
 #: views/src/common/pages/NHIRegistryPage.jsx:172
 msgid "Register your first agent"
 msgstr "تسجيل وكيلك الأول"
 
-#: views/src/common/components/QuickStart.jsx:140
+#: views/src/common/components/QuickStart.jsx:143
 msgid "Stuck?"
 msgstr "هل واجهتك مشكلة؟"
 
-#: views/src/common/components/QuickStart.jsx:141
+#: views/src/common/components/QuickStart.jsx:145
 msgid "Open the setup guide"
 msgstr "فتح دليل الإعداد"
 
-#: views/src/common/components/QuickStart.jsx:143
+#: views/src/common/components/QuickStart.jsx:148
+#: views/src/common/components/SetupGuideDrawer.jsx:250
 #: views/src/common/layouts/AppShell.jsx:130
 #: views/src/common/layouts/AppShell.jsx:132
 #: views/src/common/pages/TroubleshootingPage.jsx:27
 msgid "Troubleshooting"
 msgstr "استكشاف الأخطاء وإصلاحها"
 
-#: views/src/common/components/QuickStart.jsx:145
+#: views/src/common/components/QuickStart.jsx:150
 msgid "The full navigation appears once your first client is connected."
 msgstr "تظهر قائمة التنقل الكاملة بعد اتصال أول عميل لديك."
 
 #: views/src/common/components/RegisterNHIModal.jsx:16
-#: views/src/common/pages/NHIDetailPage.jsx:202
+#: views/src/common/pages/NHIDetailPage.jsx:203
 msgid "Role & ability policy"
 msgstr "سياسة الأدوار والقدرات"
 
@@ -796,7 +797,7 @@ msgstr "سياسة الأدوار والقدرات"
 #: views/src/common/layouts/AppShell.jsx:37
 #: views/src/common/layouts/AppShell.jsx:118
 #: views/src/common/pages/ConnectionsPage.jsx:144
-#: views/src/common/pages/ConnectPage.jsx:87
+#: views/src/common/pages/ConnectPage.jsx:165
 #: views/src/common/pages/MemberAccessPage.jsx:79
 msgid "Connect to AI"
 msgstr "الاتصال بالذكاء الاصطناعي"
@@ -813,7 +814,7 @@ msgstr "فشل إنشاء الوكيل."
 #: views/src/common/pages/AuditLogsPage.jsx:48
 #: views/src/common/pages/ConnectionsPage.jsx:235
 #: views/src/common/pages/DebugLogsPage.jsx:105
-#: views/src/common/pages/NHIDetailPage.jsx:341
+#: views/src/common/pages/NHIDetailPage.jsx:342
 #: includes/common/views/oauth/class-consent-view.php:276
 msgid "Cancel"
 msgstr "إلغاء"
@@ -856,7 +857,7 @@ msgid "Name the agent, then choose which abilities each role may use."
 msgstr "سمِّ الوكيل، ثم اختر القدرات التي يمكن لكل دور استخدامها."
 
 #: views/src/common/components/RegisterNHIModal.jsx:119
-#: views/src/common/pages/NHIDetailPage.jsx:312
+#: views/src/common/pages/NHIDetailPage.jsx:313
 msgid "e.g. Content editing agent"
 msgstr "مثلًا: وكيل تحرير المحتوى"
 
@@ -943,7 +944,7 @@ msgid "Users"
 msgstr "المستخدمون"
 
 #: views/src/common/components/RoleAbilityMatrix.jsx:66
-#: includes/common/views/admin/class-admin-app.php:212
+#: includes/common/views/admin/class-admin-app.php:213
 msgid "Site"
 msgstr "الموقع"
 
@@ -951,16 +952,16 @@ msgstr "الموقع"
 msgid "General"
 msgstr "عام"
 
-#: views/src/common/components/RoleAbilityMatrix.jsx:131
+#: views/src/common/components/RoleAbilityMatrix.jsx:140
 msgid "No roles or routes are available to configure."
 msgstr "لا توجد أدوار أو مسارات متاحة للضبط."
 
-#: views/src/common/components/RoleAbilityMatrix.jsx:132
+#: views/src/common/components/RoleAbilityMatrix.jsx:141
 msgid "No roles or abilities are available to configure."
 msgstr "لا توجد أدوار أو قدرات متاحة للضبط."
 
 #. translators: %s: number of roles.
-#: views/src/common/components/RoleAbilityMatrix.jsx:266
+#: views/src/common/components/RoleAbilityMatrix.jsx:272
 #: views/src/common/pages/DashboardPage.jsx:148
 #: views/src/common/utils/nhiHelpers.js:84
 #, js-format
@@ -974,7 +975,7 @@ msgstr[4] "%s دورًا"
 msgstr[5] "%s دور"
 
 #. translators: %s: number of REST routes.
-#: views/src/common/components/RoleAbilityMatrix.jsx:270
+#: views/src/common/components/RoleAbilityMatrix.jsx:276
 #, js-format
 msgid "%s route"
 msgid_plural "%s routes"
@@ -986,7 +987,7 @@ msgstr[4] "%s مسارًا"
 msgstr[5] "%s مسار"
 
 #. translators: %s: number of grants the role can't use.
-#: views/src/common/components/RoleAbilityMatrix.jsx:276
+#: views/src/common/components/RoleAbilityMatrix.jsx:282
 #, js-format
 msgid "%s conflict"
 msgid_plural "%s conflicts"
@@ -997,135 +998,135 @@ msgstr[3] "%s تعارضات"
 msgstr[4] "%s تعارضًا"
 msgstr[5] "%s تعارض"
 
-#: views/src/common/components/RoleAbilityMatrix.jsx:278
+#: views/src/common/components/RoleAbilityMatrix.jsx:284
 msgid "Filter routes…"
 msgstr "تصفية المسارات…"
 
-#: views/src/common/components/RoleAbilityMatrix.jsx:278
+#: views/src/common/components/RoleAbilityMatrix.jsx:284
 msgid "Filter abilities…"
 msgstr "تصفية القدرات…"
 
-#: views/src/common/components/RoleAbilityMatrix.jsx:278
+#: views/src/common/components/RoleAbilityMatrix.jsx:284
 msgid "Filter routes"
 msgstr "تصفية المسارات"
 
-#: views/src/common/components/RoleAbilityMatrix.jsx:278
+#: views/src/common/components/RoleAbilityMatrix.jsx:284
 msgid "Filter abilities"
 msgstr "تصفية القدرات"
 
-#: views/src/common/components/RoleAbilityMatrix.jsx:319
+#: views/src/common/components/RoleAbilityMatrix.jsx:325
 msgid "Clear all"
 msgstr "مسح الكل"
 
-#: views/src/common/components/RoleAbilityMatrix.jsx:319
+#: views/src/common/components/RoleAbilityMatrix.jsx:325
 #: views/src/common/pages/ConnectionsPage.jsx:179
 msgid "Select all"
 msgstr "تحديد الكل"
 
 #. translators: %s: the filter text the user typed.
-#: views/src/common/components/RoleAbilityMatrix.jsx:332
+#: views/src/common/components/RoleAbilityMatrix.jsx:338
 #, js-format
 msgid "No routes match “%s”."
 msgstr "لا توجد مسارات تطابق «%s»."
 
 #. translators: %s: the filter text the user typed.
-#: views/src/common/components/RoleAbilityMatrix.jsx:335
+#: views/src/common/components/RoleAbilityMatrix.jsx:341
 #, js-format
 msgid "No abilities match “%s”."
 msgstr "لا توجد قدرات تطابق «%s»."
 
-#: views/src/common/components/RoleAbilityMatrix.jsx:370
+#: views/src/common/components/RoleAbilityMatrix.jsx:376
 msgid "Select"
 msgstr "تحديد"
 
 #. translators: <owner/> is the name of the agent that holds this grant.
-#: views/src/common/components/RoleAbilityMatrix.jsx:394
+#: views/src/common/components/RoleAbilityMatrix.jsx:400
 msgid "Assigned to <owner/>"
 msgstr "مُسندة إلى <owner/>"
 
 #. translators: <role/> is a WordPress role name, <cap/> a capability name such as delete_posts.
-#: views/src/common/components/RoleAbilityMatrix.jsx:402
+#: views/src/common/components/RoleAbilityMatrix.jsx:408
 msgid "<role/> lacks <cap/> — turn off to resolve"
 msgstr "<role/> لا يملك <cap/> — أوقفها لحل التعارض"
 
 #. translators: <role/> is a WordPress role name, <cap/> a capability name such as delete_posts.
-#: views/src/common/components/RoleAbilityMatrix.jsx:406
+#: views/src/common/components/RoleAbilityMatrix.jsx:412
 msgid "<role/> can’t use this — lacks <cap/>"
 msgstr "لا يستطيع <role/> استخدام هذه — ينقصه <cap/>"
 
 #. translators: 1: ability name, 2: role name.
-#: views/src/common/components/RoleAbilityMatrix.jsx:414
+#: views/src/common/components/RoleAbilityMatrix.jsx:420
 #, js-format
 msgid "%1$s — %2$s (granted)"
 msgstr "%1$s — %2$s (ممنوحة)"
 
-#: views/src/common/components/RoleAbilityMatrix.jsx:434
+#: views/src/common/components/RoleAbilityMatrix.jsx:440
 msgid "Granted"
 msgstr "ممنوحة"
 
-#: views/src/common/components/RoleAbilityMatrix.jsx:435
+#: views/src/common/components/RoleAbilityMatrix.jsx:441
 msgid "Covered by a grant for every role"
 msgstr "مشمولة بإذن ممنوح لكل دور"
 
 #. translators: %s: a wildcard route grant such as GET /wp/v2/*.
-#: views/src/common/components/RoleAbilityMatrix.jsx:398
+#: views/src/common/components/RoleAbilityMatrix.jsx:404
 #, js-format
 msgid "Covered by %s"
 msgstr "مشمولة بـ %s"
 
-#: views/src/common/components/RoleAbilityMatrix.jsx:436
+#: views/src/common/components/RoleAbilityMatrix.jsx:442
 msgid "Not granted"
 msgstr "غير ممنوحة"
 
-#: views/src/common/components/RoleAbilityMatrix.jsx:437
+#: views/src/common/components/RoleAbilityMatrix.jsx:443
 msgid "Role lacks capability"
 msgstr "الدور يفتقر إلى الصلاحية"
 
-#: views/src/common/components/RoleAbilityMatrix.jsx:438
+#: views/src/common/components/RoleAbilityMatrix.jsx:444
 msgid "Owned by another NHI"
 msgstr "مملوكة لـ NHI آخر"
 
-#: views/src/common/components/RoleAbilityMatrix.jsx:439
+#: views/src/common/components/RoleAbilityMatrix.jsx:445
 msgid "Granted but unusable — turn off"
 msgstr "ممنوحة لكنها غير قابلة للاستخدام — أوقفها"
 
 #. translators: <cap/> is a capability name such as delete_posts.
-#: views/src/common/components/RoleAbilityMatrix.jsx:462
+#: views/src/common/components/RoleAbilityMatrix.jsx:468
 msgid "Requires <cap/>"
 msgstr "تتطلب <cap/>"
 
 #. translators: 1: role name, 2: route group name.
-#: views/src/common/components/RoleAbilityMatrix.jsx:495
+#: views/src/common/components/RoleAbilityMatrix.jsx:501
 #, js-format
 msgid "%1$s can’t be granted any %2$s route here — each is either owned by another NHI or requires a capability %1$s lacks"
 msgstr "لا يمكن منح %1$s أي مسار من %2$s هنا — فكل مسار إما مملوك لـ NHI آخر أو يتطلب صلاحية لا يملكها %1$s"
 
 #. translators: 1: role name, 2: ability group name such as Content.
-#: views/src/common/components/RoleAbilityMatrix.jsx:498
+#: views/src/common/components/RoleAbilityMatrix.jsx:504
 #, js-format
 msgid "%1$s can’t be granted any %2$s ability here — each is either owned by another NHI or requires a capability %1$s lacks"
 msgstr "لا يمكن منح %1$s أي قدرة من %2$s هنا — فكل قدرة إما مملوكة لـ NHI آخر أو تتطلب صلاحية لا يملكها %1$s"
 
 #. translators: 1: route group name, 2: role name, 3: routes granted, 4: routes in the group.
-#: views/src/common/components/RoleAbilityMatrix.jsx:506
+#: views/src/common/components/RoleAbilityMatrix.jsx:512
 #, js-format
 msgid "Clear all %1$s routes for %2$s (%3$s/%4$s)"
 msgstr "مسح كل مسارات %1$s لـ %2$s (%3$s/%4$s)"
 
 #. translators: 1: route group name, 2: role name, 3: routes granted, 4: routes in the group.
-#: views/src/common/components/RoleAbilityMatrix.jsx:509
+#: views/src/common/components/RoleAbilityMatrix.jsx:515
 #, js-format
 msgid "Grant all %1$s routes for %2$s (%3$s/%4$s)"
 msgstr "منح كل مسارات %1$s لـ %2$s (%3$s/%4$s)"
 
 #. translators: 1: ability group name such as Content, 2: role name, 3: abilities granted, 4: abilities in the group.
-#: views/src/common/components/RoleAbilityMatrix.jsx:514
+#: views/src/common/components/RoleAbilityMatrix.jsx:520
 #, js-format
 msgid "Clear all %1$s abilities for %2$s (%3$s/%4$s)"
 msgstr "مسح كل قدرات %1$s لـ %2$s (%3$s/%4$s)"
 
 #. translators: 1: ability group name such as Content, 2: role name, 3: abilities granted, 4: abilities in the group.
-#: views/src/common/components/RoleAbilityMatrix.jsx:517
+#: views/src/common/components/RoleAbilityMatrix.jsx:523
 #, js-format
 msgid "Grant all %1$s abilities for %2$s (%3$s/%4$s)"
 msgstr "منح كل قدرات %1$s لـ %2$s (%3$s/%4$s)"
@@ -1142,176 +1143,177 @@ msgstr "الخدمة متوقفة على هذا الموقع. راجع الإش�
 msgid "AI access to this site is paused. Please contact your site administrator."
 msgstr "وصول الذكاء الاصطناعي إلى هذا الموقع متوقف مؤقتًا. يُرجى التواصل مع مسؤول الموقع."
 
-#: views/src/common/components/SetupGuideDrawer.jsx:18
+#: views/src/common/components/SetupGuideDrawer.jsx:20
 msgid "Connection URL"
 msgstr "عنوان URL للاتصال"
 
-#: views/src/common/components/SetupGuideDrawer.jsx:20
+#: views/src/common/components/SetupGuideDrawer.jsx:22
 msgid "Install command"
 msgstr "أمر التثبيت"
 
-#: views/src/common/components/SetupGuideDrawer.jsx:27
+#: views/src/common/components/SetupGuideDrawer.jsx:29
 msgid "Find “Add connector” or “Add MCP server”"
 msgstr "ابحث عن «Add connector» أو «Add MCP server»"
 
 #. translators: %s: AI app name, such as Gemini.
-#: views/src/common/components/SetupGuideDrawer.jsx:31
+#: views/src/common/components/SetupGuideDrawer.jsx:33
 #, js-format
 msgid "In %s, look under Settings → Connectors, Integrations, or MCP for “custom connector” or “remote MCP server”."
 msgstr "في %s، ابحث ضمن Settings → Connectors أو Integrations أو MCP عن «custom connector» أو «remote MCP server»."
 
-#: views/src/common/components/SetupGuideDrawer.jsx:32
+#: views/src/common/components/SetupGuideDrawer.jsx:34
 msgid "Most AI apps keep this under Settings → Connectors, Integrations, or MCP. Look for “custom connector” or “remote MCP server”."
 msgstr "تضع معظم تطبيقات الذكاء الاصطناعي هذا الخيار ضمن Settings → Connectors أو Integrations أو MCP. ابحث عن «custom connector» أو «remote MCP server»."
 
-#: views/src/common/components/SetupGuideDrawer.jsx:34
+#: views/src/common/components/SetupGuideDrawer.jsx:36
 msgid "Paste the Connection URL"
 msgstr "لصق عنوان URL للاتصال"
 
-#: views/src/common/components/SetupGuideDrawer.jsx:34
+#: views/src/common/components/SetupGuideDrawer.jsx:36
 msgid "Paste this wherever it asks for the connector / server URL."
 msgstr "الصقه حيثما يُطلب عنوان URL للموصّل / الخادم."
 
-#: views/src/common/components/SetupGuideDrawer.jsx:35
-#: views/src/common/components/SetupGuideDrawer.jsx:50
-#: views/src/common/components/SetupGuideDrawer.jsx:62
-#: views/src/common/components/SetupGuideDrawer.jsx:75
-#: views/src/common/components/SetupGuideDrawer.jsx:90
+#: views/src/common/components/SetupGuideDrawer.jsx:37
+#: views/src/common/components/SetupGuideDrawer.jsx:52
+#: views/src/common/components/SetupGuideDrawer.jsx:64
+#: views/src/common/components/SetupGuideDrawer.jsx:77
+#: views/src/common/components/SetupGuideDrawer.jsx:92
 msgid "Enter your site’s address"
 msgstr "إدخال عنوان موقعك"
 
-#: views/src/common/components/SetupGuideDrawer.jsx:35
+#: views/src/common/components/SetupGuideDrawer.jsx:37
 msgid "When asked which site to connect, paste your site’s URL."
 msgstr "عندما يُطلب منك تحديد الموقع المراد الاتصال به، الصق عنوان URL لموقعك."
 
-#: views/src/common/components/SetupGuideDrawer.jsx:36
-#: views/src/common/components/SetupGuideDrawer.jsx:51
-#: views/src/common/components/SetupGuideDrawer.jsx:63
-#: views/src/common/components/SetupGuideDrawer.jsx:76
-#: views/src/common/components/SetupGuideDrawer.jsx:91
+#: views/src/common/components/SetupGuideDrawer.jsx:38
+#: views/src/common/components/SetupGuideDrawer.jsx:53
+#: views/src/common/components/SetupGuideDrawer.jsx:65
+#: views/src/common/components/SetupGuideDrawer.jsx:78
+#: views/src/common/components/SetupGuideDrawer.jsx:93
 msgid "Sign in & approve"
 msgstr "تسجيل الدخول والموافقة"
 
-#: views/src/common/components/SetupGuideDrawer.jsx:36
+#: views/src/common/components/SetupGuideDrawer.jsx:38
 msgid "Log in with your WordPress account and approve access. Done."
 msgstr "سجّل الدخول بحساب WordPress ووافق على الوصول. انتهى."
 
-#: views/src/common/components/SetupGuideDrawer.jsx:44
+#: views/src/common/components/SetupGuideDrawer.jsx:46
 msgid "Open the connector page"
 msgstr "فتح صفحة الموصّل"
 
-#: views/src/common/components/SetupGuideDrawer.jsx:45
+#: views/src/common/components/SetupGuideDrawer.jsx:47
 msgid "Open <a>miniOrange MCP for WordPress</a> and click <strong>Connect</strong>."
 msgstr "افتح <a>miniOrange MCP for WordPress</a> وانقر على <strong>Connect</strong>."
 
-#: views/src/common/components/SetupGuideDrawer.jsx:50
-#: views/src/common/components/SetupGuideDrawer.jsx:62
-#: views/src/common/components/SetupGuideDrawer.jsx:75
-#: views/src/common/components/SetupGuideDrawer.jsx:90
+#: views/src/common/components/SetupGuideDrawer.jsx:52
+#: views/src/common/components/SetupGuideDrawer.jsx:64
+#: views/src/common/components/SetupGuideDrawer.jsx:77
+#: views/src/common/components/SetupGuideDrawer.jsx:92
 msgid "You’ll land on the sign-in gateway — paste your site’s URL there."
 msgstr "ستصل إلى بوابة تسجيل الدخول — الصق عنوان URL لموقعك هناك."
 
-#: views/src/common/components/SetupGuideDrawer.jsx:51
+#: views/src/common/components/SetupGuideDrawer.jsx:53
 msgid "Log in with your WordPress account and click Allow access. Your approved tools now show up in Claude."
 msgstr "سجّل الدخول بحساب WordPress وانقر على «السماح بالوصول». ستظهر الأدوات التي وافقت عليها الآن في Claude."
 
-#: views/src/common/components/SetupGuideDrawer.jsx:55
+#: views/src/common/components/SetupGuideDrawer.jsx:57
 msgid "Open the plugin page"
 msgstr "فتح صفحة الإضافة"
 
-#: views/src/common/components/SetupGuideDrawer.jsx:56
+#: views/src/common/components/SetupGuideDrawer.jsx:58
 msgid "Open <a>MCP Server for WordPress</a> and click <strong>Install Plugin</strong>."
 msgstr "افتح <a>MCP Server for WordPress</a> وانقر على <strong>Install Plugin</strong>."
 
-#: views/src/common/components/SetupGuideDrawer.jsx:61
-#: views/src/common/components/SetupGuideDrawer.jsx:89
+#: views/src/common/components/SetupGuideDrawer.jsx:63
+#: views/src/common/components/SetupGuideDrawer.jsx:91
 msgid "Click Sign in"
 msgstr "انقر على Sign in"
 
-#: views/src/common/components/SetupGuideDrawer.jsx:61
+#: views/src/common/components/SetupGuideDrawer.jsx:63
 msgid "Open the plugin in ChatGPT and click Sign in."
 msgstr "افتح الإضافة في ChatGPT وانقر على Sign in."
 
-#: views/src/common/components/SetupGuideDrawer.jsx:63
-#: views/src/common/components/SetupGuideDrawer.jsx:91
+#: views/src/common/components/SetupGuideDrawer.jsx:65
+#: views/src/common/components/SetupGuideDrawer.jsx:93
 msgid "Log in with your WordPress account and click Allow access. That’s it."
 msgstr "سجّل الدخول بحساب WordPress وانقر على «السماح بالوصول». هذا كل شيء."
 
-#: views/src/common/components/SetupGuideDrawer.jsx:67
+#: views/src/common/components/SetupGuideDrawer.jsx:69
 msgid "Add the plugin"
 msgstr "تثبيت الإضافة"
 
-#: views/src/common/components/SetupGuideDrawer.jsx:68
+#: views/src/common/components/SetupGuideDrawer.jsx:70
 msgid "Open <a>MCP Server For WordPress on the Cursor Marketplace</a> and click <strong>Add to Cursor</strong> — or run this command in Cursor’s chat."
 msgstr "افتح <a>MCP Server For WordPress في Cursor Marketplace</a> وانقر على <strong>Add to Cursor</strong> — أو شغّل هذا الأمر في دردشة Cursor."
 
-#: views/src/common/components/SetupGuideDrawer.jsx:74
+#: views/src/common/components/SetupGuideDrawer.jsx:76
 msgid "Click Add plugin"
 msgstr "انقر على Add plugin"
 
-#: views/src/common/components/SetupGuideDrawer.jsx:74
+#: views/src/common/components/SetupGuideDrawer.jsx:76
 msgid "Cursor opens and asks you to confirm — click Add plugin."
 msgstr "يُفتح Cursor ويطلب منك التأكيد — انقر على Add plugin."
 
-#: views/src/common/components/SetupGuideDrawer.jsx:76
+#: views/src/common/components/SetupGuideDrawer.jsx:78
 msgid "Log in with your WordPress account and click Allow access. Cursor can now use your allowed tools."
 msgstr "سجّل الدخول بحساب WordPress وانقر على «السماح بالوصول». يمكن لـ Cursor الآن استخدام الأدوات المسموح بها."
 
-#: views/src/common/components/SetupGuideDrawer.jsx:107
+#: views/src/common/components/SetupGuideDrawer.jsx:109
 msgid "Connect using a <strong>Gemini Pro</strong> plan."
 msgstr "اتصل باستخدام خطة <strong>Gemini Pro</strong>."
 
-#: views/src/common/components/SetupGuideDrawer.jsx:110
+#: views/src/common/components/SetupGuideDrawer.jsx:112
 msgid "Needs <strong>Perplexity Pro, Max or Enterprise</strong>."
 msgstr "يتطلب <strong>Perplexity Pro أو Max أو Enterprise</strong>."
 
-#: views/src/common/components/SetupGuideDrawer.jsx:111
+#: views/src/common/components/SetupGuideDrawer.jsx:113
 msgid "The free plan has no custom connectors."
 msgstr "لا تتضمن الخطة المجانية موصّلات مخصصة."
 
-#: views/src/common/components/SetupGuideDrawer.jsx:123
+#: views/src/common/components/SetupGuideDrawer.jsx:125
 msgid "Already have the ChatGPT plugin installed, or coming from ChatGPT?"
 msgstr "هل إضافة ChatGPT مثبّتة لديك بالفعل، أو أتيت من ChatGPT؟"
 
-#: views/src/common/components/SetupGuideDrawer.jsx:126
+#: views/src/common/components/SetupGuideDrawer.jsx:128
 msgid "Just go back to that browser tab and click <strong>Re-check</strong> to finish."
 msgstr "ما عليك سوى العودة إلى علامة تبويب المتصفح تلك والنقر على <strong>Re-check</strong> للإنهاء."
 
 #. translators: %s: AI app name, such as Claude.
-#: views/src/common/components/SetupGuideDrawer.jsx:185
-#: views/src/common/components/SetupGuideDrawer.jsx:193
+#: views/src/common/components/SetupGuideDrawer.jsx:197
+#: views/src/common/components/SetupGuideDrawer.jsx:205
 #, js-format
 msgid "Connect %s"
 msgstr "اتصال %s"
 
 #. translators: 1: current step number, 2: total number of steps.
-#: views/src/common/components/SetupGuideDrawer.jsx:190
+#: views/src/common/components/SetupGuideDrawer.jsx:202
 #, js-format
 msgid "Setup · Step %1$s of %2$s"
 msgstr "الإعداد · الخطوة %1$s من %2$s"
 
-#: views/src/common/components/SetupGuideDrawer.jsx:218
+#: views/src/common/components/SetupGuideDrawer.jsx:230
 msgid "Can’t find “Connectors” or “Add MCP server”?"
 msgstr "لا تجد «Connectors» أو «Add MCP server»؟"
 
-#: views/src/common/components/SetupGuideDrawer.jsx:220
+#: views/src/common/components/SetupGuideDrawer.jsx:232
 msgid "Your AI plan may need that feature enabled first — the full guide has screenshots for each app."
 msgstr "قد تحتاج خطة الذكاء الاصطناعي لديك إلى تفعيل هذه الميزة أولًا — يتضمن الدليل الكامل لقطات شاشة لكل تطبيق."
 
 #. translators: %s: AI app name, such as Gemini.
-#: views/src/common/components/SetupGuideDrawer.jsx:223
+#: views/src/common/components/SetupGuideDrawer.jsx:235
 #, js-format
 msgid "Your %s plan may need that feature enabled first — the full guide has screenshots for each app."
 msgstr "قد تحتاج خطة %s لديك إلى تفعيل هذه الميزة أولًا — يتضمن الدليل الكامل لقطات شاشة لكل تطبيق."
 
 #. translators: %s: AI app name, such as Claude.
-#: views/src/common/components/SetupGuideDrawer.jsx:241
-#: views/src/common/pages/ConnectPage.jsx:42
+#: views/src/common/components/SetupGuideDrawer.jsx:255
+#: views/src/common/pages/ConnectPage.jsx:43
 #, js-format
 msgid "%s setup guide"
 msgstr "دليل إعداد %s"
 
-#: views/src/common/components/SetupGuideDrawer.jsx:242
+#: views/src/common/components/SetupGuideDrawer.jsx:250
+#: views/src/common/components/SetupGuideDrawer.jsx:256
 msgid "Full setup guide"
 msgstr "دليل الإعداد الكامل"
 
@@ -1365,7 +1367,7 @@ msgid "Dashboard"
 msgstr "لوحة التحكم"
 
 #: views/src/common/layouts/AppShell.jsx:21
-#: views/src/common/pages/NHIDetailPage.jsx:177
+#: views/src/common/pages/NHIDetailPage.jsx:178
 #: views/src/common/pages/NHIRegistryPage.jsx:144
 msgid "AI Agents"
 msgstr "وكلاء الذكاء الاصطناعي"
@@ -1441,7 +1443,7 @@ msgstr "كل تنفيذ للقدرات عبر جميع الوكلاء. انقر 
 #: views/src/common/pages/AuditLogsPage.jsx:35
 #: views/src/common/pages/ConnectionsPage.jsx:131
 #: views/src/common/pages/DebugLogsPage.jsx:66
-#: views/src/common/pages/NHIDetailPage.jsx:301
+#: views/src/common/pages/NHIDetailPage.jsx:302
 msgid "Refresh"
 msgstr "تحديث"
 
@@ -1461,109 +1463,109 @@ msgstr "مسح كل السجلات"
 msgid "This will permanently delete all activity log entries. This action cannot be undone."
 msgstr "سيؤدي هذا إلى حذف كل إدخالات سجل النشاط نهائيًا. لا يمكن التراجع عن هذا الإجراء."
 
-#: views/src/common/pages/ConnectPage.jsx:39
+#: views/src/common/pages/ConnectPage.jsx:40
 msgid "Works with"
 msgstr "يعمل مع"
 
 #. translators: %s: name of the app's store listing.
-#: views/src/common/pages/ConnectPage.jsx:56
+#: views/src/common/pages/ConnectPage.jsx:57
 #, js-format
 msgid "Go to <a>%s</a>"
 msgstr "انتقل إلى <a>%s</a>"
 
-#: views/src/common/pages/ConnectPage.jsx:88
+#: views/src/common/pages/ConnectPage.jsx:166
 msgid "Connect an AI client to your site in four steps."
 msgstr "أنشئ اتصالًا بين عميل ذكاء اصطناعي وموقعك في أربع خطوات."
 
-#: views/src/common/pages/ConnectPage.jsx:100
+#: views/src/common/pages/ConnectPage.jsx:178
 msgid "An agent must be enabled in AI Agents, otherwise no tools appear. Set this up first."
 msgstr "يجب تفعيل وكيل في وكلاء الذكاء الاصطناعي، وإلا فلن تظهر أي أدوات. اضبط هذا أولًا."
 
-#: views/src/common/pages/ConnectPage.jsx:102
+#: views/src/common/pages/ConnectPage.jsx:180
 msgid "Open AI Agents"
 msgstr "فتح وكلاء الذكاء الاصطناعي"
 
 #. translators: %s: step number.
-#: views/src/common/pages/ConnectPage.jsx:110
-#: views/src/common/pages/ConnectPage.jsx:144
-#: views/src/common/pages/ConnectPage.jsx:155
-#: views/src/common/pages/ConnectPage.jsx:163
+#: views/src/common/pages/ConnectPage.jsx:83
+#: views/src/common/pages/ConnectPage.jsx:117
+#: views/src/common/pages/ConnectPage.jsx:128
+#: views/src/common/pages/ConnectPage.jsx:136
 #, js-format
 msgid "Step %s"
 msgstr "الخطوة %s"
 
-#: views/src/common/pages/ConnectPage.jsx:111
+#: views/src/common/pages/ConnectPage.jsx:84
 msgid "Create a connector in your AI client (ChatGPT, Claude, Cursor, Gemini, etc.)"
 msgstr "أنشئ موصّلًا في عميل الذكاء الاصطناعي لديك (ChatGPT أو Claude أو Cursor أو Gemini وغيرها)"
 
-#: views/src/common/pages/ConnectPage.jsx:112
+#: views/src/common/pages/ConnectPage.jsx:85
 msgid "Add a custom connector / remote MCP server. The exact path depends on the client:"
 msgstr "أضف موصّلًا مخصصًا / خادم MCP بعيدًا. يعتمد المسار الدقيق على العميل:"
 
 #. translators: button label in ChatGPT.
-#: views/src/common/pages/ConnectPage.jsx:118
+#: views/src/common/pages/ConnectPage.jsx:91
 msgid "Install Plugin"
 msgstr "Install Plugin"
 
 #. translators: button label in Claude.
-#: views/src/common/pages/ConnectPage.jsx:123
+#: views/src/common/pages/ConnectPage.jsx:96
 msgctxt "button in the Claude app"
 msgid "Connect"
 msgstr "Connect"
 
 #. translators: button label in Cursor.
-#: views/src/common/pages/ConnectPage.jsx:128
+#: views/src/common/pages/ConnectPage.jsx:101
 msgid "Add to Cursor"
 msgstr "Add to Cursor"
 
 #. translators: button label in Cursor.
-#: views/src/common/pages/ConnectPage.jsx:130
+#: views/src/common/pages/ConnectPage.jsx:103
 msgid "Add plugin"
 msgstr "Add plugin"
 
 #. translators: %s: Cursor chat command.
-#: views/src/common/pages/ConnectPage.jsx:133
+#: views/src/common/pages/ConnectPage.jsx:106
 #, js-format
 msgid "Or run <code>%s</code> in Cursor’s chat."
 msgstr "أو شغّل <code>%s</code> في دردشة Cursor."
 
-#: views/src/common/pages/ConnectPage.jsx:134
+#: views/src/common/pages/ConnectPage.jsx:107
 msgid "Look for a “custom connector” or “remote MCP server” option — any client that supports MCP works the same way."
 msgstr "ابحث عن خيار «custom connector» أو «remote MCP server» — أي عميل يدعم MCP يعمل بالطريقة نفسها."
 
-#: views/src/common/pages/ConnectPage.jsx:145
+#: views/src/common/pages/ConnectPage.jsx:118
 msgid "Paste the MCP URL"
 msgstr "لصق عنوان URL لـ MCP"
 
-#: views/src/common/pages/ConnectPage.jsx:146
+#: views/src/common/pages/ConnectPage.jsx:119
 msgid "Point the connector at the <strong>miniOrange Gateway</strong>, then tell it which site to connect. If you used the ChatGPT, Claude or Cursor app above, the gateway URL is already filled in, so you only need to enter your site URL."
 msgstr "وجّه الموصّل إلى <strong>miniOrange Gateway</strong>، ثم أخبره بالموقع المراد الاتصال به. إذا استخدمت تطبيق ChatGPT أو Claude أو Cursor أعلاه، فإن عنوان URL للبوابة مُعبّأ مسبقًا، لذا لا تحتاج إلا إلى إدخال عنوان URL لموقعك."
 
-#: views/src/common/pages/ConnectPage.jsx:156
+#: views/src/common/pages/ConnectPage.jsx:129
 msgid "Sign in and approve"
 msgstr "تسجيل الدخول والموافقة"
 
-#: views/src/common/pages/ConnectPage.jsx:157
+#: views/src/common/pages/ConnectPage.jsx:130
 msgid "Sign in with your own WordPress account and click <strong>Allow access</strong> on the approval screen. It shows your role and exactly which abilities your AI will get."
 msgstr "سجّل الدخول بحساب WordPress الخاص بك وانقر على <strong>السماح بالوصول</strong> في شاشة الموافقة. تعرض هذه الشاشة دورك والقدرات التي سيحصل عليها الذكاء الاصطناعي لديك بالتحديد."
 
-#: views/src/common/pages/ConnectPage.jsx:164
+#: views/src/common/pages/ConnectPage.jsx:137
 msgid "Use the abilities"
 msgstr "استخدام القدرات"
 
-#: views/src/common/pages/ConnectPage.jsx:165
+#: views/src/common/pages/ConnectPage.jsx:138
 msgid "The abilities granted to your role now appear as tools in the AI client. That's it."
 msgstr "تظهر الآن القدرات الممنوحة لدورك كأدوات في عميل الذكاء الاصطناعي. هذا كل شيء."
 
-#: views/src/common/pages/ConnectPage.jsx:171
+#: views/src/common/pages/ConnectPage.jsx:144
 msgid "Need more detail?"
 msgstr "تحتاج إلى مزيد من التفاصيل؟"
 
-#: views/src/common/pages/ConnectPage.jsx:172
+#: views/src/common/pages/ConnectPage.jsx:145
 msgid "Screenshots and per-client walkthroughs are in the full setup guide."
 msgstr "تجد لقطات الشاشة والشروحات لكل عميل في دليل الإعداد الكامل."
 
-#: views/src/common/pages/ConnectPage.jsx:175
+#: views/src/common/pages/ConnectPage.jsx:148
 msgid "Open setup guide"
 msgstr "فتح دليل الإعداد"
 
@@ -1627,7 +1629,7 @@ msgstr "متوسط زمن الاستجابة"
 
 #. translators: %s: latency in milliseconds.
 #: views/src/common/pages/DashboardPage.jsx:93
-#: views/src/common/pages/NHIDetailPage.jsx:456
+#: views/src/common/pages/NHIDetailPage.jsx:457
 #, js-format
 msgid "%sms"
 msgstr "%s ms"
@@ -1646,17 +1648,17 @@ msgstr "لا يوجد وكلاء بعد. أنشئ وكيلًا في وكلاء �
 
 #: views/src/common/pages/ConnectionsPage.jsx:182
 #: views/src/common/pages/DashboardPage.jsx:123
-#: views/src/common/pages/NHIDetailPage.jsx:274
+#: views/src/common/pages/NHIDetailPage.jsx:275
 msgid "Roles"
 msgstr "الأدوار"
 
 #: views/src/common/pages/DashboardPage.jsx:125
-#: views/src/common/pages/NHIDetailPage.jsx:393
+#: views/src/common/pages/NHIDetailPage.jsx:394
 msgid "Created"
 msgstr "تاريخ الإنشاء"
 
 #: views/src/common/pages/DashboardPage.jsx:144
-#: views/src/common/pages/NHIDetailPage.jsx:394
+#: views/src/common/pages/NHIDetailPage.jsx:395
 msgid "None"
 msgstr "لا شيء"
 
@@ -1673,7 +1675,7 @@ msgid "View all"
 msgstr "عرض الكل"
 
 #: views/src/common/pages/DashboardPage.jsx:181
-#: views/src/common/pages/NHIDetailPage.jsx:435
+#: views/src/common/pages/NHIDetailPage.jsx:436
 msgid "No executions yet."
 msgstr "لا توجد عمليات تنفيذ بعد."
 
@@ -1784,252 +1786,252 @@ msgid "REST API"
 msgstr "REST API"
 
 #: views/src/common/pages/NHIDetailPage.jsx:33
-#: views/src/common/pages/NHIDetailPage.jsx:268
+#: views/src/common/pages/NHIDetailPage.jsx:269
 msgid "People connected"
 msgstr "الأشخاص المتصلون"
 
 #: views/src/common/pages/NHIDetailPage.jsx:35
-#: includes/common/hooks/class-hooks.php:383
-#: includes/common/hooks/class-hooks.php:401
-#: includes/common/views/admin/class-admin-app.php:214
+#: includes/common/hooks/class-hooks.php:395
+#: includes/common/hooks/class-hooks.php:413
+#: includes/common/views/admin/class-admin-app.php:215
 msgid "Settings"
 msgstr "الإعدادات"
 
-#: views/src/common/pages/NHIDetailPage.jsx:135
+#: views/src/common/pages/NHIDetailPage.jsx:136
 msgid "Agent not found"
 msgstr "لم يُعثر على الوكيل"
 
-#: views/src/common/pages/NHIDetailPage.jsx:135
+#: views/src/common/pages/NHIDetailPage.jsx:136
 msgid "This agent no longer exists."
 msgstr "لم يعد هذا الوكيل موجودًا."
 
-#: views/src/common/pages/NHIDetailPage.jsx:135
+#: views/src/common/pages/NHIDetailPage.jsx:136
 msgid "Back to registry"
 msgstr "العودة إلى سجل الوكلاء"
 
-#: views/src/common/pages/NHIDetailPage.jsx:141
+#: views/src/common/pages/NHIDetailPage.jsx:142
 msgid "Changes saved."
 msgstr "تم حفظ التغييرات."
 
-#: views/src/common/pages/NHIDetailPage.jsx:141
+#: views/src/common/pages/NHIDetailPage.jsx:142
 msgid "Failed to save."
 msgstr "فشل الحفظ."
 
-#: views/src/common/pages/NHIDetailPage.jsx:147
+#: views/src/common/pages/NHIDetailPage.jsx:148
 msgid "Access policy saved."
 msgstr "تم حفظ سياسة الوصول."
 
-#: views/src/common/pages/NHIDetailPage.jsx:150
-#: views/src/common/pages/NHIDetailPage.jsx:156
+#: views/src/common/pages/NHIDetailPage.jsx:151
+#: views/src/common/pages/NHIDetailPage.jsx:157
 msgid "Failed to save policy."
 msgstr "فشل حفظ السياسة."
 
-#: views/src/common/pages/NHIDetailPage.jsx:156
+#: views/src/common/pages/NHIDetailPage.jsx:157
 msgid "REST route policy saved."
 msgstr "تم حفظ سياسة مسارات REST."
 
-#: views/src/common/pages/NHIDetailPage.jsx:160
+#: views/src/common/pages/NHIDetailPage.jsx:161
 #: views/src/common/pages/NHIRegistryPage.jsx:52
 msgid "Agent enabled."
 msgstr "تم تفعيل الوكيل."
 
-#: views/src/common/pages/NHIDetailPage.jsx:160
+#: views/src/common/pages/NHIDetailPage.jsx:161
 #: views/src/common/pages/NHIRegistryPage.jsx:52
 msgid "Agent disabled."
 msgstr "تم تعطيل الوكيل."
 
-#: views/src/common/pages/NHIDetailPage.jsx:160
+#: views/src/common/pages/NHIDetailPage.jsx:161
 #: views/src/common/pages/NHIRegistryPage.jsx:53
 msgid "Failed to update status."
 msgstr "فشل تحديث الحالة."
 
-#: views/src/common/pages/NHIDetailPage.jsx:164
+#: views/src/common/pages/NHIDetailPage.jsx:165
 msgid "NHI deleted."
 msgstr "تم حذف NHI."
 
-#: views/src/common/pages/NHIDetailPage.jsx:165
+#: views/src/common/pages/NHIDetailPage.jsx:166
 #: includes/common/controllers/nhi/class-nhi-controller.php:179
 msgid "Failed to delete NHI."
 msgstr "فشل حذف NHI."
 
-#: views/src/common/pages/NHIDetailPage.jsx:203
+#: views/src/common/pages/NHIDetailPage.jsx:204
 msgid "For each role, choose the abilities it may use through this NHI."
 msgstr "اختر لكل دور القدرات التي يمكنه استخدامها عبر NHI هذا."
 
-#: views/src/common/pages/NHIDetailPage.jsx:205
+#: views/src/common/pages/NHIDetailPage.jsx:206
 msgid "Assign at least one ability to a role before saving"
 msgstr "عيّن قدرة واحدة على الأقل لدور ما قبل الحفظ"
 
-#: views/src/common/pages/NHIDetailPage.jsx:206
-#: views/src/common/pages/NHIDetailPage.jsx:221
+#: views/src/common/pages/NHIDetailPage.jsx:207
+#: views/src/common/pages/NHIDetailPage.jsx:222
 msgid "Save policy"
 msgstr "حفظ السياسة"
 
-#: views/src/common/pages/NHIDetailPage.jsx:217
+#: views/src/common/pages/NHIDetailPage.jsx:218
 msgid "REST route policy"
 msgstr "سياسة مسارات REST"
 
-#: views/src/common/pages/NHIDetailPage.jsx:218
+#: views/src/common/pages/NHIDetailPage.jsx:219
 msgid "For each role, choose the REST routes and methods it may call through this NHI."
 msgstr "اختر لكل دور مسارات REST والطرق التي يمكنه استدعاؤها عبر NHI هذا."
 
-#: views/src/common/pages/NHIDetailPage.jsx:218
+#: views/src/common/pages/NHIDetailPage.jsx:219
 msgid "New agents start with read access to the core WordPress routes (GET /wp/v2/*), except users, settings, plugins and themes; untick a route to remove it."
 msgstr "يبدأ الوكلاء الجدد بوصول للقراءة إلى مسارات WordPress الأساسية (GET /wp/v2/*) باستثناء المستخدمين والإعدادات والإضافات والقوالب؛ ألغِ تحديد أي مسار لإزالته."
 
-#: views/src/common/pages/NHIDetailPage.jsx:236
+#: views/src/common/pages/NHIDetailPage.jsx:237
 msgid "Granted to every role"
 msgstr "ممنوحة لكل دور"
 
-#: views/src/common/pages/NHIDetailPage.jsx:244
+#: views/src/common/pages/NHIDetailPage.jsx:245
 msgid "These apply to every role and cannot be set per role."
 msgstr "تنطبق هذه على كل دور ولا يمكن ضبطها لكل دور على حدة."
 
-#: views/src/common/pages/NHIDetailPage.jsx:244
+#: views/src/common/pages/NHIDetailPage.jsx:245
 msgid "Removing them takes effect when you save the policy."
 msgstr "تسري إزالتها عند حفظ السياسة."
 
 #. translators: <strong> tags wrap ability names; use the same translation as the tools themselves.
-#: views/src/common/pages/NHIDetailPage.jsx:228
+#: views/src/common/pages/NHIDetailPage.jsx:229
 msgid "Granting a route is only half of it — this NHI must also be granted <strong>Read REST Route</strong> for GET, and <strong>Call REST Route</strong> for writes, on the Access tab before it can use them."
 msgstr "منح المسار ليس إلا نصف الأمر — يجب أيضًا منح NHI هذا <strong>قراءة مسار REST</strong> لطلبات GET، و<strong>استدعاء مسار REST</strong> لعمليات الكتابة، في تبويب الوصول قبل أن يتمكن من استخدامها."
 
-#: views/src/common/pages/NHIDetailPage.jsx:269
+#: views/src/common/pages/NHIDetailPage.jsx:270
 msgid "Everyone who connected their own AI with their own WordPress login. Each person’s AI only gets the abilities this agent allows for their role."
 msgstr "كل من أنشأ اتصال الذكاء الاصطناعي الخاص به ببيانات دخول WordPress الخاصة به. لا يحصل الذكاء الاصطناعي لكل شخص إلا على القدرات التي يسمح بها هذا الوكيل لدوره."
 
-#: views/src/common/pages/NHIDetailPage.jsx:272
+#: views/src/common/pages/NHIDetailPage.jsx:273
 msgid "No one has connected yet"
 msgstr "لم يتصل أحد بعد"
 
-#: views/src/common/pages/NHIDetailPage.jsx:272
+#: views/src/common/pages/NHIDetailPage.jsx:273
 msgid "When someone whose role this agent covers connects their own AI, they appear here. Send your team the connection steps to get started."
 msgstr "عندما يتصل الذكاء الاصطناعي الخاص بشخص يشمل هذا الوكيلُ دورَه، سيظهر هنا. أرسل خطوات الاتصال إلى فريقك للبدء."
 
-#: views/src/common/pages/NHIDetailPage.jsx:274
+#: views/src/common/pages/NHIDetailPage.jsx:275
 msgid "Connected via"
 msgstr "متصل عبر"
 
-#: views/src/common/pages/NHIDetailPage.jsx:298
+#: views/src/common/pages/NHIDetailPage.jsx:299
 msgid "Execution log"
 msgstr "سجل التنفيذ"
 
-#: views/src/common/pages/NHIDetailPage.jsx:299
+#: views/src/common/pages/NHIDetailPage.jsx:300
 msgid "Most recent ability calls for this agent"
 msgstr "أحدث استدعاءات القدرات لهذا الوكيل"
 
-#: views/src/common/pages/NHIDetailPage.jsx:309
+#: views/src/common/pages/NHIDetailPage.jsx:310
 msgid "Identity"
 msgstr "الهوية"
 
-#: views/src/common/pages/NHIDetailPage.jsx:315
+#: views/src/common/pages/NHIDetailPage.jsx:316
 msgid "Save changes"
 msgstr "حفظ التغييرات"
 
-#: views/src/common/pages/NHIDetailPage.jsx:320
+#: views/src/common/pages/NHIDetailPage.jsx:321
 msgid "Danger zone"
 msgstr "منطقة الخطر"
 
-#: views/src/common/pages/NHIDetailPage.jsx:323
+#: views/src/common/pages/NHIDetailPage.jsx:324
 msgid "Enable agent"
 msgstr "تفعيل الوكيل"
 
-#: views/src/common/pages/NHIDetailPage.jsx:324
+#: views/src/common/pages/NHIDetailPage.jsx:325
 msgid "A disabled NHI grants nothing until re-enabled."
 msgstr "لا يمنح NHI المعطّل أي شيء حتى تتم إعادة تفعيله."
 
-#: views/src/common/pages/NHIDetailPage.jsx:326
-#: views/src/common/pages/NHIDetailPage.jsx:392
+#: views/src/common/pages/NHIDetailPage.jsx:327
+#: views/src/common/pages/NHIDetailPage.jsx:393
 #: views/src/common/pages/NHIRegistryPage.jsx:181
 #: views/src/common/pages/NHIRegistryPage.jsx:195
 msgid "Enabled"
 msgstr "مفعّل"
 
-#: views/src/common/pages/NHIDetailPage.jsx:326
-#: views/src/common/pages/NHIDetailPage.jsx:392
+#: views/src/common/pages/NHIDetailPage.jsx:327
+#: views/src/common/pages/NHIDetailPage.jsx:393
 #: views/src/common/pages/NHIRegistryPage.jsx:182
 msgid "Disabled"
 msgstr "معطّل"
 
-#: views/src/common/pages/NHIDetailPage.jsx:330
-#: views/src/common/pages/NHIDetailPage.jsx:333
-#: views/src/common/pages/NHIDetailPage.jsx:340
-#: views/src/common/pages/NHIDetailPage.jsx:342
+#: views/src/common/pages/NHIDetailPage.jsx:331
+#: views/src/common/pages/NHIDetailPage.jsx:334
+#: views/src/common/pages/NHIDetailPage.jsx:341
+#: views/src/common/pages/NHIDetailPage.jsx:343
 msgid "Delete agent"
 msgstr "حذف الوكيل"
 
-#: views/src/common/pages/NHIDetailPage.jsx:331
+#: views/src/common/pages/NHIDetailPage.jsx:332
 msgid "Permanently removes this NHI and its grants."
 msgstr "يحذف NHI هذا وأذوناته نهائيًا."
 
-#: views/src/common/pages/NHIDetailPage.jsx:356
+#: views/src/common/pages/NHIDetailPage.jsx:357
 msgid "Create (POST)"
 msgstr "إنشاء (POST)"
 
-#: views/src/common/pages/NHIDetailPage.jsx:357
+#: views/src/common/pages/NHIDetailPage.jsx:358
 msgid "Update (PUT/PATCH)"
 msgstr "تحديث (PUT/PATCH)"
 
-#: views/src/common/pages/NHIDetailPage.jsx:358
+#: views/src/common/pages/NHIDetailPage.jsx:359
 msgid "Delete (DELETE)"
 msgstr "حذف (DELETE)"
 
-#: views/src/common/pages/NHIDetailPage.jsx:366
+#: views/src/common/pages/NHIDetailPage.jsx:367
 msgid "Setting updated."
 msgstr "تم تحديث الإعداد."
 
-#: views/src/common/pages/NHIDetailPage.jsx:366
+#: views/src/common/pages/NHIDetailPage.jsx:367
 msgid "Failed to update setting."
 msgstr "تعذّر تحديث الإعداد."
 
-#: views/src/common/pages/NHIDetailPage.jsx:370
+#: views/src/common/pages/NHIDetailPage.jsx:371
 msgid "REST bridge write switches"
 msgstr "مفاتيح الكتابة في جسر REST"
 
-#: views/src/common/pages/NHIDetailPage.jsx:372
+#: views/src/common/pages/NHIDetailPage.jsx:373
 msgid "Site-wide, across every NHI — an emergency override on top of the route grants below, not a replacement for them."
 msgstr "على مستوى الموقع، عبر كل NHI — تجاوز طارئ فوق أذونات المسارات أدناه، وليس بديلًا عنها."
 
-#: views/src/common/pages/NHIDetailPage.jsx:375
+#: views/src/common/pages/NHIDetailPage.jsx:376
 msgid "They also apply to abilities that save through the site's REST API, such as theme draft publish and backup restore."
 msgstr "تنطبق أيضًا على القدرات التي تحفظ عبر REST API للموقع، مثل نشر مسودة القالب واستعادة النسخة الاحتياطية."
 
-#: views/src/common/pages/NHIDetailPage.jsx:390
+#: views/src/common/pages/NHIDetailPage.jsx:391
 msgid "Configuration"
 msgstr "التكوين"
 
 #: views/src/common/components/ActivityLog.jsx:60
-#: views/src/common/pages/NHIDetailPage.jsx:392
+#: views/src/common/pages/NHIDetailPage.jsx:393
 #: views/src/common/pages/NHIRegistryPage.jsx:179
 msgid "Status"
 msgstr "الحالة"
 
-#: views/src/common/pages/NHIDetailPage.jsx:394
+#: views/src/common/pages/NHIDetailPage.jsx:395
 msgid "Roles granted"
 msgstr "الأدوار الممنوحة"
 
-#: views/src/common/pages/NHIDetailPage.jsx:401
+#: views/src/common/pages/NHIDetailPage.jsx:402
 msgid "Access policy"
 msgstr "سياسة الوصول"
 
-#: views/src/common/pages/NHIDetailPage.jsx:402
+#: views/src/common/pages/NHIDetailPage.jsx:403
 msgid "Abilities granted to each role through this NHI"
 msgstr "القدرات الممنوحة لكل دور عبر NHI هذا"
 
-#: views/src/common/pages/NHIDetailPage.jsx:404
+#: views/src/common/pages/NHIDetailPage.jsx:405
 msgid "Edit"
 msgstr "تحرير"
 
-#: views/src/common/pages/NHIDetailPage.jsx:407
+#: views/src/common/pages/NHIDetailPage.jsx:408
 msgid "No abilities granted yet. Open <em>Access</em> to assign abilities per role."
 msgstr "لم تُمنح أي قدرات بعد. افتح <em>الوصول</em> لتعيين القدرات لكل دور."
 
-#: views/src/common/pages/NHIDetailPage.jsx:422
+#: views/src/common/pages/NHIDetailPage.jsx:423
 msgid "Latest activity"
 msgstr "أحدث نشاط"
 
 #. translators: %s: number of executions shown.
-#: views/src/common/pages/NHIDetailPage.jsx:425
+#: views/src/common/pages/NHIDetailPage.jsx:426
 #, js-format
 msgid "Last %s execution"
 msgid_plural "Last %s executions"
@@ -2040,7 +2042,7 @@ msgstr[3] "آخر %s عمليات تنفيذ"
 msgstr[4] "آخر %s عملية تنفيذ"
 msgstr[5] "آخر %s عملية تنفيذ"
 
-#: views/src/common/pages/NHIDetailPage.jsx:428
+#: views/src/common/pages/NHIDetailPage.jsx:429
 msgid "All"
 msgstr "الكل"
 
@@ -2172,37 +2174,37 @@ msgid "just now"
 msgstr "الآن"
 
 #. translators: %s: site URL.
-#: views/src/common/utils/teamShare.js:26
+#: views/src/common/utils/teamShare.js:48
 #, js-format
 msgid "Connect your own AI assistant to our WordPress site (%s)"
 msgstr "اربط مساعد الذكاء الاصطناعي الخاص بك بموقع WordPress الخاص بنا (%s)"
 
-#: views/src/common/utils/teamShare.js:28
+#: views/src/common/utils/teamShare.js:50
 msgid "You can use ChatGPT, Claude, Cursor or any AI app that supports MCP. Your AI signs in as you, so it can only use the abilities allowed for your WordPress role, and everything it does is logged under your name."
 msgstr "يمكنك استخدام ChatGPT أو Claude أو Cursor أو أي تطبيق ذكاء اصطناعي يدعم MCP. يسجّل ذكاؤك الاصطناعي الدخول باسمك، لذا لا يمكنه استخدام سوى القدرات المسموح بها لدورك في WordPress، ويُسجَّل كل ما يفعله باسمك."
 
-#: views/src/common/utils/teamShare.js:30
+#: views/src/common/utils/teamShare.js:33
 msgid "Add the connector in your AI app:"
 msgstr "أضف الموصّل في تطبيق الذكاء الاصطناعي لديك:"
 
 #. translators: %s: MCP server URL.
-#: views/src/common/utils/teamShare.js:36
+#: views/src/common/utils/teamShare.js:39
 #, js-format
 msgid "Any other MCP app: add a remote MCP server at %s"
 msgstr "أي تطبيق MCP آخر: أضف خادم MCP بعيدًا على %s"
 
 #. translators: %s: site URL.
-#: views/src/common/utils/teamShare.js:39
+#: views/src/common/utils/teamShare.js:42
 #, js-format
 msgid "When it asks for your site, enter: %s"
 msgstr "عندما يطلب موقعك، أدخل: %s"
 
-#: views/src/common/utils/teamShare.js:40
+#: views/src/common/utils/teamShare.js:43
 msgid "Sign in with your own WordPress account and click \"Allow access\"."
 msgstr "سجّل الدخول بحسابك الخاص في WordPress وانقر على «السماح بالوصول»."
 
 #. translators: %s: URL of the member's access page.
-#: views/src/common/utils/teamShare.js:44
+#: views/src/common/utils/teamShare.js:56
 #, js-format
 msgid "To see which abilities your role can use, open: %s"
 msgstr "لمعرفة القدرات التي يمكن لدورك استخدامها، افتح: %s"
@@ -2211,9 +2213,13 @@ msgstr "لمعرفة القدرات التي يمكن لدورك استخدام�
 msgid "Try again"
 msgstr "إعادة المحاولة"
 
-#: views/src/common/pages/NHIDetailPage.jsx:238
+#: views/src/common/pages/NHIDetailPage.jsx:239
 msgid "Remove"
 msgstr "إزالة"
+
+#: views/src/api/client.js:19
+msgid "Something went wrong. Please try again."
+msgstr "حدث خطأ ما. يرجى المحاولة مرة أخرى."
 
 #: views/src/plans/standard/components/UpgradeRow.jsx:19
 msgid "Premium"
@@ -2265,20 +2271,20 @@ msgstr "تعذّر إرسال رسالتك. يرجى المحاولة مرة أ�
 msgid "You do not have permission to do this."
 msgstr "ليست لديك صلاحية للقيام بذلك."
 
-#: includes/common/controllers/mcp/class-rest-controller.php:366
+#: includes/common/controllers/mcp/class-rest-controller.php:378
 msgid "Parse error."
 msgstr "خطأ في التحليل."
 
-#: includes/common/controllers/mcp/class-rest-controller.php:392
+#: includes/common/controllers/mcp/class-rest-controller.php:404
 msgid "Batch requests are not supported."
 msgstr "الطلبات المجمّعة غير مدعومة."
 
-#: includes/common/controllers/mcp/class-rest-controller.php:406
+#: includes/common/controllers/mcp/class-rest-controller.php:418
 msgid "This token is only valid for the connection test."
 msgstr "هذا الرمز المميز صالح لاختبار الاتصال فقط."
 
-#: includes/common/controllers/mcp/class-rest-controller.php:545
-#: includes/common/controllers/mcp/class-rest-controller.php:596
+#: includes/common/controllers/mcp/class-rest-controller.php:557
+#: includes/common/controllers/mcp/class-rest-controller.php:608
 msgid "A valid OAuth bearer token is required."
 msgstr "يلزم رمز OAuth bearer token صالح."
 
@@ -2312,21 +2318,21 @@ msgstr "قدرة واحدة أو أكثر مُسندة بالفعل إلى NHI �
 msgid "Failed to update settings."
 msgstr "تعذّر تحديث الإعدادات."
 
-#: includes/common/hooks/class-hooks.php:442
-#: includes/common/hooks/class-hooks.php:443
-#: includes/common/hooks/class-hooks.php:477
-#: includes/common/hooks/class-hooks.php:478
-#: includes/common/views/admin/class-admin-app.php:207
+#: includes/common/hooks/class-hooks.php:454
+#: includes/common/hooks/class-hooks.php:455
+#: includes/common/hooks/class-hooks.php:489
+#: includes/common/hooks/class-hooks.php:490
+#: includes/common/views/admin/class-admin-app.php:208
 #: includes/common/views/oauth/class-consent-view.php:148
 msgid "Secure MCP Server"
 msgstr "Secure MCP Server"
 
-#: includes/common/hooks/class-hooks.php:451
-#: includes/common/hooks/class-hooks.php:452
+#: includes/common/hooks/class-hooks.php:463
+#: includes/common/hooks/class-hooks.php:464
 msgid "My AI Access"
 msgstr "وصولي إلى الذكاء الاصطناعي"
 
-#: includes/common/migration/class-migration.php:302
+#: includes/common/migration/class-migration.php:304
 msgid "Migrated client"
 msgstr "عميل منقول"
 
@@ -3570,6 +3576,8 @@ msgstr "code أو code_verifier مفقود."
 
 #: includes/common/services/oauth/class-oauth-server.php:404
 #: includes/common/services/oauth/class-oauth-server.php:410
+#: includes/common/services/oauth/class-oauth-server.php:419
+#: includes/common/services/oauth/class-oauth-server.php:454
 msgid "Invalid authorization code."
 msgstr "authorization code غير صالح."
 
@@ -3577,60 +3585,62 @@ msgstr "authorization code غير صالح."
 msgid "The authorization code has expired."
 msgstr "انتهت صلاحية authorization code."
 
-#: includes/common/services/oauth/class-oauth-server.php:418
-#: includes/common/services/oauth/class-oauth-server.php:482
+#: includes/common/services/oauth/class-oauth-server.php:423
+#: includes/common/services/oauth/class-oauth-server.php:499
 msgid "Client mismatch."
 msgstr "العميل غير مطابق."
 
-#: includes/common/services/oauth/class-oauth-server.php:422
+#: includes/common/services/oauth/class-oauth-server.php:427
 msgid "Redirect URI mismatch."
 msgstr "redirect URI غير مطابق."
 
-#: includes/common/services/oauth/class-oauth-server.php:431
+#: includes/common/services/oauth/class-oauth-server.php:436
 msgid "PKCE verification failed."
 msgstr "فشل التحقق من PKCE."
 
-#: includes/common/services/oauth/class-oauth-server.php:459
+#: includes/common/services/oauth/class-oauth-server.php:476
 msgid "Missing refresh_token."
 msgstr "refresh_token مفقود."
 
-#: includes/common/services/oauth/class-oauth-server.php:469
-#: includes/common/services/oauth/class-oauth-server.php:476
-#: includes/common/services/oauth/class-oauth-server.php:512
+#: includes/common/services/oauth/class-oauth-server.php:486
+#: includes/common/services/oauth/class-oauth-server.php:493
+#: includes/common/services/oauth/class-oauth-server.php:506
+#: includes/common/services/oauth/class-oauth-server.php:536
+#: includes/common/services/oauth/class-oauth-server.php:585
 msgid "Invalid refresh token."
 msgstr "refresh token غير صالح."
 
-#: includes/common/services/oauth/class-oauth-server.php:477
+#: includes/common/services/oauth/class-oauth-server.php:494
 msgid "The refresh token has expired."
 msgstr "انتهت صلاحية refresh token."
 
-#: includes/common/services/oauth/class-oauth-server.php:509
-#: includes/common/services/oauth/class-oauth-server.php:630
+#: includes/common/services/oauth/class-oauth-server.php:533
+#: includes/common/services/oauth/class-oauth-server.php:692
 msgid "The refresh could not be completed. Try again shortly."
 msgstr "تعذّر إكمال التحديث. حاول مرة أخرى بعد قليل."
 
-#: includes/common/services/oauth/class-oauth-server.php:635
-#: includes/common/services/oauth/class-oauth-server.php:696
+#: includes/common/services/oauth/class-oauth-server.php:697
+#: includes/common/services/oauth/class-oauth-server.php:758
 msgid "Another refresh of this token is in progress. Try again shortly."
 msgstr "يجري تحديث آخر لهذا الرمز المميز. حاول مرة أخرى بعد قليل."
 
-#: includes/common/services/oauth/class-oauth-server.php:756
+#: includes/common/services/oauth/class-oauth-server.php:818
 msgid "The tokens could not be issued. Try again shortly."
 msgstr "تعذّر إصدار الرموز المميزة. حاول مرة أخرى بعد قليل."
 
-#: includes/common/services/oauth/class-oauth-server.php:800
+#: includes/common/services/oauth/class-oauth-server.php:862
 msgid "Missing client_id."
 msgstr "client_id مفقود."
 
-#: includes/common/services/oauth/class-oauth-server.php:806
+#: includes/common/services/oauth/class-oauth-server.php:868
 msgid "Unknown client."
 msgstr "عميل غير معروف."
 
-#: includes/common/services/oauth/class-oauth-server.php:835
+#: includes/common/services/oauth/class-oauth-server.php:897
 msgid "Client authentication failed."
 msgstr "فشلت مصادقة العميل."
 
-#: includes/common/services/oauth/class-oauth-server.php:962
+#: includes/common/services/oauth/class-oauth-server.php:1024
 msgid "Authorization error"
 msgstr "خطأ في التفويض"
 
@@ -3811,24 +3821,24 @@ msgstr "قائمة الإضافات المثبتة، وهي تكشف سطح ال
 msgid "The list of installed themes."
 msgstr "قائمة القوالب المثبتة."
 
-#: includes/common/views/admin/class-admin-app.php:177
-#: includes/common/views/admin/class-admin-app.php:194
+#: includes/common/views/admin/class-admin-app.php:178
+#: includes/common/views/admin/class-admin-app.php:195
 msgid "You do not have permission to access this page."
 msgstr "ليس لديك إذن بالوصول إلى هذه الصفحة."
 
-#: includes/common/views/admin/class-admin-app.php:208
+#: includes/common/views/admin/class-admin-app.php:209
 msgid "Agents, connections, and abilities are kept on each site. Choose a site to open its settings."
 msgstr "يُحتفظ بالوكلاء والاتصالات والقدرات في كل موقع على حدة. اختر موقعًا لفتح إعداداته."
 
-#: includes/common/views/admin/class-admin-app.php:213
+#: includes/common/views/admin/class-admin-app.php:214
 msgid "Address"
 msgstr "العنوان"
 
-#: includes/common/views/admin/class-admin-app.php:220
+#: includes/common/views/admin/class-admin-app.php:221
 msgid "No sites were found on this network."
 msgstr "لم يُعثر على أي مواقع في هذه الشبكة."
 
-#: includes/common/views/admin/class-admin-app.php:233
+#: includes/common/views/admin/class-admin-app.php:234
 msgid "Open settings"
 msgstr "فتح الإعدادات"
 
@@ -3876,6 +3886,9 @@ msgstr "Kadence Blocks"
 msgid "Kadence Theme"
 msgstr "Kadence Theme"
 
+#: includes/common/views/admin/class-account-change-notice.php:107
+#: includes/common/views/admin/class-account-change-notice.php:166
+#: includes/common/views/admin/class-account-change-notice.php:232
 #: includes/common/views/admin/class-member-dashboard-widget.php:55
 msgid "miniOrange Secure MCP Server"
 msgstr "miniOrange Secure MCP Server"
@@ -4142,12 +4155,12 @@ msgstr "الخطوات موجودة في هذه الصفحة في WordPress: %s"
 msgid "This connection to the WordPress site has stopped working, because connecting to the site directly is no longer supported."
 msgstr "توقف هذا الاتصال بموقع WordPress عن العمل، لأن الاتصال بالموقع مباشرةً لم يعد مدعومًا."
 
-#: includes/common/services/oauth/class-oauth-server.php:884
+#: includes/common/services/oauth/class-oauth-server.php:946
 msgid "This site no longer accepts direct AI connections."
 msgstr "لم يعد هذا الموقع يقبل اتصالات الذكاء الاصطناعي المباشرة."
 
 #. translators: %s: the miniOrange MCP Gateway's MCP server URL.
-#: includes/common/services/oauth/class-oauth-server.php:886
+#: includes/common/services/oauth/class-oauth-server.php:948
 #, php-format
 msgid "Connect your AI app through the miniOrange MCP Gateway, using this MCP server URL: %s"
 msgstr "وصّل تطبيق الذكاء الاصطناعي لديك عبر miniOrange MCP Gateway باستخدام عنوان URL لخادم MCP هذا: %s"
@@ -4170,64 +4183,64 @@ msgstr "اختر سببًا للإرسال."
 msgid "You’ve had Secure MCP Server for about <strong>%s</strong>."
 msgstr "لديك Secure MCP Server منذ نحو <strong>%s</strong>."
 
-#: views/src/common/components/HelpfulLinksPanel.jsx:7
+#: views/src/common/components/HelpfulLinksPanel.jsx:10
 msgid "Request a demo"
 msgstr "طلب عرض توضيحي"
 
-#: views/src/common/components/HelpfulLinksPanel.jsx:7
+#: views/src/common/components/HelpfulLinksPanel.jsx:10
 msgid "See it in action with our team."
 msgstr "شاهد طريقة عمله مع فريقنا."
 
-#: views/src/common/components/HelpfulLinksPanel.jsx:8
+#: views/src/common/components/HelpfulLinksPanel.jsx:11
 msgid "Setup guides"
 msgstr "أدلة الإعداد"
 
-#: views/src/common/components/HelpfulLinksPanel.jsx:8
+#: views/src/common/components/HelpfulLinksPanel.jsx:11
 msgid "Connect your AI step by step."
 msgstr "اربط ذكاءك الاصطناعي خطوة بخطوة."
 
-#: views/src/common/components/HelpfulLinksPanel.jsx:9
+#: views/src/common/components/HelpfulLinksPanel.jsx:12
 msgid "Supported abilities"
 msgstr "القدرات المدعومة"
 
-#: views/src/common/components/HelpfulLinksPanel.jsx:9
+#: views/src/common/components/HelpfulLinksPanel.jsx:12
 msgid "See what your AI can do on WordPress."
 msgstr "تعرّف على ما يمكن لذكائك الاصطناعي فعله على WordPress."
 
-#: views/src/common/components/HelpfulLinksPanel.jsx:10
+#: views/src/common/components/HelpfulLinksPanel.jsx:13
 msgid "Documentation"
 msgstr "الوثائق"
 
-#: views/src/common/components/HelpfulLinksPanel.jsx:10
+#: views/src/common/components/HelpfulLinksPanel.jsx:13
 msgid "Learn how the plugin works."
 msgstr "تعرّف على طريقة عمل الإضافة."
 
-#: views/src/common/components/HelpfulLinksPanel.jsx:11
+#: views/src/common/components/HelpfulLinksPanel.jsx:14
 msgid "Support"
 msgstr "الدعم"
 
-#: views/src/common/components/HelpfulLinksPanel.jsx:11
+#: views/src/common/components/HelpfulLinksPanel.jsx:14
 msgid "Get help from our team."
 msgstr "احصل على المساعدة من فريقنا."
 
-#: views/src/common/components/RoleAbilityMatrix.jsx:442
+#: views/src/common/components/RoleAbilityMatrix.jsx:448
 msgid "Destructive — grant with care"
 msgstr "مدمّرة — امنحها بحذر"
 
-#: views/src/common/components/RoleAbilityMatrix.jsx:469
-#: views/src/common/components/RoleAbilityMatrix.jsx:470
+#: views/src/common/components/RoleAbilityMatrix.jsx:475
+#: views/src/common/components/RoleAbilityMatrix.jsx:476
 msgid "Destructive: can delete or remove data. Grant with care."
 msgstr "مدمّرة: يمكنها حذف البيانات أو إزالتها. امنحها بحذر."
 
-#: views/src/common/components/SetupGuideDrawer.jsx:86
+#: views/src/common/components/SetupGuideDrawer.jsx:88
 msgid "Find the plugin"
 msgstr "العثور على الإضافة"
 
-#: views/src/common/components/SetupGuideDrawer.jsx:87
+#: views/src/common/components/SetupGuideDrawer.jsx:89
 msgid "In Codex, open <strong>Plugins</strong> and search for <strong>MCP Server for WordPress</strong>."
 msgstr "في Codex، افتح <strong>Plugins</strong> وابحث عن <strong>MCP Server for WordPress</strong>."
 
-#: views/src/common/components/SetupGuideDrawer.jsx:89
+#: views/src/common/components/SetupGuideDrawer.jsx:91
 msgid "Open the plugin in Codex and click Sign in."
 msgstr "افتح الإضافة في Codex وانقر على Sign in."
 
@@ -4273,12 +4286,12 @@ msgid "No data yet"
 msgstr "لا توجد بيانات بعد"
 
 #. translators: %s: AI app name, such as ChatGPT.
-#: views/src/common/components/SetupGuideDrawer.jsx:235
+#: views/src/common/components/SetupGuideDrawer.jsx:247
 #, js-format
 msgid "Waiting for %s to connect…"
 msgstr "في انتظار اتصال %s…"
 
-#: views/src/common/components/SetupGuideDrawer.jsx:232
+#: views/src/common/components/SetupGuideDrawer.jsx:244
 msgid "Waiting for your AI app to connect…"
 msgstr "في انتظار اتصال تطبيق الذكاء الاصطناعي الخاص بك…"
 
@@ -4315,7 +4328,7 @@ msgstr[4] "عدد الأشخاص الذين أُبطلت اتصالاتهم: %s"
 msgstr[5] "عدد الأشخاص الذين أُبطلت اتصالاتهم: %s"
 
 #: views/src/common/pages/ConnectionsPage.jsx:112
-#: includes/common/controllers/connections/class-connections-controller.php:101
+#: includes/common/controllers/connections/class-connections-controller.php:107
 msgid "Could not revoke the connections."
 msgstr "تعذّر إبطال الاتصالات."
 
@@ -4435,7 +4448,7 @@ msgstr "يبقى الآخرون متصلين."
 msgid "Settings, AI Agents and the Activity Log are kept."
 msgstr "سيتم الاحتفاظ بالإعدادات ووكلاء الذكاء الاصطناعي وسجل النشاط."
 
-#: includes/common/controllers/connections/class-connections-controller.php:94
+#: includes/common/controllers/connections/class-connections-controller.php:100
 msgid "Choose who to revoke."
 msgstr "اختر من تريد إبطال اتصاله."
 
@@ -4463,6 +4476,40 @@ msgstr[3] "+%s آخرين"
 msgstr[4] "+%s آخرين"
 msgstr[5] "+%s آخرين"
 
-#: includes/common/controllers/connections/class-connections-controller.php:90
+#: includes/common/controllers/connections/class-connections-controller.php:96
 msgid "Choose either everyone or specific people, not both."
 msgstr "اختر الجميع أو أشخاصًا محددين، وليس كليهما."
+
+#. translators: %s: plugin name.
+#: includes/common/views/admin/class-account-change-notice.php:106
+#, php-format
+msgid "Changing the role also changes what this user's connected AI clients can do: they get the abilities the new role has in %s."
+msgstr "يؤدي تغيير الدور أيضًا إلى تغيير ما يمكن لعملاء الذكاء الاصطناعي المتصلين لهذا المستخدم فعله: إذ يحصلون على القدرات التي يملكها الدور الجديد في %s."
+
+#. translators: %s: plugin name, shown in bold.
+#: includes/common/views/admin/class-account-change-notice.php:165
+#, php-format
+msgid "Also sign out my AI clients connected through %s"
+msgstr "تسجيل خروج عملاء الذكاء الاصطناعي الخاصين بي المتصلين عبر %s أيضًا"
+
+#: includes/common/views/admin/class-account-change-notice.php:229
+msgid "Also sign out AI clients?"
+msgstr "تسجيل خروج عملاء الذكاء الاصطناعي أيضًا؟"
+
+#. translators: %s: plugin name, shown in bold.
+#: includes/common/views/admin/class-account-change-notice.php:231
+#, php-format
+msgid "AI clients connected through %s for this user will need to be reconnected."
+msgstr "سيلزم إعادة توصيل عملاء الذكاء الاصطناعي المتصلين عبر %s لهذا المستخدم."
+
+#: includes/common/views/admin/class-account-change-notice.php:233
+msgid "Sign out AI clients"
+msgstr "تسجيل خروج عملاء الذكاء الاصطناعي"
+
+#: includes/common/views/admin/class-account-change-notice.php:234
+msgid "Keep connected"
+msgstr "إبقاء الاتصال"
+
+#: includes/common/views/admin/class-account-change-notice.php:235
+msgid "Close and go back to the form"
+msgstr "إغلاق والعودة إلى النموذج"

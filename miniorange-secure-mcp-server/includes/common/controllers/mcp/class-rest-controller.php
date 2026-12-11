@@ -17,6 +17,7 @@ use MoSMCP\Common\Services\Diagnostics\Test_Token;
 use MoSMCP\Common\Services\Discovery\Discovery;
 use MoSMCP\Common\Services\Logging\Debug_Logger;
 use MoSMCP\Common\Services\MCP\MCP_Server;
+use MoSMCP\Common\Services\OAuth\Account_Revocation;
 use MoSMCP\Common\Services\OAuth\OAuth_Server;
 use MoSMCP\Common\Services\OAuth\Tokens;
 use MoSMCP\Common\Services\Rest\Rest_Bridge;
@@ -101,6 +102,13 @@ class REST_Controller {
 		if ( (int) $row['expires'] < time() ) {
 			Store::delete_token( $row['token_hash'] );
 			return self::unauthorized( 'expired_token', array( 'client_id' => $row['client_id'] ) );
+		}
+
+		// The user was deleted, removed from the site, or changed their password (perhaps on another
+		// site of the network) after this token was issued.
+		if ( Account_Revocation::is_signed_out( (int) $row['user_id'], Tokens::issued_at( $row ) ) ) {
+			Store::delete_token( $row['token_hash'] );
+			return self::unauthorized( 'signed_out', array( 'client_id' => $row['client_id'] ) );
 		}
 
 		// Audience binding (RFC 8707): the token must have been issued for this server.
@@ -326,6 +334,10 @@ class REST_Controller {
 		}
 
 		if ( ! Store::get_client( $row['client_id'] ) ) {
+			return 0;
+		}
+
+		if ( Account_Revocation::is_signed_out( (int) $row['user_id'], Tokens::issued_at( $row ) ) ) {
 			return 0;
 		}
 

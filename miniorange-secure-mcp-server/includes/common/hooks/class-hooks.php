@@ -20,16 +20,19 @@ use MoSMCP\Common\Migration\Migration;
 use MoSMCP\Common\Plans\Plan_Registry;
 use MoSMCP\Common\Repositories\Audit_Store;
 use MoSMCP\Common\Repositories\Debug_Store;
+use MoSMCP\Common\Services\Abilities\Required_Caps;
 use MoSMCP\Common\Services\Diagnostics\Connectivity_Checker;
 use MoSMCP\Common\Services\Discovery\Discovery;
 use MoSMCP\Common\Services\Http\No_Cache;
 use MoSMCP\Common\Services\Http\Output_Guard;
 use MoSMCP\Common\Services\Logging\Debug_Logger;
+use MoSMCP\Common\Services\OAuth\Account_Revocation;
 use MoSMCP\Common\Services\OAuth\OAuth_Server;
 use MoSMCP\Common\Services\Rest\Rest_Abilities;
 use MoSMCP\Common\Services\Rest\Rest_Bridge;
 use MoSMCP\Common\Services\Rest\Route_Registry;
 use MoSMCP\Common\Utils\Utils;
+use MoSMCP\Common\Views\Admin\Account_Change_Notice;
 use MoSMCP\Common\Views\Admin\Admin_App;
 use MoSMCP\Common\Views\Admin\Member_Dashboard_Widget;
 
@@ -68,6 +71,15 @@ class Hooks {
 
 		// The Wordfence abilities never block the gateway's own outgoing addresses.
 		add_filter( 'mosmcp_wordfence_protected_ips', array( Connectivity_Checker::class, 'protected_gateway_ips' ) );
+
+		// Abilities that publish no required_cap (WordPress core, other plugins) get the
+		// capability their own permission check asks for, after the packs' own fallbacks.
+		Required_Caps::register();
+
+		// A password change, or removing the user, signs their AI clients out.
+		Account_Revocation::register();
+		// The password and role fields say what a change does to the user's AI apps.
+		Account_Change_Notice::register();
 
 		// Abilities that write through rest_do_request() honor the REST bridge write switches too.
 		add_filter( 'mosmcp_pre_rest_write', array( Rest_Bridge::class, 'refuse_ability_write' ), 10, 3 );

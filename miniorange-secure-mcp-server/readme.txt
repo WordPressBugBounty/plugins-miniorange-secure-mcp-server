@@ -4,7 +4,7 @@ Tags: mcp-server, mcp, chatgpt, claude, wordpress mcp
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.5.12
+Stable tag: 1.5.13
 License: Expat
 License URI: https://plugins.miniorange.com/mit-license
 
@@ -225,6 +225,8 @@ Yes. You can connect several clients and agents, and revoke any of them at any t
 
 Open **AI Agents** in Secure MCP Server, open the agent and switch it off, or delete it. The connection stops working immediately.
 
+To sign people's AI apps out, open **Connections** and revoke one person, a selection of people, or everyone. A user's AI apps are also signed out when their password changes, unless whoever changes it chooses to keep them connected, and when the user is removed from the site. An email or role change keeps them connected, with only what the new role allows. On a multisite network, activate the plugin for the whole network: a change is only noticed on sites where the plugin is active.
+
 = What happens if an AI edit goes wrong? =
 
 Check the audit log to see exactly what changed, then restore from the revision, the theme backup or the Undo feature.
@@ -240,6 +242,11 @@ Check the audit log to see exactly what changed, then restore from the revision,
 7. WordPress MCP Server Your AI Access page showing permitted tools and connection details
 
 == Changelog ==
+
+= 1.5.13 =
+* AI apps are now signed out when a person's password changes, unless whoever changes it chooses to keep them connected, or when their account is removed. They connect again by approving access once more.
+* Improved the role matrix: abilities from WordPress and other plugins now show which roles can use them, instead of looking available to every role.
+* Minor bug fixes.
 
 = 1.5.12 =
 * Added a Connections page: see who has an AI app connected, and revoke one person, a selection of people, or everyone.
@@ -479,6 +486,9 @@ Fixed: Object-level abilities no longer show false capability conflicts in the r
 * Initial release: read-only viewer for abilities registered through the WordPress Abilities API.
 
 == Upgrade Notice ==
+
+= 1.5.13 =
+Signs AI apps out when a person's password changes, with an option to keep them connected, and shows which roles can use abilities from WordPress and other plugins in the role matrix. Minor bug fixes.
 
 = 1.5.12 =
 Adds a Connections page to see and revoke AI app connections. Fixes private content, drafts and comments being shown to people who can't read them, and some tools ignoring the REST write switches. Wildcard REST grants no longer reach sensitive routes.

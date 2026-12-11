@@ -33,7 +33,7 @@ class Store {
 	const GATEWAY_HOSTS = array( 'gateway.miniorange.ai' );
 
 	/**
-	 * The gateway's MCP server URL, quoted to anyone still connecting directly.
+	 * The gateway's default MCP server URL. Read it through gateway_mcp_url().
 	 */
 	const GATEWAY_MCP_URL = 'https://gateway.miniorange.ai/v2/mcp';
 
@@ -66,6 +66,32 @@ class Store {
 	 * after the site's tokens expire or are revoked.
 	 */
 	const CONNECTED_OPTION = 'mosmcp_has_connected';
+
+	/**
+	 * The gateway MCP server URL that AI apps are given.
+	 *
+	 * A plan can point AI apps at another of the gateway's endpoints through the
+	 * `mosmcp_gateway_mcp_url` filter. Only `https://<gateway host>/` followed by plain
+	 * path characters is used; anything else falls back to the default. A prefix check,
+	 * not a URL parser: parsers disagree on `@` and `\`, and the Connect page puts this
+	 * URL unquoted into terminal commands.
+	 *
+	 * @return string
+	 */
+	public static function gateway_mcp_url() {
+		$url = apply_filters( 'mosmcp_gateway_mcp_url', self::GATEWAY_MCP_URL );
+		if ( ! is_string( $url ) ) {
+			return self::GATEWAY_MCP_URL;
+		}
+
+		foreach ( self::GATEWAY_HOSTS as $host ) {
+			if ( preg_match( '#^https://' . preg_quote( $host, '#' ) . '/[A-Za-z0-9._~/-]*$#D', $url ) ) {
+				return $url;
+			}
+		}
+
+		return self::GATEWAY_MCP_URL;
+	}
 
 	/**
 	 * Returns the prefixed table name for a given short key.
@@ -523,6 +549,58 @@ class Store {
 		delete_transient( self::SUMMARY_TRANSIENT );
 
 		return $removed;
+	}
+
+	/**
+	 * When the user's newest live token was issued, counted as connected_users()
+	 * counts: an unexpired access or refresh token whose client still exists.
+	 *
+	 * @param int    $user_id        WordPress user ID.
+	 * @param string $exclude_prefix Client-id prefix to leave out (the connection test's own client).
+	 * @return int Issue time, or 0 when the user has no live token.
+	 */
+	public static function user_last_token_issued( $user_id, $exclude_prefix ) {
+		global $wpdb;
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		return (int) $wpdb->get_var(
+			$wpdb->prepare(
+				'SELECT MAX( t.expires - CASE WHEN t.type = %s THEN %d ELSE %d END )
+				 FROM %i AS t INNER JOIN %i AS c ON c.client_id = t.client_id
+				 WHERE t.user_id = %d AND t.type IN ( %s, %s ) AND t.expires >= %d AND t.client_id NOT LIKE %s',
+				Tokens::TYPE_REFRESH,
+				Tokens::REFRESH_TTL,
+				Tokens::ACCESS_TTL,
+				self::table( 'tokens' ),
+				self::table( 'clients' ),
+				(int) $user_id,
+				Tokens::TYPE_ACCESS,
+				Tokens::TYPE_REFRESH,
+				time(),
+				$wpdb->esc_like( $exclude_prefix ) . '%'
+			)
+		);
+	}
+
+	/**
+	 * Whether a user holds any token or pending authorization code.
+	 *
+	 * @param int $user_id WordPress user ID.
+	 * @return bool
+	 */
+	public static function user_has_connection( $user_id ) {
+		global $wpdb;
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		return (bool) $wpdb->get_var(
+			$wpdb->prepare(
+				'SELECT EXISTS ( SELECT 1 FROM %i WHERE user_id = %d ) OR EXISTS ( SELECT 1 FROM %i WHERE user_id = %d )',
+				self::table( 'tokens' ),
+				(int) $user_id,
+				self::table( 'codes' ),
+				(int) $user_id
+			)
+		);
 	}
 
 	/**

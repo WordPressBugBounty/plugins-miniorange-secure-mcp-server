@@ -511,7 +511,7 @@ class Users_Provider {
 
 	/**
 	 * Sets a custom (non-reserved) user meta key. Reserved keys are refused by the
-	 * registrar guard before this callback runs.
+	 * registrar guard before this callback runs, and again here after sanitizing.
 	 *
 	 * @param array<string, mixed> $input Ability input.
 	 * @return array<string, mixed>|WP_Error
@@ -531,6 +531,11 @@ class Users_Provider {
 		if ( '' === $meta_key ) {
 			return new WP_Error( 'mosmcp_missing_meta_key', __( 'A meta_key is required.', 'mosmcp-abilities' ) );
 		}
+		// The registrar guard saw the raw key; sanitize_key() can turn a disguised
+		// name such as "wp_capabilities!" into a reserved one, so check what is written.
+		if ( Permissions::is_reserved_user_meta_key( $meta_key ) ) {
+			return new WP_Error( 'mosmcp_forbidden_meta_key', __( 'That meta key is protected and cannot be read or modified through this ability.', 'mosmcp-abilities' ) );
+		}
 
 		// wp_slash because the metadata API unslashes on the way in; a caller's value
 		// would otherwise lose a level of backslashes before it is stored.
@@ -545,7 +550,7 @@ class Users_Provider {
 
 	/**
 	 * Deletes a custom (non-reserved) user meta key. Reserved keys are refused by
-	 * the registrar guard before this callback runs.
+	 * the registrar guard before this callback runs, and again here after sanitizing.
 	 *
 	 * @param array<string, mixed> $input Ability input.
 	 * @return array<string, mixed>|WP_Error
@@ -564,6 +569,10 @@ class Users_Provider {
 		$meta_key = isset( $input['meta_key'] ) ? sanitize_key( (string) $input['meta_key'] ) : '';
 		if ( '' === $meta_key ) {
 			return new WP_Error( 'mosmcp_missing_meta_key', __( 'A meta_key is required.', 'mosmcp-abilities' ) );
+		}
+		// Same re-check as update_user_metadata(): the guard saw the raw key.
+		if ( Permissions::is_reserved_user_meta_key( $meta_key ) ) {
+			return new WP_Error( 'mosmcp_forbidden_meta_key', __( 'That meta key is protected and cannot be read or modified through this ability.', 'mosmcp-abilities' ) );
 		}
 
 		delete_user_meta( $id, $meta_key );

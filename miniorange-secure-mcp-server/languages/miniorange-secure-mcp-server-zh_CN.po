@@ -135,7 +135,7 @@ msgstr "无法连接到我们的服务器，但没关系——正在停用…"
 
 #. translators: %s: number of abilities.
 #: views/src/common/components/AbilitiesInfoPanel.jsx:29
-#: views/src/common/components/RoleAbilityMatrix.jsx:273
+#: views/src/common/components/RoleAbilityMatrix.jsx:279
 #: views/src/common/pages/MemberAccessPage.jsx:67
 #: includes/common/views/admin/class-member-dashboard-widget.php:119
 #, js-format,php-format
@@ -205,7 +205,7 @@ msgstr "所有状态"
 
 #: views/src/common/components/ActivityLog.jsx:66
 #: views/src/common/pages/MemberAccessPage.jsx:22
-#: views/src/common/pages/NHIDetailPage.jsx:77
+#: views/src/common/pages/NHIDetailPage.jsx:78
 #: views/src/common/utils/nhiHelpers.js:77
 msgid "All abilities"
 msgstr "所有能力"
@@ -223,7 +223,7 @@ msgstr[0] "%s 条事件"
 
 #: views/src/common/components/ActivityLog.jsx:83
 #: views/src/common/components/DebugLogTable.jsx:67
-#: views/src/common/components/RoleAbilityMatrix.jsx:370
+#: views/src/common/components/RoleAbilityMatrix.jsx:376
 msgid "Clear"
 msgstr "清除"
 
@@ -240,14 +240,14 @@ msgstr "尚无活动记录。首次执行 MCP 工具后，事件会显示在这�
 #: views/src/common/components/EventDetailPanel.jsx:100
 #: views/src/common/pages/DashboardPage.jsx:122
 #: views/src/common/pages/MemberAccessPage.jsx:62
-#: views/src/common/pages/NHIDetailPage.jsx:181
+#: views/src/common/pages/NHIDetailPage.jsx:182
 #: views/src/common/pages/NHIRegistryPage.jsx:193
 msgid "Agent"
 msgstr "智能体"
 
 #: views/src/common/components/ActivityLog.jsx:65
 #: views/src/common/components/ActivityLog.jsx:97
-#: views/src/common/components/RoleAbilityMatrix.jsx:296
+#: views/src/common/components/RoleAbilityMatrix.jsx:302
 #: views/src/common/pages/AbilitiesPage.jsx:50
 msgid "Ability"
 msgstr "能力"
@@ -256,7 +256,7 @@ msgstr "能力"
 #: views/src/common/components/DebugLogDetailPanel.jsx:98
 #: views/src/common/components/EventDetailPanel.jsx:85
 #: views/src/common/pages/ConnectionsPage.jsx:181
-#: views/src/common/pages/NHIDetailPage.jsx:274
+#: views/src/common/pages/NHIDetailPage.jsx:275
 msgid "User"
 msgstr "用户"
 
@@ -294,7 +294,7 @@ msgid "Next"
 msgstr "下一页"
 
 #: views/src/common/components/ClientPicker.jsx:118
-#: views/src/common/pages/ConnectPage.jsx:134
+#: views/src/common/pages/ConnectPage.jsx:107
 msgid "Any other AI"
 msgstr "其他 AI"
 
@@ -405,7 +405,7 @@ msgid "Then, when it asks which site to connect, enter:"
 msgstr "然后，当系统询问要连接哪个站点时，请输入："
 
 #: views/src/common/components/ConnectWays.jsx:38
-#: views/src/common/components/SetupGuideDrawer.jsx:19
+#: views/src/common/components/SetupGuideDrawer.jsx:21
 msgid "Your site URL"
 msgstr "您的站点 URL"
 
@@ -468,7 +468,7 @@ msgstr "日志条目"
 #: views/src/common/components/Modal.jsx:50
 #: views/src/common/components/RegisterNHIModal.jsx:101
 #: views/src/common/components/RegisterNHIModal.jsx:108
-#: views/src/common/components/SetupGuideDrawer.jsx:195
+#: views/src/common/components/SetupGuideDrawer.jsx:207
 #: views/assets/plans/standard/templates/deactivation-feedback.php:14
 msgid "Close"
 msgstr "关闭"
@@ -486,7 +486,7 @@ msgstr "MCP 客户端"
 #: views/src/common/components/EventDetailPanel.jsx:102
 #: views/src/common/components/RegisterNHIModal.jsx:15
 #: views/src/common/components/RegisterNHIModal.jsx:117
-#: views/src/common/pages/NHIDetailPage.jsx:311
+#: views/src/common/pages/NHIDetailPage.jsx:312
 msgid "Name"
 msgstr "名称"
 
@@ -597,7 +597,7 @@ msgid "REST request"
 msgstr "REST 请求"
 
 #: views/src/common/components/EventDetailPanel.jsx:110
-#: views/src/common/components/RoleAbilityMatrix.jsx:296
+#: views/src/common/components/RoleAbilityMatrix.jsx:302
 msgid "Route"
 msgstr "路由"
 
@@ -638,7 +638,7 @@ msgstr "联系支持团队"
 msgid "Get help from the miniOrange team."
 msgstr "获取 miniOrange 团队的帮助。"
 
-#: views/src/common/components/HelpfulLinksPanel.jsx:64
+#: views/src/common/components/HelpfulLinksPanel.jsx:67
 msgid "Helpful resources"
 msgstr "实用资源"
 
@@ -676,93 +676,94 @@ msgstr "国家/地区"
 msgid "No matches"
 msgstr "无匹配项"
 
-#: views/src/common/components/QuickStart.jsx:57
+#: views/src/common/components/QuickStart.jsx:60
 msgid "Register an agent & grant abilities"
 msgstr "注册智能体并授予能力"
 
-#: views/src/common/components/QuickStart.jsx:59
+#: views/src/common/components/QuickStart.jsx:62
 msgid "Choose, per WordPress role, which abilities AI may use — posts, media, users, and more."
 msgstr "按 WordPress 角色选择 AI 可以使用哪些能力——文章、媒体、用户等。"
 
-#: views/src/common/components/QuickStart.jsx:63
+#: views/src/common/components/QuickStart.jsx:66
 #: views/src/common/components/RegisterNHIModal.jsx:148
 msgid "Connect your AI client"
 msgstr "连接您的 AI 客户端"
 
-#: views/src/common/components/QuickStart.jsx:66
+#: views/src/common/components/QuickStart.jsx:69
 msgid "Pick the AI app you’re using — we’ll show the exact steps, including where to enter your site’s URL."
 msgstr "选择您使用的 AI 应用——我们会显示确切的步骤，包括在哪里输入您站点的 URL。"
 
-#: views/src/common/components/QuickStart.jsx:75
+#: views/src/common/components/QuickStart.jsx:78
 msgid "Already connected your AI client?"
 msgstr "已经连接了您的 AI 客户端？"
 
-#: views/src/common/components/QuickStart.jsx:76
+#: views/src/common/components/QuickStart.jsx:79
 msgid "<strong>Refresh this page</strong> to update your progress."
 msgstr "<strong>刷新此页面</strong>以更新进度。"
 
-#: views/src/common/components/QuickStart.jsx:82
+#: views/src/common/components/QuickStart.jsx:85
 msgid "Sign in & approve access"
 msgstr "登录并授权访问"
 
-#: views/src/common/components/QuickStart.jsx:85
+#: views/src/common/components/QuickStart.jsx:88
 msgid "Log in with your WordPress account and click <strong>Allow access</strong>."
 msgstr "使用您的 WordPress 账号登录，然后点击<strong>允许访问</strong>。"
 
-#: views/src/common/components/QuickStart.jsx:86
+#: views/src/common/components/QuickStart.jsx:89
 msgid "The abilities granted to your role then appear as tools in the AI client."
 msgstr "授予您角色的能力随后会作为工具出现在 AI 客户端中。"
 
-#: views/src/common/components/QuickStart.jsx:89
+#: views/src/common/components/QuickStart.jsx:92
 msgid "Open the full connect guide"
 msgstr "打开完整连接指南"
 
-#: views/src/common/components/QuickStart.jsx:106
+#: views/src/common/components/QuickStart.jsx:109
 msgid "Your AI is connected to WordPress."
 msgstr "您的 AI 已连接到 WordPress。"
 
-#: views/src/common/components/QuickStart.jsx:106
+#: views/src/common/components/QuickStart.jsx:109
 msgid "Secure, governed AI access to WordPress."
 msgstr "安全、受管控的 AI 访问 WordPress。"
 
-#: views/src/common/components/QuickStart.jsx:110
+#: views/src/common/components/QuickStart.jsx:113
 msgid "Metrics and activity will appear below as your AI client makes calls."
 msgstr "待您的 AI 客户端发起调用后，指标和活动会显示在下方。"
 
-#: views/src/common/components/QuickStart.jsx:112
+#: views/src/common/components/QuickStart.jsx:115
 msgid "Securely Connect Claude, ChatGPT, Gemini, Cursor or any other AI Client to this site."
 msgstr "将 Claude、ChatGPT、Gemini、Cursor 或任何其他 AI 客户端安全连接到此站点。"
 
-#: views/src/common/components/QuickStart.jsx:113
+#: views/src/common/components/QuickStart.jsx:116
 msgid "Every action stays scoped to the roles and abilities you allow."
 msgstr "每项操作都限定在您允许的角色和能力范围内。"
 
-#: views/src/common/components/QuickStart.jsx:118
+#: views/src/common/components/QuickStart.jsx:121
 #: views/src/common/pages/NHIRegistryPage.jsx:172
 msgid "Register your first agent"
 msgstr "注册您的第一个智能体"
 
-#: views/src/common/components/QuickStart.jsx:140
+#: views/src/common/components/QuickStart.jsx:143
 msgid "Stuck?"
 msgstr "遇到困难？"
 
-#: views/src/common/components/QuickStart.jsx:141
+#: views/src/common/components/QuickStart.jsx:145
 msgid "Open the setup guide"
 msgstr "打开设置指南"
 
-#: views/src/common/components/QuickStart.jsx:143
+#: views/src/common/components/QuickStart.jsx:148
+#: views/src/common/components/SetupGuideDrawer.jsx:250
 #: views/src/common/layouts/AppShell.jsx:130
 #: views/src/common/layouts/AppShell.jsx:132
 #: views/src/common/pages/TroubleshootingPage.jsx:27
 msgid "Troubleshooting"
 msgstr "故障排查"
 
-#: views/src/common/components/QuickStart.jsx:145
+#: views/src/common/components/QuickStart.jsx:150
 msgid "The full navigation appears once your first client is connected."
 msgstr "连接第一个客户端后，才会显示完整导航。"
 
 #: views/src/common/components/RegisterNHIModal.jsx:16
-#: views/src/common/pages/NHIDetailPage.jsx:202
+#: views/src/common/pages/NHIDetailPage.jsx:203
 msgid "Role & ability policy"
 msgstr "角色和能力策略"
 
@@ -770,7 +771,7 @@ msgstr "角色和能力策略"
 #: views/src/common/layouts/AppShell.jsx:37
 #: views/src/common/layouts/AppShell.jsx:118
 #: views/src/common/pages/ConnectionsPage.jsx:144
-#: views/src/common/pages/ConnectPage.jsx:87
+#: views/src/common/pages/ConnectPage.jsx:165
 #: views/src/common/pages/MemberAccessPage.jsx:79
 msgid "Connect to AI"
 msgstr "连接到 AI"
@@ -787,7 +788,7 @@ msgstr "创建智能体失败。"
 #: views/src/common/pages/AuditLogsPage.jsx:48
 #: views/src/common/pages/ConnectionsPage.jsx:235
 #: views/src/common/pages/DebugLogsPage.jsx:105
-#: views/src/common/pages/NHIDetailPage.jsx:341
+#: views/src/common/pages/NHIDetailPage.jsx:342
 #: includes/common/views/oauth/class-consent-view.php:276
 msgid "Cancel"
 msgstr "取消"
@@ -830,7 +831,7 @@ msgid "Name the agent, then choose which abilities each role may use."
 msgstr "为智能体命名，然后选择每个角色可以使用哪些能力。"
 
 #: views/src/common/components/RegisterNHIModal.jsx:119
-#: views/src/common/pages/NHIDetailPage.jsx:312
+#: views/src/common/pages/NHIDetailPage.jsx:313
 msgid "e.g. Content editing agent"
 msgstr "例如：内容编辑智能体"
 
@@ -907,7 +908,7 @@ msgid "Users"
 msgstr "用户"
 
 #: views/src/common/components/RoleAbilityMatrix.jsx:66
-#: includes/common/views/admin/class-admin-app.php:212
+#: includes/common/views/admin/class-admin-app.php:213
 msgid "Site"
 msgstr "站点"
 
@@ -915,16 +916,16 @@ msgstr "站点"
 msgid "General"
 msgstr "常规"
 
-#: views/src/common/components/RoleAbilityMatrix.jsx:131
+#: views/src/common/components/RoleAbilityMatrix.jsx:140
 msgid "No roles or routes are available to configure."
 msgstr "没有可配置的角色或路由。"
 
-#: views/src/common/components/RoleAbilityMatrix.jsx:132
+#: views/src/common/components/RoleAbilityMatrix.jsx:141
 msgid "No roles or abilities are available to configure."
 msgstr "没有可配置的角色或能力。"
 
 #. translators: %s: number of roles.
-#: views/src/common/components/RoleAbilityMatrix.jsx:266
+#: views/src/common/components/RoleAbilityMatrix.jsx:272
 #: views/src/common/pages/DashboardPage.jsx:148
 #: views/src/common/utils/nhiHelpers.js:84
 #, js-format
@@ -933,148 +934,148 @@ msgid_plural "%s roles"
 msgstr[0] "%s 个角色"
 
 #. translators: %s: number of REST routes.
-#: views/src/common/components/RoleAbilityMatrix.jsx:270
+#: views/src/common/components/RoleAbilityMatrix.jsx:276
 #, js-format
 msgid "%s route"
 msgid_plural "%s routes"
 msgstr[0] "%s 个路由"
 
 #. translators: %s: number of grants the role can't use.
-#: views/src/common/components/RoleAbilityMatrix.jsx:276
+#: views/src/common/components/RoleAbilityMatrix.jsx:282
 #, js-format
 msgid "%s conflict"
 msgid_plural "%s conflicts"
 msgstr[0] "%s 个冲突"
 
-#: views/src/common/components/RoleAbilityMatrix.jsx:278
+#: views/src/common/components/RoleAbilityMatrix.jsx:284
 msgid "Filter routes…"
 msgstr "筛选路由…"
 
-#: views/src/common/components/RoleAbilityMatrix.jsx:278
+#: views/src/common/components/RoleAbilityMatrix.jsx:284
 msgid "Filter abilities…"
 msgstr "筛选能力…"
 
-#: views/src/common/components/RoleAbilityMatrix.jsx:278
+#: views/src/common/components/RoleAbilityMatrix.jsx:284
 msgid "Filter routes"
 msgstr "筛选路由"
 
-#: views/src/common/components/RoleAbilityMatrix.jsx:278
+#: views/src/common/components/RoleAbilityMatrix.jsx:284
 msgid "Filter abilities"
 msgstr "筛选能力"
 
-#: views/src/common/components/RoleAbilityMatrix.jsx:319
+#: views/src/common/components/RoleAbilityMatrix.jsx:325
 msgid "Clear all"
 msgstr "全部清除"
 
-#: views/src/common/components/RoleAbilityMatrix.jsx:319
+#: views/src/common/components/RoleAbilityMatrix.jsx:325
 #: views/src/common/pages/ConnectionsPage.jsx:179
 msgid "Select all"
 msgstr "全选"
 
 #. translators: %s: the filter text the user typed.
-#: views/src/common/components/RoleAbilityMatrix.jsx:332
+#: views/src/common/components/RoleAbilityMatrix.jsx:338
 #, js-format
 msgid "No routes match “%s”."
 msgstr "没有与“%s”匹配的路由。"
 
 #. translators: %s: the filter text the user typed.
-#: views/src/common/components/RoleAbilityMatrix.jsx:335
+#: views/src/common/components/RoleAbilityMatrix.jsx:341
 #, js-format
 msgid "No abilities match “%s”."
 msgstr "没有与“%s”匹配的能力。"
 
-#: views/src/common/components/RoleAbilityMatrix.jsx:370
+#: views/src/common/components/RoleAbilityMatrix.jsx:376
 msgid "Select"
 msgstr "选择"
 
 #. translators: <owner/> is the name of the agent that holds this grant.
-#: views/src/common/components/RoleAbilityMatrix.jsx:394
+#: views/src/common/components/RoleAbilityMatrix.jsx:400
 msgid "Assigned to <owner/>"
 msgstr "已分配给 <owner/>"
 
 #. translators: <role/> is a WordPress role name, <cap/> a capability name such as delete_posts.
-#: views/src/common/components/RoleAbilityMatrix.jsx:402
+#: views/src/common/components/RoleAbilityMatrix.jsx:408
 msgid "<role/> lacks <cap/> — turn off to resolve"
 msgstr "<role/> 缺少 <cap/>——关闭即可解决"
 
 #. translators: <role/> is a WordPress role name, <cap/> a capability name such as delete_posts.
-#: views/src/common/components/RoleAbilityMatrix.jsx:406
+#: views/src/common/components/RoleAbilityMatrix.jsx:412
 msgid "<role/> can’t use this — lacks <cap/>"
 msgstr "<role/> 无法使用此项——缺少 <cap/>"
 
 #. translators: 1: ability name, 2: role name.
-#: views/src/common/components/RoleAbilityMatrix.jsx:414
+#: views/src/common/components/RoleAbilityMatrix.jsx:420
 #, js-format
 msgid "%1$s — %2$s (granted)"
 msgstr "%1$s——%2$s（已授权）"
 
-#: views/src/common/components/RoleAbilityMatrix.jsx:434
+#: views/src/common/components/RoleAbilityMatrix.jsx:440
 msgid "Granted"
 msgstr "已授予"
 
-#: views/src/common/components/RoleAbilityMatrix.jsx:435
+#: views/src/common/components/RoleAbilityMatrix.jsx:441
 msgid "Covered by a grant for every role"
 msgstr "已由面向所有角色的授权涵盖"
 
 #. translators: %s: a wildcard route grant such as GET /wp/v2/*.
-#: views/src/common/components/RoleAbilityMatrix.jsx:398
+#: views/src/common/components/RoleAbilityMatrix.jsx:404
 #, js-format
 msgid "Covered by %s"
 msgstr "已由 %s 涵盖"
 
-#: views/src/common/components/RoleAbilityMatrix.jsx:436
+#: views/src/common/components/RoleAbilityMatrix.jsx:442
 msgid "Not granted"
 msgstr "未授予"
 
-#: views/src/common/components/RoleAbilityMatrix.jsx:437
+#: views/src/common/components/RoleAbilityMatrix.jsx:443
 msgid "Role lacks capability"
 msgstr "角色缺少权限"
 
-#: views/src/common/components/RoleAbilityMatrix.jsx:438
+#: views/src/common/components/RoleAbilityMatrix.jsx:444
 msgid "Owned by another NHI"
 msgstr "归属于其他 NHI"
 
-#: views/src/common/components/RoleAbilityMatrix.jsx:439
+#: views/src/common/components/RoleAbilityMatrix.jsx:445
 msgid "Granted but unusable — turn off"
 msgstr "已授权但无法使用——请关闭"
 
 #. translators: <cap/> is a capability name such as delete_posts.
-#: views/src/common/components/RoleAbilityMatrix.jsx:462
+#: views/src/common/components/RoleAbilityMatrix.jsx:468
 msgid "Requires <cap/>"
 msgstr "需要 <cap/>"
 
 #. translators: 1: role name, 2: route group name.
-#: views/src/common/components/RoleAbilityMatrix.jsx:495
+#: views/src/common/components/RoleAbilityMatrix.jsx:501
 #, js-format
 msgid "%1$s can’t be granted any %2$s route here — each is either owned by another NHI or requires a capability %1$s lacks"
 msgstr "%1$s 在此无法获得任何 %2$s 路由的授权——每个路由要么归属于其他 NHI，要么需要 %1$s 不具备的权限"
 
 #. translators: 1: role name, 2: ability group name such as Content.
-#: views/src/common/components/RoleAbilityMatrix.jsx:498
+#: views/src/common/components/RoleAbilityMatrix.jsx:504
 #, js-format
 msgid "%1$s can’t be granted any %2$s ability here — each is either owned by another NHI or requires a capability %1$s lacks"
 msgstr "%1$s 在此无法获得任何 %2$s 能力的授权——每项能力要么归属于其他 NHI，要么需要 %1$s 不具备的权限"
 
 #. translators: 1: route group name, 2: role name, 3: routes granted, 4: routes in the group.
-#: views/src/common/components/RoleAbilityMatrix.jsx:506
+#: views/src/common/components/RoleAbilityMatrix.jsx:512
 #, js-format
 msgid "Clear all %1$s routes for %2$s (%3$s/%4$s)"
 msgstr "清除 %2$s 的所有 %1$s 路由（%3$s/%4$s）"
 
 #. translators: 1: route group name, 2: role name, 3: routes granted, 4: routes in the group.
-#: views/src/common/components/RoleAbilityMatrix.jsx:509
+#: views/src/common/components/RoleAbilityMatrix.jsx:515
 #, js-format
 msgid "Grant all %1$s routes for %2$s (%3$s/%4$s)"
 msgstr "为 %2$s 授予所有 %1$s 路由（%3$s/%4$s）"
 
 #. translators: 1: ability group name such as Content, 2: role name, 3: abilities granted, 4: abilities in the group.
-#: views/src/common/components/RoleAbilityMatrix.jsx:514
+#: views/src/common/components/RoleAbilityMatrix.jsx:520
 #, js-format
 msgid "Clear all %1$s abilities for %2$s (%3$s/%4$s)"
 msgstr "清除 %2$s 的所有 %1$s 能力（%3$s/%4$s）"
 
 #. translators: 1: ability group name such as Content, 2: role name, 3: abilities granted, 4: abilities in the group.
-#: views/src/common/components/RoleAbilityMatrix.jsx:517
+#: views/src/common/components/RoleAbilityMatrix.jsx:523
 #, js-format
 msgid "Grant all %1$s abilities for %2$s (%3$s/%4$s)"
 msgstr "为 %2$s 授予所有 %1$s 能力（%3$s/%4$s）"
@@ -1091,176 +1092,177 @@ msgstr "此站点上的服务已关闭。请查看“插件”页面上的通知
 msgid "AI access to this site is paused. Please contact your site administrator."
 msgstr "此站点的 AI 访问已暂停。请联系您的站点管理员。"
 
-#: views/src/common/components/SetupGuideDrawer.jsx:18
+#: views/src/common/components/SetupGuideDrawer.jsx:20
 msgid "Connection URL"
 msgstr "连接 URL"
 
-#: views/src/common/components/SetupGuideDrawer.jsx:20
+#: views/src/common/components/SetupGuideDrawer.jsx:22
 msgid "Install command"
 msgstr "安装命令"
 
-#: views/src/common/components/SetupGuideDrawer.jsx:27
+#: views/src/common/components/SetupGuideDrawer.jsx:29
 msgid "Find “Add connector” or “Add MCP server”"
 msgstr "找到“添加连接器”或“添加 MCP 服务器”"
 
 #. translators: %s: AI app name, such as Gemini.
-#: views/src/common/components/SetupGuideDrawer.jsx:31
+#: views/src/common/components/SetupGuideDrawer.jsx:33
 #, js-format
 msgid "In %s, look under Settings → Connectors, Integrations, or MCP for “custom connector” or “remote MCP server”."
 msgstr "在 %s 中，请在“设置 → 连接器、集成或 MCP”下查找“自定义连接器”或“远程 MCP 服务器”。"
 
-#: views/src/common/components/SetupGuideDrawer.jsx:32
+#: views/src/common/components/SetupGuideDrawer.jsx:34
 msgid "Most AI apps keep this under Settings → Connectors, Integrations, or MCP. Look for “custom connector” or “remote MCP server”."
 msgstr "大多数 AI 应用将此项放在“设置 → 连接器、集成或 MCP”下。请查找“自定义连接器”或“远程 MCP 服务器”。"
 
-#: views/src/common/components/SetupGuideDrawer.jsx:34
+#: views/src/common/components/SetupGuideDrawer.jsx:36
 msgid "Paste the Connection URL"
 msgstr "粘贴连接 URL"
 
-#: views/src/common/components/SetupGuideDrawer.jsx:34
+#: views/src/common/components/SetupGuideDrawer.jsx:36
 msgid "Paste this wherever it asks for the connector / server URL."
 msgstr "在要求输入连接器 / 服务器 URL 的位置粘贴此内容。"
 
-#: views/src/common/components/SetupGuideDrawer.jsx:35
-#: views/src/common/components/SetupGuideDrawer.jsx:50
-#: views/src/common/components/SetupGuideDrawer.jsx:62
-#: views/src/common/components/SetupGuideDrawer.jsx:75
-#: views/src/common/components/SetupGuideDrawer.jsx:90
+#: views/src/common/components/SetupGuideDrawer.jsx:37
+#: views/src/common/components/SetupGuideDrawer.jsx:52
+#: views/src/common/components/SetupGuideDrawer.jsx:64
+#: views/src/common/components/SetupGuideDrawer.jsx:77
+#: views/src/common/components/SetupGuideDrawer.jsx:92
 msgid "Enter your site’s address"
 msgstr "输入您站点的地址"
 
-#: views/src/common/components/SetupGuideDrawer.jsx:35
+#: views/src/common/components/SetupGuideDrawer.jsx:37
 msgid "When asked which site to connect, paste your site’s URL."
 msgstr "当系统询问要连接哪个站点时，粘贴您站点的 URL。"
 
-#: views/src/common/components/SetupGuideDrawer.jsx:36
-#: views/src/common/components/SetupGuideDrawer.jsx:51
-#: views/src/common/components/SetupGuideDrawer.jsx:63
-#: views/src/common/components/SetupGuideDrawer.jsx:76
-#: views/src/common/components/SetupGuideDrawer.jsx:91
+#: views/src/common/components/SetupGuideDrawer.jsx:38
+#: views/src/common/components/SetupGuideDrawer.jsx:53
+#: views/src/common/components/SetupGuideDrawer.jsx:65
+#: views/src/common/components/SetupGuideDrawer.jsx:78
+#: views/src/common/components/SetupGuideDrawer.jsx:93
 msgid "Sign in & approve"
 msgstr "登录并授权"
 
-#: views/src/common/components/SetupGuideDrawer.jsx:36
+#: views/src/common/components/SetupGuideDrawer.jsx:38
 msgid "Log in with your WordPress account and approve access. Done."
 msgstr "使用您的 WordPress 账号登录并授权访问。完成。"
 
-#: views/src/common/components/SetupGuideDrawer.jsx:44
+#: views/src/common/components/SetupGuideDrawer.jsx:46
 msgid "Open the connector page"
 msgstr "打开连接器页面"
 
-#: views/src/common/components/SetupGuideDrawer.jsx:45
+#: views/src/common/components/SetupGuideDrawer.jsx:47
 msgid "Open <a>miniOrange MCP for WordPress</a> and click <strong>Connect</strong>."
 msgstr "打开 <a>miniOrange MCP for WordPress</a>，然后点击<strong>Connect</strong>。"
 
-#: views/src/common/components/SetupGuideDrawer.jsx:50
-#: views/src/common/components/SetupGuideDrawer.jsx:62
-#: views/src/common/components/SetupGuideDrawer.jsx:75
-#: views/src/common/components/SetupGuideDrawer.jsx:90
+#: views/src/common/components/SetupGuideDrawer.jsx:52
+#: views/src/common/components/SetupGuideDrawer.jsx:64
+#: views/src/common/components/SetupGuideDrawer.jsx:77
+#: views/src/common/components/SetupGuideDrawer.jsx:92
 msgid "You’ll land on the sign-in gateway — paste your site’s URL there."
 msgstr "您将进入登录网关——请在那里粘贴您站点的 URL。"
 
-#: views/src/common/components/SetupGuideDrawer.jsx:51
+#: views/src/common/components/SetupGuideDrawer.jsx:53
 msgid "Log in with your WordPress account and click Allow access. Your approved tools now show up in Claude."
 msgstr "使用您的 WordPress 账号登录，然后点击“允许访问”。您允许的工具随后会显示在 Claude 中。"
 
-#: views/src/common/components/SetupGuideDrawer.jsx:55
+#: views/src/common/components/SetupGuideDrawer.jsx:57
 msgid "Open the plugin page"
 msgstr "打开插件页面"
 
-#: views/src/common/components/SetupGuideDrawer.jsx:56
+#: views/src/common/components/SetupGuideDrawer.jsx:58
 msgid "Open <a>MCP Server for WordPress</a> and click <strong>Install Plugin</strong>."
 msgstr "打开 <a>MCP Server for WordPress</a>，然后点击<strong>Install Plugin</strong>。"
 
-#: views/src/common/components/SetupGuideDrawer.jsx:61
-#: views/src/common/components/SetupGuideDrawer.jsx:89
+#: views/src/common/components/SetupGuideDrawer.jsx:63
+#: views/src/common/components/SetupGuideDrawer.jsx:91
 msgid "Click Sign in"
 msgstr "点击 Sign in"
 
-#: views/src/common/components/SetupGuideDrawer.jsx:61
+#: views/src/common/components/SetupGuideDrawer.jsx:63
 msgid "Open the plugin in ChatGPT and click Sign in."
 msgstr "在 ChatGPT 中打开该插件，然后点击 Sign in。"
 
-#: views/src/common/components/SetupGuideDrawer.jsx:63
-#: views/src/common/components/SetupGuideDrawer.jsx:91
+#: views/src/common/components/SetupGuideDrawer.jsx:65
+#: views/src/common/components/SetupGuideDrawer.jsx:93
 msgid "Log in with your WordPress account and click Allow access. That’s it."
 msgstr "使用您的 WordPress 账号登录，然后点击“允许访问”。这样就完成了。"
 
-#: views/src/common/components/SetupGuideDrawer.jsx:67
+#: views/src/common/components/SetupGuideDrawer.jsx:69
 msgid "Add the plugin"
 msgstr "添加插件"
 
-#: views/src/common/components/SetupGuideDrawer.jsx:68
+#: views/src/common/components/SetupGuideDrawer.jsx:70
 msgid "Open <a>MCP Server For WordPress on the Cursor Marketplace</a> and click <strong>Add to Cursor</strong> — or run this command in Cursor’s chat."
 msgstr "打开 <a>Cursor 市场上的 MCP Server For WordPress</a>，然后点击<strong>Add to Cursor</strong>——或在 Cursor 的聊天中运行此命令。"
 
-#: views/src/common/components/SetupGuideDrawer.jsx:74
+#: views/src/common/components/SetupGuideDrawer.jsx:76
 msgid "Click Add plugin"
 msgstr "点击 Add plugin"
 
-#: views/src/common/components/SetupGuideDrawer.jsx:74
+#: views/src/common/components/SetupGuideDrawer.jsx:76
 msgid "Cursor opens and asks you to confirm — click Add plugin."
 msgstr "Cursor 会打开并请您确认——点击 Add plugin。"
 
-#: views/src/common/components/SetupGuideDrawer.jsx:76
+#: views/src/common/components/SetupGuideDrawer.jsx:78
 msgid "Log in with your WordPress account and click Allow access. Cursor can now use your allowed tools."
 msgstr "使用您的 WordPress 账号登录，然后点击“允许访问”。Cursor 随后即可使用您允许的工具。"
 
-#: views/src/common/components/SetupGuideDrawer.jsx:107
+#: views/src/common/components/SetupGuideDrawer.jsx:109
 msgid "Connect using a <strong>Gemini Pro</strong> plan."
 msgstr "请使用 <strong>Gemini Pro</strong> 套餐进行连接。"
 
-#: views/src/common/components/SetupGuideDrawer.jsx:110
+#: views/src/common/components/SetupGuideDrawer.jsx:112
 msgid "Needs <strong>Perplexity Pro, Max or Enterprise</strong>."
 msgstr "需要 <strong>Perplexity Pro、Max 或 Enterprise</strong>。"
 
-#: views/src/common/components/SetupGuideDrawer.jsx:111
+#: views/src/common/components/SetupGuideDrawer.jsx:113
 msgid "The free plan has no custom connectors."
 msgstr "免费套餐不支持自定义连接器。"
 
-#: views/src/common/components/SetupGuideDrawer.jsx:123
+#: views/src/common/components/SetupGuideDrawer.jsx:125
 msgid "Already have the ChatGPT plugin installed, or coming from ChatGPT?"
 msgstr "已经安装了 ChatGPT 插件，或是从 ChatGPT 过来的？"
 
-#: views/src/common/components/SetupGuideDrawer.jsx:126
+#: views/src/common/components/SetupGuideDrawer.jsx:128
 msgid "Just go back to that browser tab and click <strong>Re-check</strong> to finish."
 msgstr "只需返回那个浏览器标签页，点击 <strong>Re-check</strong> 即可完成。"
 
 #. translators: %s: AI app name, such as Claude.
-#: views/src/common/components/SetupGuideDrawer.jsx:185
-#: views/src/common/components/SetupGuideDrawer.jsx:193
+#: views/src/common/components/SetupGuideDrawer.jsx:197
+#: views/src/common/components/SetupGuideDrawer.jsx:205
 #, js-format
 msgid "Connect %s"
 msgstr "连接 %s"
 
 #. translators: 1: current step number, 2: total number of steps.
-#: views/src/common/components/SetupGuideDrawer.jsx:190
+#: views/src/common/components/SetupGuideDrawer.jsx:202
 #, js-format
 msgid "Setup · Step %1$s of %2$s"
 msgstr "设置 · 第 %1$s 步，共 %2$s 步"
 
-#: views/src/common/components/SetupGuideDrawer.jsx:218
+#: views/src/common/components/SetupGuideDrawer.jsx:230
 msgid "Can’t find “Connectors” or “Add MCP server”?"
 msgstr "找不到“连接器”或“添加 MCP 服务器”？"
 
-#: views/src/common/components/SetupGuideDrawer.jsx:220
+#: views/src/common/components/SetupGuideDrawer.jsx:232
 msgid "Your AI plan may need that feature enabled first — the full guide has screenshots for each app."
 msgstr "您的 AI 套餐可能需要先启用该功能——完整指南中有各个应用的截图。"
 
 #. translators: %s: AI app name, such as Gemini.
-#: views/src/common/components/SetupGuideDrawer.jsx:223
+#: views/src/common/components/SetupGuideDrawer.jsx:235
 #, js-format
 msgid "Your %s plan may need that feature enabled first — the full guide has screenshots for each app."
 msgstr "您的 %s 套餐可能需要先启用该功能——完整指南中有各个应用的截图。"
 
 #. translators: %s: AI app name, such as Claude.
-#: views/src/common/components/SetupGuideDrawer.jsx:241
-#: views/src/common/pages/ConnectPage.jsx:42
+#: views/src/common/components/SetupGuideDrawer.jsx:255
+#: views/src/common/pages/ConnectPage.jsx:43
 #, js-format
 msgid "%s setup guide"
 msgstr "%s 设置指南"
 
-#: views/src/common/components/SetupGuideDrawer.jsx:242
+#: views/src/common/components/SetupGuideDrawer.jsx:250
+#: views/src/common/components/SetupGuideDrawer.jsx:256
 msgid "Full setup guide"
 msgstr "完整设置指南"
 
@@ -1314,7 +1316,7 @@ msgid "Dashboard"
 msgstr "仪表盘"
 
 #: views/src/common/layouts/AppShell.jsx:21
-#: views/src/common/pages/NHIDetailPage.jsx:177
+#: views/src/common/pages/NHIDetailPage.jsx:178
 #: views/src/common/pages/NHIRegistryPage.jsx:144
 msgid "AI Agents"
 msgstr "AI 智能体"
@@ -1390,7 +1392,7 @@ msgstr "所有智能体的每一次能力执行。点击某一行可查看完整
 #: views/src/common/pages/AuditLogsPage.jsx:35
 #: views/src/common/pages/ConnectionsPage.jsx:131
 #: views/src/common/pages/DebugLogsPage.jsx:66
-#: views/src/common/pages/NHIDetailPage.jsx:301
+#: views/src/common/pages/NHIDetailPage.jsx:302
 msgid "Refresh"
 msgstr "刷新"
 
@@ -1410,109 +1412,109 @@ msgstr "清除所有日志"
 msgid "This will permanently delete all activity log entries. This action cannot be undone."
 msgstr "这将永久删除所有活动日志条目。此操作无法撤销。"
 
-#: views/src/common/pages/ConnectPage.jsx:39
+#: views/src/common/pages/ConnectPage.jsx:40
 msgid "Works with"
 msgstr "适用于"
 
 #. translators: %s: name of the app's store listing.
-#: views/src/common/pages/ConnectPage.jsx:56
+#: views/src/common/pages/ConnectPage.jsx:57
 #, js-format
 msgid "Go to <a>%s</a>"
 msgstr "前往 <a>%s</a>"
 
-#: views/src/common/pages/ConnectPage.jsx:88
+#: views/src/common/pages/ConnectPage.jsx:166
 msgid "Connect an AI client to your site in four steps."
 msgstr "分四步将 AI 客户端连接到您的站点。"
 
-#: views/src/common/pages/ConnectPage.jsx:100
+#: views/src/common/pages/ConnectPage.jsx:178
 msgid "An agent must be enabled in AI Agents, otherwise no tools appear. Set this up first."
 msgstr "必须先在 AI 智能体中启用一个智能体，否则不会出现任何工具。请先完成此设置。"
 
-#: views/src/common/pages/ConnectPage.jsx:102
+#: views/src/common/pages/ConnectPage.jsx:180
 msgid "Open AI Agents"
 msgstr "打开 AI 智能体"
 
 #. translators: %s: step number.
-#: views/src/common/pages/ConnectPage.jsx:110
-#: views/src/common/pages/ConnectPage.jsx:144
-#: views/src/common/pages/ConnectPage.jsx:155
-#: views/src/common/pages/ConnectPage.jsx:163
+#: views/src/common/pages/ConnectPage.jsx:83
+#: views/src/common/pages/ConnectPage.jsx:117
+#: views/src/common/pages/ConnectPage.jsx:128
+#: views/src/common/pages/ConnectPage.jsx:136
 #, js-format
 msgid "Step %s"
 msgstr "步骤 %s"
 
-#: views/src/common/pages/ConnectPage.jsx:111
+#: views/src/common/pages/ConnectPage.jsx:84
 msgid "Create a connector in your AI client (ChatGPT, Claude, Cursor, Gemini, etc.)"
 msgstr "在您的 AI 客户端（ChatGPT、Claude、Cursor、Gemini 等）中创建连接器"
 
-#: views/src/common/pages/ConnectPage.jsx:112
+#: views/src/common/pages/ConnectPage.jsx:85
 msgid "Add a custom connector / remote MCP server. The exact path depends on the client:"
 msgstr "添加自定义连接器 / 远程 MCP 服务器。具体路径因客户端而异："
 
 #. translators: button label in ChatGPT.
-#: views/src/common/pages/ConnectPage.jsx:118
+#: views/src/common/pages/ConnectPage.jsx:91
 msgid "Install Plugin"
 msgstr "Install Plugin"
 
 #. translators: button label in Claude.
-#: views/src/common/pages/ConnectPage.jsx:123
+#: views/src/common/pages/ConnectPage.jsx:96
 msgctxt "button in the Claude app"
 msgid "Connect"
 msgstr "Connect"
 
 #. translators: button label in Cursor.
-#: views/src/common/pages/ConnectPage.jsx:128
+#: views/src/common/pages/ConnectPage.jsx:101
 msgid "Add to Cursor"
 msgstr "Add to Cursor"
 
 #. translators: button label in Cursor.
-#: views/src/common/pages/ConnectPage.jsx:130
+#: views/src/common/pages/ConnectPage.jsx:103
 msgid "Add plugin"
 msgstr "Add plugin"
 
 #. translators: %s: Cursor chat command.
-#: views/src/common/pages/ConnectPage.jsx:133
+#: views/src/common/pages/ConnectPage.jsx:106
 #, js-format
 msgid "Or run <code>%s</code> in Cursor’s chat."
 msgstr "或在 Cursor 的聊天中运行 <code>%s</code>。"
 
-#: views/src/common/pages/ConnectPage.jsx:134
+#: views/src/common/pages/ConnectPage.jsx:107
 msgid "Look for a “custom connector” or “remote MCP server” option — any client that supports MCP works the same way."
 msgstr "请查找“自定义连接器”或“远程 MCP 服务器”选项——任何支持 MCP 的客户端的操作方式都相同。"
 
-#: views/src/common/pages/ConnectPage.jsx:145
+#: views/src/common/pages/ConnectPage.jsx:118
 msgid "Paste the MCP URL"
 msgstr "粘贴 MCP URL"
 
-#: views/src/common/pages/ConnectPage.jsx:146
+#: views/src/common/pages/ConnectPage.jsx:119
 msgid "Point the connector at the <strong>miniOrange Gateway</strong>, then tell it which site to connect. If you used the ChatGPT, Claude or Cursor app above, the gateway URL is already filled in, so you only need to enter your site URL."
 msgstr "将连接器指向 <strong>miniOrange Gateway</strong>，然后告诉它要连接哪个站点。如果您使用了上方的 ChatGPT、Claude 或 Cursor 应用，网关 URL 已自动填好，您只需输入站点 URL。"
 
-#: views/src/common/pages/ConnectPage.jsx:156
+#: views/src/common/pages/ConnectPage.jsx:129
 msgid "Sign in and approve"
 msgstr "登录并授权"
 
-#: views/src/common/pages/ConnectPage.jsx:157
+#: views/src/common/pages/ConnectPage.jsx:130
 msgid "Sign in with your own WordPress account and click <strong>Allow access</strong> on the approval screen. It shows your role and exactly which abilities your AI will get."
 msgstr "使用您自己的 WordPress 账号登录，并在授权页面上点击<strong>允许访问</strong>。该页面会显示您的角色，以及您的 AI 将获得的确切能力。"
 
-#: views/src/common/pages/ConnectPage.jsx:164
+#: views/src/common/pages/ConnectPage.jsx:137
 msgid "Use the abilities"
 msgstr "使用能力"
 
-#: views/src/common/pages/ConnectPage.jsx:165
+#: views/src/common/pages/ConnectPage.jsx:138
 msgid "The abilities granted to your role now appear as tools in the AI client. That's it."
 msgstr "授予您角色的能力现在会作为工具出现在 AI 客户端中。这样就完成了。"
 
-#: views/src/common/pages/ConnectPage.jsx:171
+#: views/src/common/pages/ConnectPage.jsx:144
 msgid "Need more detail?"
 msgstr "需要更多详情？"
 
-#: views/src/common/pages/ConnectPage.jsx:172
+#: views/src/common/pages/ConnectPage.jsx:145
 msgid "Screenshots and per-client walkthroughs are in the full setup guide."
 msgstr "完整设置指南中提供了截图和各客户端的详细演示。"
 
-#: views/src/common/pages/ConnectPage.jsx:175
+#: views/src/common/pages/ConnectPage.jsx:148
 msgid "Open setup guide"
 msgstr "打开设置指南"
 
@@ -1566,7 +1568,7 @@ msgstr "平均延迟"
 
 #. translators: %s: latency in milliseconds.
 #: views/src/common/pages/DashboardPage.jsx:93
-#: views/src/common/pages/NHIDetailPage.jsx:456
+#: views/src/common/pages/NHIDetailPage.jsx:457
 #, js-format
 msgid "%sms"
 msgstr "%s 毫秒"
@@ -1585,17 +1587,17 @@ msgstr "尚无智能体。请在 AI 智能体中创建一个，以允许 AI 客�
 
 #: views/src/common/pages/ConnectionsPage.jsx:182
 #: views/src/common/pages/DashboardPage.jsx:123
-#: views/src/common/pages/NHIDetailPage.jsx:274
+#: views/src/common/pages/NHIDetailPage.jsx:275
 msgid "Roles"
 msgstr "角色"
 
 #: views/src/common/pages/DashboardPage.jsx:125
-#: views/src/common/pages/NHIDetailPage.jsx:393
+#: views/src/common/pages/NHIDetailPage.jsx:394
 msgid "Created"
 msgstr "创建时间"
 
 #: views/src/common/pages/DashboardPage.jsx:144
-#: views/src/common/pages/NHIDetailPage.jsx:394
+#: views/src/common/pages/NHIDetailPage.jsx:395
 msgid "None"
 msgstr "无"
 
@@ -1612,7 +1614,7 @@ msgid "View all"
 msgstr "查看全部"
 
 #: views/src/common/pages/DashboardPage.jsx:181
-#: views/src/common/pages/NHIDetailPage.jsx:435
+#: views/src/common/pages/NHIDetailPage.jsx:436
 msgid "No executions yet."
 msgstr "尚无执行记录。"
 
@@ -1723,258 +1725,258 @@ msgid "REST API"
 msgstr "REST API"
 
 #: views/src/common/pages/NHIDetailPage.jsx:33
-#: views/src/common/pages/NHIDetailPage.jsx:268
+#: views/src/common/pages/NHIDetailPage.jsx:269
 msgid "People connected"
 msgstr "已连接的人员"
 
 #: views/src/common/pages/NHIDetailPage.jsx:35
-#: includes/common/hooks/class-hooks.php:383
-#: includes/common/hooks/class-hooks.php:401
-#: includes/common/views/admin/class-admin-app.php:214
+#: includes/common/hooks/class-hooks.php:395
+#: includes/common/hooks/class-hooks.php:413
+#: includes/common/views/admin/class-admin-app.php:215
 msgid "Settings"
 msgstr "设置"
 
-#: views/src/common/pages/NHIDetailPage.jsx:135
+#: views/src/common/pages/NHIDetailPage.jsx:136
 msgid "Agent not found"
 msgstr "未找到智能体"
 
-#: views/src/common/pages/NHIDetailPage.jsx:135
+#: views/src/common/pages/NHIDetailPage.jsx:136
 msgid "This agent no longer exists."
 msgstr "此智能体已不存在。"
 
-#: views/src/common/pages/NHIDetailPage.jsx:135
+#: views/src/common/pages/NHIDetailPage.jsx:136
 msgid "Back to registry"
 msgstr "返回注册表"
 
-#: views/src/common/pages/NHIDetailPage.jsx:141
+#: views/src/common/pages/NHIDetailPage.jsx:142
 msgid "Changes saved."
 msgstr "更改已保存。"
 
-#: views/src/common/pages/NHIDetailPage.jsx:141
+#: views/src/common/pages/NHIDetailPage.jsx:142
 msgid "Failed to save."
 msgstr "保存失败。"
 
-#: views/src/common/pages/NHIDetailPage.jsx:147
+#: views/src/common/pages/NHIDetailPage.jsx:148
 msgid "Access policy saved."
 msgstr "访问策略已保存。"
 
-#: views/src/common/pages/NHIDetailPage.jsx:150
-#: views/src/common/pages/NHIDetailPage.jsx:156
+#: views/src/common/pages/NHIDetailPage.jsx:151
+#: views/src/common/pages/NHIDetailPage.jsx:157
 msgid "Failed to save policy."
 msgstr "保存策略失败。"
 
-#: views/src/common/pages/NHIDetailPage.jsx:156
+#: views/src/common/pages/NHIDetailPage.jsx:157
 msgid "REST route policy saved."
 msgstr "REST 路由策略已保存。"
 
-#: views/src/common/pages/NHIDetailPage.jsx:160
+#: views/src/common/pages/NHIDetailPage.jsx:161
 #: views/src/common/pages/NHIRegistryPage.jsx:52
 msgid "Agent enabled."
 msgstr "智能体已启用。"
 
-#: views/src/common/pages/NHIDetailPage.jsx:160
+#: views/src/common/pages/NHIDetailPage.jsx:161
 #: views/src/common/pages/NHIRegistryPage.jsx:52
 msgid "Agent disabled."
 msgstr "智能体已禁用。"
 
-#: views/src/common/pages/NHIDetailPage.jsx:160
+#: views/src/common/pages/NHIDetailPage.jsx:161
 #: views/src/common/pages/NHIRegistryPage.jsx:53
 msgid "Failed to update status."
 msgstr "更新状态失败。"
 
-#: views/src/common/pages/NHIDetailPage.jsx:164
+#: views/src/common/pages/NHIDetailPage.jsx:165
 msgid "NHI deleted."
 msgstr "NHI 已删除。"
 
-#: views/src/common/pages/NHIDetailPage.jsx:165
+#: views/src/common/pages/NHIDetailPage.jsx:166
 #: includes/common/controllers/nhi/class-nhi-controller.php:179
 msgid "Failed to delete NHI."
 msgstr "删除 NHI 失败。"
 
-#: views/src/common/pages/NHIDetailPage.jsx:203
+#: views/src/common/pages/NHIDetailPage.jsx:204
 msgid "For each role, choose the abilities it may use through this NHI."
 msgstr "为每个角色选择它可以通过此 NHI 使用的能力。"
 
-#: views/src/common/pages/NHIDetailPage.jsx:205
+#: views/src/common/pages/NHIDetailPage.jsx:206
 msgid "Assign at least one ability to a role before saving"
 msgstr "保存前请至少为一个角色分配一项能力"
 
-#: views/src/common/pages/NHIDetailPage.jsx:206
-#: views/src/common/pages/NHIDetailPage.jsx:221
+#: views/src/common/pages/NHIDetailPage.jsx:207
+#: views/src/common/pages/NHIDetailPage.jsx:222
 msgid "Save policy"
 msgstr "保存策略"
 
-#: views/src/common/pages/NHIDetailPage.jsx:217
+#: views/src/common/pages/NHIDetailPage.jsx:218
 msgid "REST route policy"
 msgstr "REST 路由策略"
 
-#: views/src/common/pages/NHIDetailPage.jsx:218
+#: views/src/common/pages/NHIDetailPage.jsx:219
 msgid "For each role, choose the REST routes and methods it may call through this NHI."
 msgstr "为每个角色选择它可以通过此 NHI 调用的 REST 路由和方法。"
 
-#: views/src/common/pages/NHIDetailPage.jsx:218
+#: views/src/common/pages/NHIDetailPage.jsx:219
 msgid "New agents start with read access to the core WordPress routes (GET /wp/v2/*), except users, settings, plugins and themes; untick a route to remove it."
 msgstr "新的 AI 智能体默认拥有 WordPress 核心路由 (GET /wp/v2/*) 的读取权限（用户、设置、插件和主题除外）；取消勾选某条路由即可移除。"
 
-#: views/src/common/pages/NHIDetailPage.jsx:236
+#: views/src/common/pages/NHIDetailPage.jsx:237
 msgid "Granted to every role"
 msgstr "已授予所有角色"
 
-#: views/src/common/pages/NHIDetailPage.jsx:244
+#: views/src/common/pages/NHIDetailPage.jsx:245
 msgid "These apply to every role and cannot be set per role."
 msgstr "这些授权适用于所有角色，无法按角色单独设置。"
 
-#: views/src/common/pages/NHIDetailPage.jsx:244
+#: views/src/common/pages/NHIDetailPage.jsx:245
 msgid "Removing them takes effect when you save the policy."
 msgstr "移除后需保存策略才会生效。"
 
 #. translators: <strong> tags wrap ability names; use the same translation as the tools themselves.
-#: views/src/common/pages/NHIDetailPage.jsx:228
+#: views/src/common/pages/NHIDetailPage.jsx:229
 msgid "Granting a route is only half of it — this NHI must also be granted <strong>Read REST Route</strong> for GET, and <strong>Call REST Route</strong> for writes, on the Access tab before it can use them."
 msgstr "授予路由只完成了一半——此 NHI 还必须在“访问”标签页中获得授权：GET 需要<strong>读取 REST 路由</strong>，写入需要<strong>调用 REST 路由</strong>，之后才能使用这些路由。"
 
-#: views/src/common/pages/NHIDetailPage.jsx:269
+#: views/src/common/pages/NHIDetailPage.jsx:270
 msgid "Everyone who connected their own AI with their own WordPress login. Each person’s AI only gets the abilities this agent allows for their role."
 msgstr "所有使用自己的 WordPress 账号连接自己的 AI 的人。每个人的 AI 只会获得此智能体为其角色允许的能力。"
 
-#: views/src/common/pages/NHIDetailPage.jsx:272
+#: views/src/common/pages/NHIDetailPage.jsx:273
 msgid "No one has connected yet"
 msgstr "尚无人连接"
 
-#: views/src/common/pages/NHIDetailPage.jsx:272
+#: views/src/common/pages/NHIDetailPage.jsx:273
 msgid "When someone whose role this agent covers connects their own AI, they appear here. Send your team the connection steps to get started."
 msgstr "当此智能体所涵盖角色的用户连接自己的 AI 后，他们会显示在这里。请将连接步骤发送给您的团队以开始使用。"
 
-#: views/src/common/pages/NHIDetailPage.jsx:274
+#: views/src/common/pages/NHIDetailPage.jsx:275
 msgid "Connected via"
 msgstr "连接方式"
 
-#: views/src/common/pages/NHIDetailPage.jsx:298
+#: views/src/common/pages/NHIDetailPage.jsx:299
 msgid "Execution log"
 msgstr "执行日志"
 
-#: views/src/common/pages/NHIDetailPage.jsx:299
+#: views/src/common/pages/NHIDetailPage.jsx:300
 msgid "Most recent ability calls for this agent"
 msgstr "此智能体最近的能力调用"
 
-#: views/src/common/pages/NHIDetailPage.jsx:309
+#: views/src/common/pages/NHIDetailPage.jsx:310
 msgid "Identity"
 msgstr "身份"
 
-#: views/src/common/pages/NHIDetailPage.jsx:315
+#: views/src/common/pages/NHIDetailPage.jsx:316
 msgid "Save changes"
 msgstr "保存更改"
 
-#: views/src/common/pages/NHIDetailPage.jsx:320
+#: views/src/common/pages/NHIDetailPage.jsx:321
 msgid "Danger zone"
 msgstr "危险区域"
 
-#: views/src/common/pages/NHIDetailPage.jsx:323
+#: views/src/common/pages/NHIDetailPage.jsx:324
 msgid "Enable agent"
 msgstr "启用智能体"
 
-#: views/src/common/pages/NHIDetailPage.jsx:324
+#: views/src/common/pages/NHIDetailPage.jsx:325
 msgid "A disabled NHI grants nothing until re-enabled."
 msgstr "已禁用的 NHI 在重新启用之前不授予任何权限。"
 
-#: views/src/common/pages/NHIDetailPage.jsx:326
-#: views/src/common/pages/NHIDetailPage.jsx:392
+#: views/src/common/pages/NHIDetailPage.jsx:327
+#: views/src/common/pages/NHIDetailPage.jsx:393
 #: views/src/common/pages/NHIRegistryPage.jsx:181
 #: views/src/common/pages/NHIRegistryPage.jsx:195
 msgid "Enabled"
 msgstr "已启用"
 
-#: views/src/common/pages/NHIDetailPage.jsx:326
-#: views/src/common/pages/NHIDetailPage.jsx:392
+#: views/src/common/pages/NHIDetailPage.jsx:327
+#: views/src/common/pages/NHIDetailPage.jsx:393
 #: views/src/common/pages/NHIRegistryPage.jsx:182
 msgid "Disabled"
 msgstr "已禁用"
 
-#: views/src/common/pages/NHIDetailPage.jsx:330
-#: views/src/common/pages/NHIDetailPage.jsx:333
-#: views/src/common/pages/NHIDetailPage.jsx:340
-#: views/src/common/pages/NHIDetailPage.jsx:342
+#: views/src/common/pages/NHIDetailPage.jsx:331
+#: views/src/common/pages/NHIDetailPage.jsx:334
+#: views/src/common/pages/NHIDetailPage.jsx:341
+#: views/src/common/pages/NHIDetailPage.jsx:343
 msgid "Delete agent"
 msgstr "删除智能体"
 
-#: views/src/common/pages/NHIDetailPage.jsx:331
+#: views/src/common/pages/NHIDetailPage.jsx:332
 msgid "Permanently removes this NHI and its grants."
 msgstr "永久移除此 NHI 及其授权。"
 
-#: views/src/common/pages/NHIDetailPage.jsx:356
+#: views/src/common/pages/NHIDetailPage.jsx:357
 msgid "Create (POST)"
 msgstr "创建（POST）"
 
-#: views/src/common/pages/NHIDetailPage.jsx:357
+#: views/src/common/pages/NHIDetailPage.jsx:358
 msgid "Update (PUT/PATCH)"
 msgstr "更新（PUT/PATCH）"
 
-#: views/src/common/pages/NHIDetailPage.jsx:358
+#: views/src/common/pages/NHIDetailPage.jsx:359
 msgid "Delete (DELETE)"
 msgstr "删除（DELETE）"
 
-#: views/src/common/pages/NHIDetailPage.jsx:366
+#: views/src/common/pages/NHIDetailPage.jsx:367
 msgid "Setting updated."
 msgstr "设置已更新。"
 
-#: views/src/common/pages/NHIDetailPage.jsx:366
+#: views/src/common/pages/NHIDetailPage.jsx:367
 msgid "Failed to update setting."
 msgstr "设置更新失败。"
 
-#: views/src/common/pages/NHIDetailPage.jsx:370
+#: views/src/common/pages/NHIDetailPage.jsx:371
 msgid "REST bridge write switches"
 msgstr "REST 桥接写入开关"
 
-#: views/src/common/pages/NHIDetailPage.jsx:372
+#: views/src/common/pages/NHIDetailPage.jsx:373
 msgid "Site-wide, across every NHI — an emergency override on top of the route grants below, not a replacement for them."
 msgstr "站点范围，对所有 NHI 生效——这是凌驾于下方路由授权之上的紧急覆盖开关，而不是对它们的替代。"
 
-#: views/src/common/pages/NHIDetailPage.jsx:375
+#: views/src/common/pages/NHIDetailPage.jsx:376
 msgid "They also apply to abilities that save through the site's REST API, such as theme draft publish and backup restore."
 msgstr "它们同样适用于通过站点 REST API 保存的能力，例如发布主题草稿和恢复备份。"
 
-#: views/src/common/pages/NHIDetailPage.jsx:390
+#: views/src/common/pages/NHIDetailPage.jsx:391
 msgid "Configuration"
 msgstr "配置"
 
 #: views/src/common/components/ActivityLog.jsx:60
-#: views/src/common/pages/NHIDetailPage.jsx:392
+#: views/src/common/pages/NHIDetailPage.jsx:393
 #: views/src/common/pages/NHIRegistryPage.jsx:179
 msgid "Status"
 msgstr "状态"
 
-#: views/src/common/pages/NHIDetailPage.jsx:394
+#: views/src/common/pages/NHIDetailPage.jsx:395
 msgid "Roles granted"
 msgstr "已授权的角色"
 
-#: views/src/common/pages/NHIDetailPage.jsx:401
+#: views/src/common/pages/NHIDetailPage.jsx:402
 msgid "Access policy"
 msgstr "访问策略"
 
-#: views/src/common/pages/NHIDetailPage.jsx:402
+#: views/src/common/pages/NHIDetailPage.jsx:403
 msgid "Abilities granted to each role through this NHI"
 msgstr "通过此 NHI 授予各角色的能力"
 
-#: views/src/common/pages/NHIDetailPage.jsx:404
+#: views/src/common/pages/NHIDetailPage.jsx:405
 msgid "Edit"
 msgstr "编辑"
 
-#: views/src/common/pages/NHIDetailPage.jsx:407
+#: views/src/common/pages/NHIDetailPage.jsx:408
 msgid "No abilities granted yet. Open <em>Access</em> to assign abilities per role."
 msgstr "尚未授予任何能力。打开<em>访问</em>，按角色分配能力。"
 
-#: views/src/common/pages/NHIDetailPage.jsx:422
+#: views/src/common/pages/NHIDetailPage.jsx:423
 msgid "Latest activity"
 msgstr "最近活动"
 
 #. translators: %s: number of executions shown.
-#: views/src/common/pages/NHIDetailPage.jsx:425
+#: views/src/common/pages/NHIDetailPage.jsx:426
 #, js-format
 msgid "Last %s execution"
 msgid_plural "Last %s executions"
 msgstr[0] "最近 %s 次执行"
 
-#: views/src/common/pages/NHIDetailPage.jsx:428
+#: views/src/common/pages/NHIDetailPage.jsx:429
 msgid "All"
 msgstr "全部"
 
@@ -2101,37 +2103,37 @@ msgid "just now"
 msgstr "刚刚"
 
 #. translators: %s: site URL.
-#: views/src/common/utils/teamShare.js:26
+#: views/src/common/utils/teamShare.js:48
 #, js-format
 msgid "Connect your own AI assistant to our WordPress site (%s)"
 msgstr "将您自己的 AI 助手连接到我们的 WordPress 站点（%s）"
 
-#: views/src/common/utils/teamShare.js:28
+#: views/src/common/utils/teamShare.js:50
 msgid "You can use ChatGPT, Claude, Cursor or any AI app that supports MCP. Your AI signs in as you, so it can only use the abilities allowed for your WordPress role, and everything it does is logged under your name."
 msgstr "您可以使用 ChatGPT、Claude、Cursor 或任何支持 MCP 的 AI 应用。您的 AI 以您的身份登录，因此只能使用您的 WordPress 角色被允许的能力，它所做的一切都会记录在您的名下。"
 
-#: views/src/common/utils/teamShare.js:30
+#: views/src/common/utils/teamShare.js:33
 msgid "Add the connector in your AI app:"
 msgstr "在您的 AI 应用中添加连接器："
 
 #. translators: %s: MCP server URL.
-#: views/src/common/utils/teamShare.js:36
+#: views/src/common/utils/teamShare.js:39
 #, js-format
 msgid "Any other MCP app: add a remote MCP server at %s"
 msgstr "任何其他 MCP 应用：在 %s 添加远程 MCP 服务器"
 
 #. translators: %s: site URL.
-#: views/src/common/utils/teamShare.js:39
+#: views/src/common/utils/teamShare.js:42
 #, js-format
 msgid "When it asks for your site, enter: %s"
 msgstr "当它询问您的站点时，请输入：%s"
 
-#: views/src/common/utils/teamShare.js:40
+#: views/src/common/utils/teamShare.js:43
 msgid "Sign in with your own WordPress account and click \"Allow access\"."
 msgstr "使用您自己的 WordPress 账号登录，然后点击“允许访问”。"
 
 #. translators: %s: URL of the member's access page.
-#: views/src/common/utils/teamShare.js:44
+#: views/src/common/utils/teamShare.js:56
 #, js-format
 msgid "To see which abilities your role can use, open: %s"
 msgstr "要查看您的角色可以使用哪些能力，请打开：%s"
@@ -2140,9 +2142,13 @@ msgstr "要查看您的角色可以使用哪些能力，请打开：%s"
 msgid "Try again"
 msgstr "重试"
 
-#: views/src/common/pages/NHIDetailPage.jsx:238
+#: views/src/common/pages/NHIDetailPage.jsx:239
 msgid "Remove"
 msgstr "移除"
+
+#: views/src/api/client.js:19
+msgid "Something went wrong. Please try again."
+msgstr "出了点问题，请重试。"
 
 #: views/src/plans/standard/components/UpgradeRow.jsx:19
 msgid "Premium"
@@ -2194,20 +2200,20 @@ msgstr "无法发送您的消息，请稍后重试。"
 msgid "You do not have permission to do this."
 msgstr "您没有执行此操作的权限。"
 
-#: includes/common/controllers/mcp/class-rest-controller.php:366
+#: includes/common/controllers/mcp/class-rest-controller.php:378
 msgid "Parse error."
 msgstr "解析错误。"
 
-#: includes/common/controllers/mcp/class-rest-controller.php:392
+#: includes/common/controllers/mcp/class-rest-controller.php:404
 msgid "Batch requests are not supported."
 msgstr "不支持批量请求。"
 
-#: includes/common/controllers/mcp/class-rest-controller.php:406
+#: includes/common/controllers/mcp/class-rest-controller.php:418
 msgid "This token is only valid for the connection test."
 msgstr "此令牌仅在连接测试中有效。"
 
-#: includes/common/controllers/mcp/class-rest-controller.php:545
-#: includes/common/controllers/mcp/class-rest-controller.php:596
+#: includes/common/controllers/mcp/class-rest-controller.php:557
+#: includes/common/controllers/mcp/class-rest-controller.php:608
 msgid "A valid OAuth bearer token is required."
 msgstr "需要有效的 OAuth Bearer 令牌。"
 
@@ -2241,21 +2247,21 @@ msgstr "一项或多项能力已分配给其他 NHI。"
 msgid "Failed to update settings."
 msgstr "更新设置失败。"
 
-#: includes/common/hooks/class-hooks.php:442
-#: includes/common/hooks/class-hooks.php:443
-#: includes/common/hooks/class-hooks.php:477
-#: includes/common/hooks/class-hooks.php:478
-#: includes/common/views/admin/class-admin-app.php:207
+#: includes/common/hooks/class-hooks.php:454
+#: includes/common/hooks/class-hooks.php:455
+#: includes/common/hooks/class-hooks.php:489
+#: includes/common/hooks/class-hooks.php:490
+#: includes/common/views/admin/class-admin-app.php:208
 #: includes/common/views/oauth/class-consent-view.php:148
 msgid "Secure MCP Server"
 msgstr "Secure MCP Server"
 
-#: includes/common/hooks/class-hooks.php:451
-#: includes/common/hooks/class-hooks.php:452
+#: includes/common/hooks/class-hooks.php:463
+#: includes/common/hooks/class-hooks.php:464
 msgid "My AI Access"
 msgstr "我的 AI 访问"
 
-#: includes/common/migration/class-migration.php:302
+#: includes/common/migration/class-migration.php:304
 msgid "Migrated client"
 msgstr "已迁移的客户端"
 
@@ -3519,6 +3525,8 @@ msgstr "缺少 code 或 code_verifier。"
 
 #: includes/common/services/oauth/class-oauth-server.php:404
 #: includes/common/services/oauth/class-oauth-server.php:410
+#: includes/common/services/oauth/class-oauth-server.php:419
+#: includes/common/services/oauth/class-oauth-server.php:454
 msgid "Invalid authorization code."
 msgstr "无效的 authorization code。"
 
@@ -3526,70 +3534,72 @@ msgstr "无效的 authorization code。"
 msgid "The authorization code has expired."
 msgstr "authorization code 已过期。"
 
-#: includes/common/services/oauth/class-oauth-server.php:418
-#: includes/common/services/oauth/class-oauth-server.php:482
+#: includes/common/services/oauth/class-oauth-server.php:423
+#: includes/common/services/oauth/class-oauth-server.php:499
 msgid "Client mismatch."
 msgstr "客户端不匹配。"
 
-#: includes/common/services/oauth/class-oauth-server.php:422
+#: includes/common/services/oauth/class-oauth-server.php:427
 msgid "Redirect URI mismatch."
 msgstr "重定向 URI 不匹配。"
 
-#: includes/common/services/oauth/class-oauth-server.php:431
+#: includes/common/services/oauth/class-oauth-server.php:436
 msgid "PKCE verification failed."
 msgstr "PKCE 验证失败。"
 
-#: includes/common/services/oauth/class-oauth-server.php:459
+#: includes/common/services/oauth/class-oauth-server.php:476
 msgid "Missing refresh_token."
 msgstr "缺少 refresh_token。"
 
-#: includes/common/services/oauth/class-oauth-server.php:469
-#: includes/common/services/oauth/class-oauth-server.php:476
-#: includes/common/services/oauth/class-oauth-server.php:512
+#: includes/common/services/oauth/class-oauth-server.php:486
+#: includes/common/services/oauth/class-oauth-server.php:493
+#: includes/common/services/oauth/class-oauth-server.php:506
+#: includes/common/services/oauth/class-oauth-server.php:536
+#: includes/common/services/oauth/class-oauth-server.php:585
 msgid "Invalid refresh token."
 msgstr "无效的刷新令牌。"
 
-#: includes/common/services/oauth/class-oauth-server.php:477
+#: includes/common/services/oauth/class-oauth-server.php:494
 msgid "The refresh token has expired."
 msgstr "刷新令牌已过期。"
 
-#: includes/common/services/oauth/class-oauth-server.php:509
-#: includes/common/services/oauth/class-oauth-server.php:630
+#: includes/common/services/oauth/class-oauth-server.php:533
+#: includes/common/services/oauth/class-oauth-server.php:692
 msgid "The refresh could not be completed. Try again shortly."
 msgstr "无法完成刷新。请稍后重试。"
 
-#: includes/common/services/oauth/class-oauth-server.php:635
-#: includes/common/services/oauth/class-oauth-server.php:696
+#: includes/common/services/oauth/class-oauth-server.php:697
+#: includes/common/services/oauth/class-oauth-server.php:758
 msgid "Another refresh of this token is in progress. Try again shortly."
 msgstr "此令牌正在进行另一次刷新。请稍后重试。"
 
-#: includes/common/services/oauth/class-oauth-server.php:756
+#: includes/common/services/oauth/class-oauth-server.php:818
 msgid "The tokens could not be issued. Try again shortly."
 msgstr "无法签发令牌。请稍后重试。"
 
-#: includes/common/services/oauth/class-oauth-server.php:800
+#: includes/common/services/oauth/class-oauth-server.php:862
 msgid "Missing client_id."
 msgstr "缺少 client_id。"
 
-#: includes/common/services/oauth/class-oauth-server.php:806
+#: includes/common/services/oauth/class-oauth-server.php:868
 msgid "Unknown client."
 msgstr "未知的客户端。"
 
-#: includes/common/services/oauth/class-oauth-server.php:835
+#: includes/common/services/oauth/class-oauth-server.php:897
 msgid "Client authentication failed."
 msgstr "客户端身份验证失败。"
 
-#: includes/common/services/oauth/class-oauth-server.php:884
+#: includes/common/services/oauth/class-oauth-server.php:946
 msgid "This site no longer accepts direct AI connections."
 msgstr "本站不再接受 AI 直接连接。"
 
 #. translators: %s: the miniOrange MCP Gateway's MCP server URL.
-#: includes/common/services/oauth/class-oauth-server.php:886
+#: includes/common/services/oauth/class-oauth-server.php:948
 #, php-format
 msgid "Connect your AI app through the miniOrange MCP Gateway, using this MCP server URL: %s"
 msgstr "请通过 miniOrange MCP Gateway 连接您的 AI 应用，使用此 MCP 服务器 URL：%s"
 
-#: includes/common/services/oauth/class-oauth-server.php:962
+#: includes/common/services/oauth/class-oauth-server.php:1024
 msgid "Authorization error"
 msgstr "授权错误"
 
@@ -3770,24 +3780,24 @@ msgstr "已安装插件的列表，会暴露站点的攻击面。"
 msgid "The list of installed themes."
 msgstr "已安装主题的列表。"
 
-#: includes/common/views/admin/class-admin-app.php:177
-#: includes/common/views/admin/class-admin-app.php:194
+#: includes/common/views/admin/class-admin-app.php:178
+#: includes/common/views/admin/class-admin-app.php:195
 msgid "You do not have permission to access this page."
 msgstr "您无权访问此页面。"
 
-#: includes/common/views/admin/class-admin-app.php:208
+#: includes/common/views/admin/class-admin-app.php:209
 msgid "Agents, connections, and abilities are kept on each site. Choose a site to open its settings."
 msgstr "智能体、连接和能力保存在各个站点上。请选择一个站点以打开其设置。"
 
-#: includes/common/views/admin/class-admin-app.php:213
+#: includes/common/views/admin/class-admin-app.php:214
 msgid "Address"
 msgstr "地址"
 
-#: includes/common/views/admin/class-admin-app.php:220
+#: includes/common/views/admin/class-admin-app.php:221
 msgid "No sites were found on this network."
 msgstr "在此网络中未找到站点。"
 
-#: includes/common/views/admin/class-admin-app.php:233
+#: includes/common/views/admin/class-admin-app.php:234
 msgid "Open settings"
 msgstr "打开设置"
 
@@ -3835,6 +3845,9 @@ msgstr "Kadence Blocks"
 msgid "Kadence Theme"
 msgstr "Kadence Theme"
 
+#: includes/common/views/admin/class-account-change-notice.php:107
+#: includes/common/views/admin/class-account-change-notice.php:166
+#: includes/common/views/admin/class-account-change-notice.php:232
 #: includes/common/views/admin/class-member-dashboard-widget.php:55
 msgid "miniOrange Secure MCP Server"
 msgstr "miniOrange Secure MCP Server"
@@ -4075,64 +4088,64 @@ msgstr "正在停用插件…"
 msgid "You’ve had Secure MCP Server for about <strong>%s</strong>."
 msgstr "您已使用 Secure MCP Server 约 <strong>%s</strong>。"
 
-#: views/src/common/components/HelpfulLinksPanel.jsx:7
+#: views/src/common/components/HelpfulLinksPanel.jsx:10
 msgid "Request a demo"
 msgstr "预约演示"
 
-#: views/src/common/components/HelpfulLinksPanel.jsx:7
+#: views/src/common/components/HelpfulLinksPanel.jsx:10
 msgid "See it in action with our team."
 msgstr "与我们的团队一起看看实际效果。"
 
-#: views/src/common/components/HelpfulLinksPanel.jsx:8
+#: views/src/common/components/HelpfulLinksPanel.jsx:11
 msgid "Setup guides"
 msgstr "设置指南"
 
-#: views/src/common/components/HelpfulLinksPanel.jsx:8
+#: views/src/common/components/HelpfulLinksPanel.jsx:11
 msgid "Connect your AI step by step."
 msgstr "逐步连接您的 AI。"
 
-#: views/src/common/components/HelpfulLinksPanel.jsx:9
+#: views/src/common/components/HelpfulLinksPanel.jsx:12
 msgid "Supported abilities"
 msgstr "支持的能力"
 
-#: views/src/common/components/HelpfulLinksPanel.jsx:9
+#: views/src/common/components/HelpfulLinksPanel.jsx:12
 msgid "See what your AI can do on WordPress."
 msgstr "了解您的 AI 能在 WordPress 上做什么。"
 
-#: views/src/common/components/HelpfulLinksPanel.jsx:10
+#: views/src/common/components/HelpfulLinksPanel.jsx:13
 msgid "Documentation"
 msgstr "文档"
 
-#: views/src/common/components/HelpfulLinksPanel.jsx:10
+#: views/src/common/components/HelpfulLinksPanel.jsx:13
 msgid "Learn how the plugin works."
 msgstr "了解插件的工作原理。"
 
-#: views/src/common/components/HelpfulLinksPanel.jsx:11
+#: views/src/common/components/HelpfulLinksPanel.jsx:14
 msgid "Support"
 msgstr "支持"
 
-#: views/src/common/components/HelpfulLinksPanel.jsx:11
+#: views/src/common/components/HelpfulLinksPanel.jsx:14
 msgid "Get help from our team."
 msgstr "获取我们团队的帮助。"
 
-#: views/src/common/components/RoleAbilityMatrix.jsx:442
+#: views/src/common/components/RoleAbilityMatrix.jsx:448
 msgid "Destructive — grant with care"
 msgstr "破坏性——请谨慎授予"
 
-#: views/src/common/components/RoleAbilityMatrix.jsx:469
-#: views/src/common/components/RoleAbilityMatrix.jsx:470
+#: views/src/common/components/RoleAbilityMatrix.jsx:475
+#: views/src/common/components/RoleAbilityMatrix.jsx:476
 msgid "Destructive: can delete or remove data. Grant with care."
 msgstr "破坏性：可删除或移除数据。请谨慎授予。"
 
-#: views/src/common/components/SetupGuideDrawer.jsx:86
+#: views/src/common/components/SetupGuideDrawer.jsx:88
 msgid "Find the plugin"
 msgstr "找到插件"
 
-#: views/src/common/components/SetupGuideDrawer.jsx:87
+#: views/src/common/components/SetupGuideDrawer.jsx:89
 msgid "In Codex, open <strong>Plugins</strong> and search for <strong>MCP Server for WordPress</strong>."
 msgstr "在 Codex 中打开<strong>Plugins</strong>，然后搜索<strong>MCP Server for WordPress</strong>。"
 
-#: views/src/common/components/SetupGuideDrawer.jsx:89
+#: views/src/common/components/SetupGuideDrawer.jsx:91
 msgid "Open the plugin in Codex and click Sign in."
 msgstr "在 Codex 中打开该插件，然后点击 Sign in。"
 
@@ -4178,12 +4191,12 @@ msgid "No data yet"
 msgstr "暂无数据"
 
 #. translators: %s: AI app name, such as ChatGPT.
-#: views/src/common/components/SetupGuideDrawer.jsx:235
+#: views/src/common/components/SetupGuideDrawer.jsx:247
 #, js-format
 msgid "Waiting for %s to connect…"
 msgstr "正在等待 %s 连接…"
 
-#: views/src/common/components/SetupGuideDrawer.jsx:232
+#: views/src/common/components/SetupGuideDrawer.jsx:244
 msgid "Waiting for your AI app to connect…"
 msgstr "正在等待您的 AI 应用连接…"
 
@@ -4215,7 +4228,7 @@ msgid_plural "Connections revoked for %s people."
 msgstr[0] "已撤销 %s 位用户的连接。"
 
 #: views/src/common/pages/ConnectionsPage.jsx:112
-#: includes/common/controllers/connections/class-connections-controller.php:101
+#: includes/common/controllers/connections/class-connections-controller.php:107
 msgid "Could not revoke the connections."
 msgstr "无法撤销连接。"
 
@@ -4325,7 +4338,7 @@ msgstr "其他人的连接保持不变。"
 msgid "Settings, AI Agents and the Activity Log are kept."
 msgstr "设置、AI 智能体和活动日志都会保留。"
 
-#: includes/common/controllers/connections/class-connections-controller.php:94
+#: includes/common/controllers/connections/class-connections-controller.php:100
 msgid "Choose who to revoke."
 msgstr "请选择要撤销的用户。"
 
@@ -4348,6 +4361,40 @@ msgid "+%s more"
 msgid_plural "+%s more"
 msgstr[0] "另外 %s 人"
 
-#: includes/common/controllers/connections/class-connections-controller.php:90
+#: includes/common/controllers/connections/class-connections-controller.php:96
 msgid "Choose either everyone or specific people, not both."
 msgstr "请选择所有人或特定用户，不能同时选择两者。"
+
+#. translators: %s: plugin name.
+#: includes/common/views/admin/class-account-change-notice.php:106
+#, php-format
+msgid "Changing the role also changes what this user's connected AI clients can do: they get the abilities the new role has in %s."
+msgstr "更改角色也会改变此用户已连接的 AI 客户端可以执行的操作：它们将获得新角色在 %s 中拥有的能力。"
+
+#. translators: %s: plugin name, shown in bold.
+#: includes/common/views/admin/class-account-change-notice.php:165
+#, php-format
+msgid "Also sign out my AI clients connected through %s"
+msgstr "同时注销我通过 %s 连接的 AI 客户端"
+
+#: includes/common/views/admin/class-account-change-notice.php:229
+msgid "Also sign out AI clients?"
+msgstr "同时注销 AI 客户端？"
+
+#. translators: %s: plugin name, shown in bold.
+#: includes/common/views/admin/class-account-change-notice.php:231
+#, php-format
+msgid "AI clients connected through %s for this user will need to be reconnected."
+msgstr "此用户通过 %s 连接的 AI 客户端需要重新连接。"
+
+#: includes/common/views/admin/class-account-change-notice.php:233
+msgid "Sign out AI clients"
+msgstr "注销 AI 客户端"
+
+#: includes/common/views/admin/class-account-change-notice.php:234
+msgid "Keep connected"
+msgstr "保持连接"
+
+#: includes/common/views/admin/class-account-change-notice.php:235
+msgid "Close and go back to the form"
+msgstr "关闭并返回表单"

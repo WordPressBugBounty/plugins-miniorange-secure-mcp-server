@@ -36,6 +36,10 @@ class Test_Token {
 
 	/**
 	 * Token lifetime, in seconds.
+	 *
+	 * {@see Tokens::issued_at()} takes this from `expires` to get a row's issue time, which sign-out
+	 * compares. Shortening it lets rows issued before a sign-out survive it until they
+	 * expire; lengthening it revokes rows issued just after one.
 	 */
 	const TTL = 120;
 

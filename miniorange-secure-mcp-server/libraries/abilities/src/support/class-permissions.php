@@ -48,6 +48,9 @@ class Permissions {
 			'source_domain',
 			'use_ssl',
 			'default_password_nag',
+			// Holds hashed Application Passwords: writing it plants a login on the
+			// account, and reading it hands the hashes to the AI.
+			'_application_passwords',
 		);
 	}
 
@@ -78,12 +81,44 @@ class Permissions {
 			return true;
 		}
 
+		// A table prefix needs no trailing underscore: with prefix "mysite" the roles
+		// live in "mysitecapabilities", which the pattern above misses.
+		foreach ( self::table_prefixes() as $prefix ) {
+			if ( $prefix . 'capabilities' === $key || $prefix . 'user_level' === $key ) {
+				return true;
+			}
+		}
+
 		// Session token stores under any table prefix.
 		if ( 1 === preg_match( '/session_tokens$/', $key ) ) {
 			return true;
 		}
 
 		return false;
+	}
+
+	/**
+	 * This site's table prefixes, lowercased: the network's base prefix and the current site's.
+	 *
+	 * Other sites of a network use "<base><id>_", which ends in an underscore.
+	 *
+	 * @return string[]
+	 */
+	private static function table_prefixes() {
+		global $wpdb;
+
+		if ( ! is_object( $wpdb ) ) {
+			return array();
+		}
+
+		$prefixes = array();
+		foreach ( array( $wpdb->base_prefix, $wpdb->prefix ) as $prefix ) {
+			if ( is_string( $prefix ) ) {
+				$prefixes[] = strtolower( $prefix );
+			}
+		}
+
+		return $prefixes;
 	}
 
 	/**

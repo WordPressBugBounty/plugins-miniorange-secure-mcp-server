@@ -7,6 +7,8 @@
 
 namespace MoSMCP\Common\Services\OAuth;
 
+use MoSMCP\Common\Services\Diagnostics\Test_Token;
+
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
@@ -22,11 +24,19 @@ class Tokens {
 
 	/**
 	 * Access-token lifetime, in seconds (1 hour).
+	 *
+	 * {@see issued_at()} takes this from `expires` to get a row's issue time, which sign-out
+	 * compares. Shortening it lets rows issued before a sign-out survive it until they
+	 * expire; lengthening it revokes rows issued just after one.
 	 */
 	const ACCESS_TTL = 3600;
 
 	/**
 	 * Refresh-token lifetime, in seconds (14 days).
+	 *
+	 * {@see issued_at()} takes this from `expires` to get a row's issue time, which sign-out
+	 * compares. Shortening it lets rows issued before a sign-out survive it until they
+	 * expire; lengthening it revokes rows issued just after one.
 	 */
 	const REFRESH_TTL = 1209600;
 
@@ -34,6 +44,10 @@ class Tokens {
 	 * Authorization-code lifetime, in seconds (5 minutes). Single-use and PKCE-bound;
 	 * a longer window tolerates slow browser round-trips without weakening security
 	 * (RFC 6749 permits up to 10 minutes).
+	 *
+	 * {@see code_issued_at()} takes this from `expires` to get a row's issue time, which sign-out
+	 * compares. Shortening it lets rows issued before a sign-out survive it until they
+	 * expire; lengthening it revokes rows issued just after one.
 	 */
 	const CODE_TTL = 300;
 
@@ -64,6 +78,10 @@ class Tokens {
 	 * client's retry: the broker only learns the reply was lost when that timeout fires, and never
 	 * retries a refresh itself. A window shorter than the timeout would close before the retry could
 	 * arrive. Longer than this only lengthens the time a leaked, already-spent token stays usable.
+	 *
+	 * {@see issued_at()} takes this from `expires` to get a row's issue time, which sign-out
+	 * compares. Shortening it lets rows issued before a sign-out survive it until they
+	 * expire; lengthening it revokes rows issued just after one.
 	 */
 	const REFRESH_GRACE_TTL = 30;
 
@@ -84,6 +102,39 @@ class Tokens {
 	 */
 	public static function hash( $secret ) {
 		return hash_hmac( 'sha256', $secret, self::get_salt() );
+	}
+
+	/**
+	 * When a stored token was issued, from its expiry and lifetime (rows keep no
+	 * issue time). A rotated marker counts from its rotation.
+	 *
+	 * @param array $row Token row.
+	 * @return int Unix time.
+	 */
+	public static function issued_at( array $row ) {
+		$expires = isset( $row['expires'] ) ? (int) $row['expires'] : 0;
+		$type    = isset( $row['type'] ) ? (string) $row['type'] : '';
+
+		if ( self::TYPE_REFRESH === $type ) {
+			return $expires - self::REFRESH_TTL;
+		}
+		if ( self::TYPE_ROTATED === $type ) {
+			return $expires - self::REFRESH_GRACE_TTL;
+		}
+		if ( isset( $row['scope'] ) && Test_Token::SCOPE === $row['scope'] ) {
+			return $expires - Test_Token::TTL;
+		}
+		return $expires - self::ACCESS_TTL;
+	}
+
+	/**
+	 * When a stored authorization code was issued.
+	 *
+	 * @param array $row Code row.
+	 * @return int Unix time.
+	 */
+	public static function code_issued_at( array $row ) {
+		return ( isset( $row['expires'] ) ? (int) $row['expires'] : 0 ) - self::CODE_TTL;
 	}
 
 	/**

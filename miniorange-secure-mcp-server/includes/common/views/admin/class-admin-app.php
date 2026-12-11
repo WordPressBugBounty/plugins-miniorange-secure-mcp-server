@@ -17,6 +17,7 @@ use MoSMCP\Common\Migration\Migration;
 use MoSMCP\Common\Plans\Plan_Registry;
 use MoSMCP\Common\Repositories\NHI_Store;
 use MoSMCP\Common\Repositories\Store;
+use MoSMCP\Common\Services\Abilities\Required_Caps;
 use MoSMCP\Common\Services\MCP\MCP_Server;
 use MoSMCP\Common\Utils\Utils;
 
@@ -313,6 +314,8 @@ class Admin_App {
 			// BCP 47 tag of the admin's own language, for Intl date and number formatting.
 			'locale'                 => str_replace( '_', '-', get_user_locale() ),
 			'mcpEndpoint'            => Utils::resource_url(),
+			// The gateway URL AI apps are given, which a plan may change.
+			'gatewayUrl'             => Store::gateway_mcp_url(),
 			'isLocalhost'            => Utils::is_localhost_site(),
 			'serviceEnabled'         => $service,
 			// Plans loaded on this request, in load order; the app runs only their screens.
@@ -423,6 +426,20 @@ class Admin_App {
 				$object_level = (bool) $ability->get_meta_item( 'object_level' );
 			}
 
+			// A capability no role stores (a meta capability such as edit_css) can't
+			// be compared with a role: use what WordPress maps it to, else look it
+			// up like a missing one, and keep it when nothing better is found.
+			$published = $required_cap;
+			$roles     = '' !== $published ? Required_Caps::roles_with( $published ) : null;
+			if ( '' !== $required_cap && ! Required_Caps::stored_by_a_role( $required_cap ) ) {
+				$required_cap = Required_Caps::primitive_for( $required_cap );
+			}
+			// No role stores it and it maps to nothing, yet WordPress lets some roles
+			// use it: a filter grants it (view_site_health_checks via install_plugins).
+			if ( '' === $required_cap && null !== $roles ) {
+				$required_cap = $published;
+			}
+
 			// An ability that publishes no required_cap would look grantable for
 			// every role. Packs that know the missing capability fill it in.
 			if ( '' === $required_cap ) {
@@ -431,8 +448,14 @@ class Admin_App {
 					$required_cap = $fallback;
 				}
 			}
+			// Keep the published one unless the ability's check showed it is open
+			// to every role or can't be pinned to one capability.
+			if ( '' === $required_cap && '' !== $published
+				&& ! in_array( Required_Caps::lookup( $ability->get_name() )['how'], array( 'open', 'unresolved' ), true ) ) {
+				$required_cap = $published;
+			}
 
-			$result[] = array(
+			$row = array(
 				'name'         => $ability->get_name(),
 				'label'        => $ability->get_label(),
 				'description'  => $ability->get_description(),
@@ -441,6 +464,19 @@ class Admin_App {
 				'object_level' => $object_level,
 				'destructive'  => MCP_Server::is_destructive( $ability ),
 			);
+
+			// Which roles WordPress lets use it, so a role that gets the capability
+			// from a filter rather than its stored list is not shown as lacking it.
+			if ( '' !== $required_cap ) {
+				if ( '' === $published ) {
+					$roles = Required_Caps::roles_with( $required_cap );
+				}
+				if ( null !== $roles ) {
+					$row['roles'] = $roles;
+				}
+			}
+
+			$result[] = $row;
 		}
 
 		return $result;

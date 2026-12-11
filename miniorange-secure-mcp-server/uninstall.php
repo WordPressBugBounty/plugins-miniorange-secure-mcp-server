@@ -19,9 +19,17 @@ use MoSMCP\Common\Migration\Migration;
 use MoSMCP\Common\Repositories\Audit_Store;
 use MoSMCP\Common\Repositories\Debug_Store;
 use MoSMCP\Common\Repositories\Store;
+use MoSMCP\Common\Services\OAuth\Account_Revocation;
 use MoSMCP\Common\Services\OAuth\Tokens;
 
 Migration::drop_tables();
+
+// User meta is shared by the network, while only this site's tables are dropped. On a
+// network the other sites' old tokens are refused only by these times, so they stay.
+if ( ! is_multisite() ) {
+	delete_metadata( 'user', 0, Account_Revocation::SIGNED_OUT_META, '', true );
+	delete_metadata( 'user', 0, Account_Revocation::site_meta_key(), '', true );
+}
 
 delete_option( 'mosmcp_settings' );
 delete_option( Migration::INSTALLED_AT_OPTION );

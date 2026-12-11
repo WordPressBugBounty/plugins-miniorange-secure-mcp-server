@@ -30,6 +30,7 @@ namespace MoSMCP\Abilities\Packs\Core\Support;
 
 use MoSMCP\Abilities\Support\Html_Policy;
 use WP_Error;
+use WP_Http;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -165,12 +166,12 @@ class Media_Uploader {
 			return new WP_Error( 'missing_url', __( 'Provide the URL of the file to add.', 'mosmcp-abilities' ) );
 		}
 
-		$safe = self::validate_fetch_url( $url );
-		if ( $safe instanceof WP_Error ) {
-			return $safe;
+		$pin_ip = self::validate_fetch_url( $url );
+		if ( $pin_ip instanceof WP_Error ) {
+			return $pin_ip;
 		}
 
-		$fetched = self::fetch_to_temp( $url );
+		$fetched = self::fetch_to_temp( $url, $pin_ip );
 		if ( $fetched instanceof WP_Error ) {
 			return $fetched;
 		}
@@ -306,7 +307,9 @@ class Media_Uploader {
 	 * Decides whether the server may fetch a URL.
 	 *
 	 * @param string $url Candidate URL.
-	 * @return true|WP_Error
+	 * @return string|WP_Error Comma-separated validated addresses to pin the connection to
+	 *                         (for the own host, its addresses; '' when the host does not
+	 *                         resolve), or an error.
 	 */
 	public static function validate_fetch_url( $url ) {
 		$parts = wp_parse_url( $url );
@@ -378,17 +381,25 @@ class Media_Uploader {
 			return self::internal_address_error( $host );
 		}
 
+		$ips = self::resolve( $host );
+
 		if ( $is_own ) {
-			return true;
+			return implode( ',', $ips );
 		}
 
-		foreach ( self::resolve( $host ) as $ip ) {
+		if ( empty( $ips ) ) {
+			return self::internal_address_error( $host );
+		}
+
+		foreach ( $ips as $ip ) {
 			if ( self::is_blocked_ip( $ip ) ) {
 				return self::internal_address_error( $host, $ip );
 			}
 		}
 
-		return true;
+		// Every resolved address is pinned, so an IPv6-only server still reaches an
+		// AAAA record and no address outside this validated set can be connected to.
+		return implode( ',', $ips );
 	}
 
 	/**
@@ -486,20 +497,36 @@ class Media_Uploader {
 		$ip = (string) $ip;
 
 		if ( filter_var( $ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4 ) ) {
-			$long = ip2long( $ip );
-			if ( false === $long ) {
-				return true;
-			}
-			foreach ( self::BLOCKED_V4 as $range ) {
-				$mask = -1 << ( 32 - $range[1] );
-				if ( ( $long & $mask ) === ( ip2long( $range[0] ) & $mask ) ) {
-					return true;
-				}
-			}
-			return false;
+			return self::is_blocked_ipv4( $ip );
 		}
 
 		if ( filter_var( $ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV6 ) ) {
+			// Packed bytes, so every spelling of an address compares the same.
+			$packed = inet_pton( $ip );
+			if ( false === $packed || 16 !== strlen( $packed ) ) {
+				return true;
+			}
+
+			if ( self::is_unsupported_transition( $packed ) ) {
+				return true;
+			}
+
+			// ff00::/8 multicast.
+			if ( "\xff" === $packed[0] ) {
+				return true;
+			}
+
+			/*
+			 * An IPv6 address that carries an IPv4 one (::ffff:127.0.0.1 and similar)
+			 * connects to that IPv4 address, but on some PHP versions the range flags
+			 * below treat it as public, so the IPv4 rules must also pass. Checking here
+			 * keeps the result the same on every PHP version.
+			 */
+			$embedded = self::embedded_ipv4( $packed );
+			if ( null !== $embedded && self::is_blocked_ipv4( $embedded ) ) {
+				return true;
+			}
+
 			/*
 			 * Anything not in the global unicast range is either loopback, link-local,
 			 * unique-local or otherwise not a public destination. FILTER_FLAG_NO_PRIV_RANGE
@@ -515,6 +542,61 @@ class Media_Uploader {
 
 		// Not a recognisable address at all.
 		return true;
+	}
+
+	/**
+	 * Whether an IPv4 address falls in one of the blocked ranges.
+	 *
+	 * @param string $ip IPv4 address.
+	 * @return bool
+	 */
+	private static function is_blocked_ipv4( $ip ) {
+		$long = ip2long( (string) $ip );
+		if ( false === $long ) {
+			return true;
+		}
+		foreach ( self::BLOCKED_V4 as $range ) {
+			$mask = -1 << ( 32 - $range[1] );
+			if ( ( $long & $mask ) === ( ip2long( $range[0] ) & $mask ) ) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/**
+	 * Whether a packed IPv6 address is in a transition range refused outright:
+	 * ::/96 IPv4-compatible, 2002::/16 6to4, 2001::/32 Teredo, 64:ff9b:1::/48 NAT64.
+	 * Deprecated or IPv4-hiding, so safer refused than mapped.
+	 *
+	 * @param string $packed 16-byte packed IPv6 address.
+	 * @return bool
+	 */
+	private static function is_unsupported_transition( $packed ) {
+		return str_repeat( "\0", 12 ) === substr( $packed, 0, 12 )
+			|| "\x20\x02" === substr( $packed, 0, 2 )
+			|| "\x20\x01\0\0" === substr( $packed, 0, 4 )
+			|| "\0\x64\xff\x9b\0\x01" === substr( $packed, 0, 6 );
+	}
+
+	/**
+	 * The IPv4 address a packed IPv6 address carries in its last 32 bits, if any
+	 * (IPv4-mapped ::ffff:0:0/96, SIIT, or well-known NAT64 64:ff9b::/96).
+	 *
+	 * @param string $packed 16-byte packed IPv6 address.
+	 * @return string|null Dotted IPv4 address, or null when none is embedded.
+	 */
+	private static function embedded_ipv4( $packed ) {
+		$prefix = substr( $packed, 0, 12 );
+		if ( str_repeat( "\0", 10 ) . "\xff\xff" !== $prefix
+			&& str_repeat( "\0", 8 ) . "\xff\xff\0\0" !== $prefix
+			&& "\0\x64\xff\x9b" . str_repeat( "\0", 8 ) !== $prefix
+		) {
+			return null;
+		}
+
+		$dotted = inet_ntop( substr( $packed, 12, 4 ) );
+		return false === $dotted ? null : $dotted;
 	}
 
 	/**
@@ -573,89 +655,211 @@ class Media_Uploader {
 	/**
 	 * Downloads a URL to a temporary file, bounded by size and time.
 	 *
-	 * @param string $url Validated URL.
+	 * @param string $url    Validated URL.
+	 * @param string $pin_ip Comma-separated addresses validate_fetch_url() approved; '' to not pin.
 	 * @return array{path:string,warnings:array}|WP_Error
 	 */
-	private static function fetch_to_temp( $url ) {
+	private static function fetch_to_temp( $url, $pin_ip = '' ) {
 		$max      = self::max_bytes();
 		$warnings = array();
 
 		/*
-		 * A HEAD first is cheap and lets an oversized file be refused before any of
-		 * it is transferred. Not every server answers HEAD or sends a length, so
-		 * this is an optimisation rather than the enforcement — the real check is on
-		 * the downloaded file.
+		 * Redirects are followed here, not by the HTTP layer. WordPress validates a
+		 * redirect hop only against core's partial IPv4 list (which misses 169.254/16
+		 * and 100.64/10 before WP 7.1) and then reconnects by name, so an auto-followed
+		 * hop is neither pinned nor fully blocked. Each hop is instead re-run through
+		 * validate_fetch_url(), getting the same blocklist and its own pin as the first.
 		 */
-		$head = wp_safe_remote_head(
-			$url,
-			array(
-				'timeout'     => self::FETCH_TIMEOUT,
-				'redirection' => self::MAX_REDIRECTS,
-			)
+		$current_url = $url;
+		$current_pin = $pin_ip;
+		$redirects   = 0;
+
+		while ( true ) {
+			/*
+			 * HEAD detects a redirect and pre-checks size before any body is transferred.
+			 * Not every server answers it, so GET below also follows a redirect.
+			 */
+			$head = self::request_hop( 'HEAD', $current_url, $current_pin );
+			if ( ! is_wp_error( $head ) ) {
+				$next = self::redirect_target( $head, $current_url );
+				if ( $next instanceof WP_Error ) {
+					return $next;
+				}
+				if ( '' !== $next ) {
+					if ( $redirects >= self::MAX_REDIRECTS ) {
+						return self::too_many_redirects_error();
+					}
+					$pin = self::validate_fetch_url( $next );
+					if ( $pin instanceof WP_Error ) {
+						return $pin;
+					}
+					$current_url = $next;
+					$current_pin = (string) $pin;
+					++$redirects;
+					continue;
+				}
+
+				$declared = (int) wp_remote_retrieve_header( $head, 'content-length' );
+				if ( $declared > $max ) {
+					return self::too_large_error( $declared, $max );
+				}
+			}
+
+			$response = self::request_hop( 'GET', $current_url, $current_pin );
+			if ( is_wp_error( $response ) ) {
+				return new WP_Error(
+					'fetch_failed',
+					sprintf(
+						/* translators: %s: the underlying error */
+						__( 'The file could not be downloaded: %s', 'mosmcp-abilities' ),
+						$response->get_error_message()
+					)
+				);
+			}
+
+			$next = self::redirect_target( $response, $current_url );
+			if ( $next instanceof WP_Error ) {
+				return $next;
+			}
+			if ( '' !== $next ) {
+				if ( $redirects >= self::MAX_REDIRECTS ) {
+					return self::too_many_redirects_error();
+				}
+				$pin = self::validate_fetch_url( $next );
+				if ( $pin instanceof WP_Error ) {
+					return $pin;
+				}
+				$current_url = $next;
+				$current_pin = (string) $pin;
+				++$redirects;
+				continue;
+			}
+
+			$code = (int) wp_remote_retrieve_response_code( $response );
+			if ( $code < 200 || $code > 299 ) {
+				return new WP_Error(
+					'fetch_failed',
+					sprintf(
+						/* translators: %d: HTTP status code */
+						__( 'The address returned HTTP %d rather than a file.', 'mosmcp-abilities' ),
+						$code
+					)
+				);
+			}
+
+			$body = wp_remote_retrieve_body( $response );
+			if ( '' === $body ) {
+				return new WP_Error( 'fetch_empty', __( 'The address returned no content.', 'mosmcp-abilities' ) );
+			}
+
+			if ( strlen( $body ) > $max ) {
+				return self::too_large_error( strlen( $body ), $max );
+			}
+
+			$tmp = wp_tempnam( self::filename_from_url( $current_url ) );
+			if ( ! $tmp ) {
+				return new WP_Error( 'temp_file_failed', __( 'A temporary file could not be created for the download.', 'mosmcp-abilities' ) );
+			}
+
+			// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- Writing to a private temp file before wp_handle_sideload() takes over; WP_Filesystem has no temp-file equivalent.
+			if ( false === file_put_contents( $tmp, $body ) ) {
+				wp_delete_file( $tmp );
+				return new WP_Error( 'temp_write_failed', __( 'The download could not be written to a temporary file.', 'mosmcp-abilities' ) );
+			}
+
+			return array(
+				'path'     => $tmp,
+				'warnings' => $warnings,
+			);
+		}
+	}
+
+	/**
+	 * One HTTP request with redirects off and the validated addresses pinned.
+	 *
+	 * The pin hooks http_api_curl, so it only applies on the cURL transport. A host
+	 * without the cURL extension (fsockopen) or an outbound proxy (WP_PROXY_HOST, which
+	 * resolves the name itself) is not pinned; the per-hop validate_fetch_url() check
+	 * still runs, but the rebinding window stays open there. Both are rare.
+	 *
+	 * @param string $method  HEAD or GET.
+	 * @param string $url     URL to request.
+	 * @param string $pin_ips Comma-separated addresses validate_fetch_url() approved; '' to not pin.
+	 * @return array|WP_Error The wp_remote response.
+	 */
+	private static function request_hop( $method, $url, $pin_ips ) {
+		$pin_hook  = null;
+		$addresses = array_filter(
+			array_map( 'trim', explode( ',', (string) $pin_ips ) ),
+			static function ( $ip ) {
+				return (bool) filter_var( $ip, FILTER_VALIDATE_IP );
+			}
 		);
 
-		if ( ! is_wp_error( $head ) ) {
-			$declared = (int) wp_remote_retrieve_header( $head, 'content-length' );
-			if ( $declared > $max ) {
-				return self::too_large_error( $declared, $max );
+		if ( ! empty( $addresses ) ) {
+			$pin_host = strtolower( (string) wp_parse_url( $url, PHP_URL_HOST ) );
+			$list     = implode( ',', $addresses );
+			$pin_hook = static function ( $handle ) use ( $pin_host, $list ) {
+				// phpcs:ignore WordPress.WP.AlternativeFunctions.curl_curl_setopt -- Pins the addresses validate_fetch_url() approved; WordPress offers no other way to set CURLOPT_RESOLVE.
+				curl_setopt(
+					$handle,
+					CURLOPT_RESOLVE,
+					array(
+						$pin_host . ':80:' . $list,
+						$pin_host . ':443:' . $list,
+					)
+				);
+			};
+			add_action( 'http_api_curl', $pin_hook );
+		}
+
+		$args = array(
+			'timeout'     => self::FETCH_TIMEOUT,
+			'redirection' => 0,
+		);
+
+		try {
+			return ( 'HEAD' === $method )
+				? wp_safe_remote_head( $url, $args )
+				: wp_safe_remote_get( $url, $args );
+		} finally {
+			if ( null !== $pin_hook ) {
+				remove_action( 'http_api_curl', $pin_hook );
 			}
 		}
+	}
 
-		$response = wp_safe_remote_get(
-			$url,
-			array(
-				'timeout'     => self::FETCH_TIMEOUT,
-				'redirection' => self::MAX_REDIRECTS,
-			)
-		);
-
-		if ( is_wp_error( $response ) ) {
-			return new WP_Error(
-				'fetch_failed',
-				sprintf(
-					/* translators: %s: the underlying error */
-					__( 'The file could not be downloaded: %s', 'mosmcp-abilities' ),
-					$response->get_error_message()
-				)
-			);
-		}
-
+	/**
+	 * The absolute URL a response redirects to, '' when it is not a redirect.
+	 *
+	 * @param array  $response wp_remote response.
+	 * @param string $base     URL the response came from, for relative targets.
+	 * @return string|WP_Error
+	 */
+	private static function redirect_target( $response, $base ) {
 		$code = (int) wp_remote_retrieve_response_code( $response );
-		if ( $code < 200 || $code > 299 ) {
-			return new WP_Error(
-				'fetch_failed',
-				sprintf(
-					/* translators: %d: HTTP status code */
-					__( 'The address returned HTTP %d rather than a file.', 'mosmcp-abilities' ),
-					$code
-				)
-			);
+		if ( $code < 300 || $code > 399 ) {
+			return '';
 		}
 
-		$body = wp_remote_retrieve_body( $response );
-		if ( '' === $body ) {
-			return new WP_Error( 'fetch_empty', __( 'The address returned no content.', 'mosmcp-abilities' ) );
+		$location = trim( (string) wp_remote_retrieve_header( $response, 'location' ) );
+		if ( '' === $location ) {
+			return new WP_Error( 'fetch_failed', __( 'The address redirected without a destination.', 'mosmcp-abilities' ) );
 		}
 
-		if ( strlen( $body ) > $max ) {
-			return self::too_large_error( strlen( $body ), $max );
+		$absolute = (string) WP_Http::make_absolute_url( $location, $base );
+		if ( '' === $absolute ) {
+			return new WP_Error( 'fetch_failed', __( 'The address redirected to a location that could not be resolved.', 'mosmcp-abilities' ) );
 		}
 
-		$tmp = wp_tempnam( self::filename_from_url( $url ) );
-		if ( ! $tmp ) {
-			return new WP_Error( 'temp_file_failed', __( 'A temporary file could not be created for the download.', 'mosmcp-abilities' ) );
-		}
+		return $absolute;
+	}
 
-		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- Writing to a private temp file before wp_handle_sideload() takes over; WP_Filesystem has no temp-file equivalent.
-		if ( false === file_put_contents( $tmp, $body ) ) {
-			wp_delete_file( $tmp );
-			return new WP_Error( 'temp_write_failed', __( 'The download could not be written to a temporary file.', 'mosmcp-abilities' ) );
-		}
-
-		return array(
-			'path'     => $tmp,
-			'warnings' => $warnings,
-		);
+	/**
+	 * @return WP_Error
+	 */
+	private static function too_many_redirects_error() {
+		return new WP_Error( 'fetch_failed', __( 'The address redirected too many times.', 'mosmcp-abilities' ) );
 	}
 
 	/**

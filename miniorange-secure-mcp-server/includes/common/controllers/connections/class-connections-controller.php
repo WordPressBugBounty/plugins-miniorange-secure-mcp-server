@@ -15,6 +15,7 @@ use MoSMCP\Common\Controllers\Abstract_Admin_Controller;
 use MoSMCP\Common\Repositories\Store;
 use MoSMCP\Common\Services\Diagnostics\Test_Token;
 use MoSMCP\Common\Services\Logging\Debug_Logger;
+use MoSMCP\Common\Services\OAuth\Account_Revocation;
 use WP_Error;
 use WP_REST_Request;
 use WP_REST_Response;
@@ -47,6 +48,11 @@ class Connections_Controller extends Abstract_Admin_Controller {
 		foreach ( $rows as $row ) {
 			$user = get_userdata( $row['user_id'] );
 			if ( ! $user ) {
+				continue;
+			}
+			// Signed out after their newest token was issued (on any site of the network):
+			// what is left here is refused on use, so it is no longer a connection.
+			if ( Account_Revocation::is_signed_out( $row['user_id'], $row['last_active'] ) ) {
 				continue;
 			}
 			$roles = array();

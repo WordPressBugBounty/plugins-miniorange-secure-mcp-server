@@ -221,7 +221,7 @@ class MCP_Server {
 		$parts[] = sprintf(
 			/* translators: %s: the miniOrange MCP Gateway's MCP server URL. */
 			__( 'Tell the user to remove this connection from their AI app and connect again through the miniOrange MCP Gateway, using this MCP server URL: %s', 'miniorange-secure-mcp-server' ),
-			Store::GATEWAY_MCP_URL
+			Store::gateway_mcp_url()
 		);
 		$parts[] = sprintf(
 			/* translators: %s: URL of the plugin's "Connect to AI" admin page. */

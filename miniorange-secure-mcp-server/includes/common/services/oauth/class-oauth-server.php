@@ -414,6 +414,11 @@ class OAuth_Server {
 			return self::token_error( 'invalid_grant', __( 'The authorization code has expired.', 'miniorange-secure-mcp-server' ) );
 		}
 
+		$code_issued = Tokens::code_issued_at( $row );
+		if ( Account_Revocation::is_signed_out( (int) $row['user_id'], $code_issued ) ) {
+			return self::token_error( 'invalid_grant', __( 'Invalid authorization code.', 'miniorange-secure-mcp-server' ) );
+		}
+
 		if ( $row['client_id'] !== $client_id ) {
 			return self::token_error( 'invalid_grant', __( 'Client mismatch.', 'miniorange-secure-mcp-server' ) );
 		}
@@ -437,6 +442,18 @@ class OAuth_Server {
 		}
 
 		$response = self::issue_token_response( $client_id, (int) $row['user_id'], $row['scope'], $row['resource'], 'authorization_code' );
+
+		// The user was signed out while the pair was being issued: drop it.
+		if ( 200 === $response->get_status() && Account_Revocation::is_signed_out( (int) $row['user_id'], $code_issued, true ) ) {
+			$issued = $response->get_data();
+			foreach ( array( 'access_token', 'refresh_token' ) as $key ) {
+				if ( ! empty( $issued[ $key ] ) ) {
+					Store::delete_token( Tokens::hash( (string) $issued[ $key ] ) );
+				}
+			}
+			return self::token_error( 'invalid_grant', __( 'Invalid authorization code.', 'miniorange-secure-mcp-server' ) );
+		}
+
 		if ( 200 === $response->get_status() ) {
 			// Lasting record for the Dashboard: tokens expire and can all be revoked.
 			Store::mark_connected();
@@ -482,13 +499,20 @@ class OAuth_Server {
 			return self::token_error( 'invalid_grant', __( 'Client mismatch.', 'miniorange-secure-mcp-server' ) );
 		}
 
+		// The user was deleted, removed from the site, or changed their password after this was issued.
+		if ( Account_Revocation::is_signed_out( (int) $row['user_id'], Tokens::issued_at( $row ) ) ) {
+			Store::delete_token( $hash );
+			Store::delete_tokens_by_parent( $hash );
+			return self::token_error( 'invalid_grant', __( 'Invalid refresh token.', 'miniorange-secure-mcp-server' ) );
+		}
+
 		$client_check = self::authenticate_client( $request, $client_id );
 		if ( is_wp_error( $client_check ) ) {
 			return self::token_error( 'invalid_client', $client_check->get_error_message(), 401 );
 		}
 
 		if ( $is_retry ) {
-			return self::reissue_after_rotation( $hash, $row );
+			return self::drop_if_signed_out( self::reissue_after_rotation( $hash, $row ), $hash, $row );
 		}
 
 		// Rotate: spend the presented refresh token. Spending is atomic, so if two refreshes race,
@@ -520,7 +544,45 @@ class OAuth_Server {
 			self::unspend_refresh_token( $hash, (int) $row['expires'] );
 		}
 
-		return $response;
+		return self::drop_if_signed_out( $response, $hash, $row );
+	}
+
+	/**
+	 * Withdraws a refreshed pair when the user was signed out while it was being issued.
+	 *
+	 * A sign-out on another site of the network deletes nothing here, so the pair would
+	 * otherwise outlive it.
+	 *
+	 * @param WP_REST_Response     $response The refresh response.
+	 * @param string               $hash     The hashed refresh token that was presented.
+	 * @param array<string, mixed> $row      Its row, as read before the refresh.
+	 * @return WP_REST_Response The response, or an invalid_grant error.
+	 */
+	private static function drop_if_signed_out( WP_REST_Response $response, $hash, array $row ) {
+		// Checked whatever the outcome: a request that lost the token to a retry answers 503,
+		// and the retry's pair is the one to withdraw.
+		if ( ! Account_Revocation::is_signed_out( (int) $row['user_id'], Tokens::issued_at( $row ), true ) ) {
+			return $response;
+		}
+
+		$withdraw = array();
+		$issued   = $response->get_data();
+		if ( ! empty( $issued['refresh_token'] ) ) {
+			$withdraw[] = Tokens::hash( (string) $issued['refresh_token'] );
+		}
+		// A retry of the same refresh may have replaced this pair already: the spent token
+		// names whichever pair is current, and that one goes too.
+		$marker = Store::get_token( $hash );
+		if ( $marker && Tokens::TYPE_ROTATED === $marker['type'] && ! empty( $marker['parent_hash'] ) ) {
+			$withdraw[] = (string) $marker['parent_hash'];
+		}
+		foreach ( array_unique( $withdraw ) as $refresh_hash ) {
+			Store::delete_tokens_by_parent( $refresh_hash );
+			Store::delete_token( $refresh_hash );
+		}
+		Store::delete_token( $hash );
+
+		return self::token_error( 'invalid_grant', __( 'Invalid refresh token.', 'miniorange-secure-mcp-server' ) );
 	}
 
 	/**
@@ -884,7 +946,7 @@ class OAuth_Server {
 		return __( 'This site no longer accepts direct AI connections.', 'miniorange-secure-mcp-server' ) . ' ' . sprintf(
 			/* translators: %s: the miniOrange MCP Gateway's MCP server URL. */
 			__( 'Connect your AI app through the miniOrange MCP Gateway, using this MCP server URL: %s', 'miniorange-secure-mcp-server' ),
-			Store::GATEWAY_MCP_URL
+			Store::gateway_mcp_url()
 		);
 	}
 
