@@ -126,6 +126,7 @@ class Output_Guard {
 	 * @return void
 	 */
 	private static function report( $stray ) {
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.strip_tags_strip_tags -- Keep script and style text: it shows what printed the output.
 		$snippet = trim( (string) preg_replace( '/\s+/', ' ', strip_tags( $stray ) ) );
 		$first   = false === get_transient( self::REPORTED_TRANSIENT );
 		if ( $first ) {

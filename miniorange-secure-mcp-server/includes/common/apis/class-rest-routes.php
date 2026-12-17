@@ -16,6 +16,7 @@ use MoSMCP\Common\Apis\Connections\Connections_Routes;
 use MoSMCP\Common\Apis\Contact\Contact_Routes;
 use MoSMCP\Common\Apis\Debug\Debug_Routes;
 use MoSMCP\Common\Apis\Diagnostics\Diagnostics_Routes;
+use MoSMCP\Common\Apis\Import_Export\Import_Export_Routes;
 use MoSMCP\Common\Apis\MCP\MCP_Routes;
 use MoSMCP\Common\Apis\NHI\NHI_Routes;
 use MoSMCP\Common\Apis\OAuth\OAuth_Routes;
@@ -59,5 +60,6 @@ class Rest_Routes {
 		Debug_Routes::register();
 		Diagnostics_Routes::register();
 		Rest_Bridge_Routes::register();
+		Import_Export_Routes::register();
 	}
 }

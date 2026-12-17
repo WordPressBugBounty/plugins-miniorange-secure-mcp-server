@@ -261,6 +261,138 @@ class Media_Uploader {
 	}
 
 	/**
+	 * Checks an upload whose bytes arrive later (mosmcp/media-upload-direct-create), so
+	 * whatever can be refused is refused before anything is sent: the account may add
+	 * files, the filename's extension is a type this site accepts, a declared size fits,
+	 * and the description follows the markup rule. The contents are checked again, as for
+	 * every upload, when the file arrives (from_file()).
+	 *
+	 * @param array<string, mixed> $input Ability input.
+	 * @return array{input: array<string, mixed>, warnings: array<int, array<string, string>>, max_bytes: int}|WP_Error
+	 */
+	public static function prepare_upload( array $input ) {
+		$gate = self::check_upload_permission();
+		if ( $gate instanceof WP_Error ) {
+			return $gate;
+		}
+
+		$filename = isset( $input['filename'] ) ? sanitize_file_name( trim( (string) $input['filename'] ) ) : '';
+		if ( '' === $filename ) {
+			return new WP_Error(
+				'missing_filename',
+				__( 'Provide a filename, including its extension, so the file type can be checked.', 'mosmcp-abilities' )
+			);
+		}
+
+		// By extension only, against the types this site accepts; the bytes decide when they arrive.
+		$type = wp_check_filetype( $filename );
+		if ( empty( $type['type'] ) ) {
+			return new WP_Error(
+				'mime_type_not_allowed',
+				sprintf(
+					/* translators: %s: filename */
+					__( 'This site does not accept files like "%s". Give the extension of a type it accepts.', 'mosmcp-abilities' ),
+					$filename
+				)
+			);
+		}
+
+		$size = isset( $input['size'] ) ? (int) $input['size'] : 0;
+		$fits = self::check_size( $size, self::direct_max_bytes() );
+		if ( $fits instanceof WP_Error ) {
+			return $fits;
+		}
+
+		$described = self::apply_description_rule( $input );
+		if ( $described instanceof WP_Error ) {
+			return $described;
+		}
+		$described['input']['filename'] = $filename;
+
+		return array(
+			'input'     => $described['input'],
+			'warnings'  => $described['warnings'],
+			'max_bytes' => self::direct_max_bytes(),
+		);
+	}
+
+	/**
+	 * The largest file a direct upload takes. Below the site's upload limit, also under
+	 * half of PHP's memory limit: post_max_size doesn't apply to a PUT body, and the REST
+	 * server reads the whole body into memory, so a file the limit allows could otherwise
+	 * end in a fatal error instead of a refusal.
+	 *
+	 * @return int
+	 */
+	public static function direct_max_bytes() {
+		$max    = self::max_bytes();
+		$memory = (int) wp_convert_hr_to_bytes( (string) ini_get( 'memory_limit' ) );
+		// -1 is no memory limit.
+		return $memory > 0 ? min( $max, (int) floor( $memory / 2 ) ) : $max;
+	}
+
+	/**
+	 * Adds a file already written to a temp file (a direct upload's body) to the media
+	 * library, through the same checks as every other upload. Takes over $tmp: it is
+	 * stored or deleted whatever happens.
+	 *
+	 * @param string               $tmp   Temp file holding the bytes, from temp_file().
+	 * @param array<string, mixed> $input The fields prepare_upload() returned; filename required.
+	 * @return array<string, mixed>|WP_Error As from_url().
+	 */
+	public static function from_file( $tmp, array $input ) {
+		self::load_upload_helpers();
+
+		$gate = self::check_upload_permission();
+		if ( $gate instanceof WP_Error ) {
+			wp_delete_file( $tmp );
+			return $gate;
+		}
+
+		$fits = self::check_size( (int) filesize( $tmp ) );
+		if ( $fits instanceof WP_Error ) {
+			wp_delete_file( $tmp );
+			return $fits;
+		}
+
+		// Checked when the upload was opened too; again here, as the rule may have changed since.
+		$described = self::apply_description_rule( $input );
+		if ( $described instanceof WP_Error ) {
+			wp_delete_file( $tmp );
+			return $described;
+		}
+
+		return self::sideload( $tmp, (string) $input['filename'], $described['input'], $described['warnings'] );
+	}
+
+	/**
+	 * A private temp file to write an upload's bytes into, named after the file.
+	 *
+	 * @param string $filename The file's name.
+	 * @return string|WP_Error Path.
+	 */
+	public static function temp_file( $filename ) {
+		self::load_upload_helpers();
+		$tmp = wp_tempnam( sanitize_file_name( (string) $filename ) );
+		if ( ! $tmp ) {
+			return new WP_Error( 'temp_file_failed', __( 'A temporary file could not be created for the upload.', 'mosmcp-abilities' ) );
+		}
+		return $tmp;
+	}
+
+	/**
+	 * Whether a file of this size is within a limit, the site's upload limit by default.
+	 *
+	 * @param int      $bytes Size in bytes.
+	 * @param int|null $max   The limit; null for max_bytes().
+	 * @return true|WP_Error
+	 */
+	public static function check_size( $bytes, $max = null ) {
+		$max = null === $max ? self::max_bytes() : (int) $max;
+		return (int) $bytes > $max ? self::too_large_error( (int) $bytes, $max ) : true;
+	}
+
+	/**
 	 * Applies the markup rule to an upload's description before anything is stored.
 	 *
 	 * The description is the attachment's post content, so it follows the same rule
@@ -639,12 +771,13 @@ class Media_Uploader {
 	 * @return WP_Error
 	 */
 	private static function too_large_error( $actual, $max ) {
+		// One decimal for the file, so a file just over the limit never reads "2 MB, above 2 MB".
 		return new WP_Error(
 			'file_too_large',
 			sprintf(
 				/* translators: 1: actual size, 2: maximum size */
 				__( 'That file is %1$s, above this site\'s %2$s upload limit.', 'mosmcp-abilities' ),
-				size_format( max( 0, $actual ) ),
+				size_format( max( 0, $actual ), 1 ),
 				size_format( $max )
 			)
 		);
@@ -856,6 +989,8 @@ class Media_Uploader {
 	}
 
 	/**
+	 * The error returned when a fetch exceeds the redirect limit.
+	 *
 	 * @return WP_Error
 	 */
 	private static function too_many_redirects_error() {

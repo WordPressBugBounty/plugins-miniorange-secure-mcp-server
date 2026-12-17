@@ -293,14 +293,14 @@ class REST_Controller {
 
 		$route = isset( $_GET['rest_route'] ) && is_string( $_GET['rest_route'] ) ? wp_unslash( $_GET['rest_route'] ) : '';
 		if ( '' !== $route ) {
-			return $target === untrailingslashit( '/' . ltrim( $route, '/' ) );
+			return untrailingslashit( '/' . ltrim( $route, '/' ) ) === $target;
 		}
 
 		$uri  = isset( $_SERVER['REQUEST_URI'] ) && is_string( $_SERVER['REQUEST_URI'] ) ? wp_unslash( $_SERVER['REQUEST_URI'] ) : '';
 		$path = untrailingslashit( (string) strtok( (string) strtok( $uri, '#' ), '?' ) );
 		// phpcs:enable
 
-		return $target === substr( $path, -strlen( $target ) );
+		return substr( $path, -strlen( $target ) ) === $target;
 	}
 
 	/**

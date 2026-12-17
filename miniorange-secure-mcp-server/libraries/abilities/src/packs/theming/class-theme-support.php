@@ -462,7 +462,7 @@ class Theme_Support {
 			@token_get_all( (string) $source, TOKEN_PARSE );
 		} catch ( \ParseError $e ) {
 			return self::syntax_error( $relative, $e->getMessage(), $e->getLine() );
-		} catch ( \CompileError $e ) {
+		} catch ( \CompileError $e ) { // phpcs:ignore PHPCompatibility.Classes.NewClasses.compileerrorFound -- Parses on 7.2; the plugin needs PHP 7.4, where CompileError exists.
 			return self::syntax_error( $relative, $e->getMessage(), $e->getLine() );
 		}
 

@@ -50,7 +50,7 @@ class Kadence_Read_Abilities {
 	}
 
 	/**
-	 * mosmcp/kadence-page-read: outline a page's Kadence block structure.
+	 * Registers mosmcp/kadence-page-read: outline a page's Kadence block structure.
 	 *
 	 * @return void
 	 */
@@ -87,7 +87,7 @@ class Kadence_Read_Abilities {
 	}
 
 	/**
-	 * mosmcp/kadence-block-get: fetch one block by uniqueID.
+	 * Registers mosmcp/kadence-block-get: fetch one block by uniqueID.
 	 *
 	 * @return void
 	 */
@@ -123,7 +123,7 @@ class Kadence_Read_Abilities {
 	}
 
 	/**
-	 * mosmcp/kadence-find-blocks: search a page for blocks by type and/or text.
+	 * Registers mosmcp/kadence-find-blocks: search a page for blocks by type and/or text.
 	 *
 	 * @return void
 	 */
@@ -166,7 +166,7 @@ class Kadence_Read_Abilities {
 	}
 
 	/**
-	 * mosmcp/kadence-list-block-types: discover Kadence block types.
+	 * Registers mosmcp/kadence-list-block-types: discover Kadence block types.
 	 *
 	 * @return void
 	 */

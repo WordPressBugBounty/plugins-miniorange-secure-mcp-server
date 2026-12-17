@@ -125,38 +125,38 @@ class Result_Builder {
 		$checks = array();
 		foreach ( $result['checks'] as $row ) {
 			$checks[] = array(
-				'id'          => $row['id'],
-				'group'       => $row['group'],
-				'status'      => $row['status'],
-				'code'        => $row['code'],
-				'label'       => $row['label'],
-				'detail'      => $row['detail'],
-				'http_status' => $row['http_status'],
-				'duration_ms' => $row['duration_ms'],
-				'meta'        => $row['meta'],
+				'id'                => $row['id'],
+				'group'             => $row['group'],
+				'status'            => $row['status'],
+				'code'              => $row['code'],
+				'label'             => $row['label'],
+				'detail'            => $row['detail'],
+				'http_status'       => $row['http_status'],
+				'duration_ms'       => $row['duration_ms'],
+				'meta'              => $row['meta'],
 				// Whether the customer saw this row; support sees all of them.
 				'shown_to_customer' => ! empty( $row['shown'] ),
 			);
 		}
 
 		$payload = array(
-			'generated_at_unix'     => $result['ran_at'],
-			'site_url'              => $site_url,
-			'overall_status'        => $result['status'],
-			'summary'               => $result['summary'],
-			'environment'           => $result['environment'],
+			'generated_at_unix'      => $result['ran_at'],
+			'site_url'               => $site_url,
+			'overall_status'         => $result['status'],
+			'summary'                => $result['summary'],
+			'environment'            => $result['environment'],
 			'expected_ability_count' => $result['expected_count'],
-			'gateway'               => array(
-				'state'         => $result['gateway']['state'],
-				'egress_ips'    => $result['allowlist_ips'],
+			'gateway'                => array(
+				'state'      => $result['gateway']['state'],
+				'egress_ips' => $result['allowlist_ips'],
 			),
-			'recommended_fixes'     => array_column( $result['fixes'], 'id' ),
-			'checks'                => $checks,
+			'recommended_fixes'      => array_column( $result['fixes'], 'id' ),
+			'checks'                 => $checks,
 		);
 
 		$payload = Redactor::redact_array( $payload, $secrets );
 
-		return "Secure MCP Server connection diagnostics (secrets removed)\n" . json_encode( $payload, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE );
+		return "Secure MCP Server connection diagnostics (secrets removed)\n" . wp_json_encode( $payload, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE );
 	}
 
 	/**
@@ -167,24 +167,24 @@ class Result_Builder {
 	 */
 	private static function plain_labels( array $rows ) {
 		$plain = array(
-			'plugin_tables'                  => __( 'Plugin data is set up', 'miniorange-secure-mcp-server' ),
-			'schema_version'                 => __( 'Plugin data is up to date', 'miniorange-secure-mcp-server' ),
-			'agent_enabled'                  => __( 'An AI agent is switched on', 'miniorange-secure-mcp-server' ),
-			'agent_grants'                   => __( 'The agent has abilities to share', 'miniorange-secure-mcp-server' ),
-			'site_https'                     => __( 'Your site uses https', 'miniorange-secure-mcp-server' ),
-			'site_hosts'                     => __( 'Your site address is consistent', 'miniorange-secure-mcp-server' ),
-			'site_certificate'               => __( 'Your security certificate is valid', 'miniorange-secure-mcp-server' ),
-			'mcp_health'                     => __( 'Your site\'s AI address can be reached', 'miniorange-secure-mcp-server' ),
-			'scheme_host_consistency'        => __( 'Your site\'s addresses all match', 'miniorange-secure-mcp-server' ),
-			'mcp_json_passthrough'           => __( 'Your site answers AI requests', 'miniorange-secure-mcp-server' ),
-			'auth_header_passthrough'        => __( 'The AI\'s sign-in reaches WordPress', 'miniorange-secure-mcp-server' ),
-			'oauth_registration_endpoint'    => __( 'AI apps can register with your site', 'miniorange-secure-mcp-server' ),
-			'oauth_token_endpoint'           => __( 'AI apps can get access', 'miniorange-secure-mcp-server' ),
-			'oauth_authorization_endpoint'   => __( 'The approval page works', 'miniorange-secure-mcp-server' ),
-			'environment'                    => __( 'Your server setup', 'miniorange-secure-mcp-server' ),
-			'gateway_dns'                    => __( 'Your domain points at the right server', 'miniorange-secure-mcp-server' ),
-			'gateway_discovery'              => __( 'The AI sees the right abilities', 'miniorange-secure-mcp-server' ),
-			'gateway_reachable'              => __( 'Test from outside your server', 'miniorange-secure-mcp-server' ),
+			'plugin_tables'                => __( 'Plugin data is set up', 'miniorange-secure-mcp-server' ),
+			'schema_version'               => __( 'Plugin data is up to date', 'miniorange-secure-mcp-server' ),
+			'agent_enabled'                => __( 'An AI agent is switched on', 'miniorange-secure-mcp-server' ),
+			'agent_grants'                 => __( 'The agent has abilities to share', 'miniorange-secure-mcp-server' ),
+			'site_https'                   => __( 'Your site uses https', 'miniorange-secure-mcp-server' ),
+			'site_hosts'                   => __( 'Your site address is consistent', 'miniorange-secure-mcp-server' ),
+			'site_certificate'             => __( 'Your security certificate is valid', 'miniorange-secure-mcp-server' ),
+			'mcp_health'                   => __( 'Your site\'s AI address can be reached', 'miniorange-secure-mcp-server' ),
+			'scheme_host_consistency'      => __( 'Your site\'s addresses all match', 'miniorange-secure-mcp-server' ),
+			'mcp_json_passthrough'         => __( 'Your site answers AI requests', 'miniorange-secure-mcp-server' ),
+			'auth_header_passthrough'      => __( 'The AI\'s sign-in reaches WordPress', 'miniorange-secure-mcp-server' ),
+			'oauth_registration_endpoint'  => __( 'AI apps can register with your site', 'miniorange-secure-mcp-server' ),
+			'oauth_token_endpoint'         => __( 'AI apps can get access', 'miniorange-secure-mcp-server' ),
+			'oauth_authorization_endpoint' => __( 'The approval page works', 'miniorange-secure-mcp-server' ),
+			'environment'                  => __( 'Your server setup', 'miniorange-secure-mcp-server' ),
+			'gateway_dns'                  => __( 'Your domain points at the right server', 'miniorange-secure-mcp-server' ),
+			'gateway_discovery'            => __( 'The AI sees the right abilities', 'miniorange-secure-mcp-server' ),
+			'gateway_reachable'            => __( 'Test from outside your server', 'miniorange-secure-mcp-server' ),
 		);
 
 		foreach ( $rows as $i => $row ) {
@@ -202,6 +202,7 @@ class Result_Builder {
 	 *
 	 * @param string   $state       Gateway state.
 	 * @param int|null $retry_after Seconds until the gateway allows another run.
+	 * @param string   $reason      Why the gateway was unreachable, or '' when unknown.
 	 * @return array|null
 	 */
 	private static function gateway_state_row( $state, $retry_after, $reason = '' ) {

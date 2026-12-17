@@ -210,7 +210,7 @@ class Editing_Pack extends Ability_Pack {
 					array(
 						'post_id'  => Schema::int( __( 'The ID of the post whose custom fields should be searched.', 'mosmcp-abilities' ), array( 'minimum' => 1 ) ),
 						'text'     => Schema::str( __( 'The phrase to look for.', 'mosmcp-abilities' ) ),
-						'meta_key' => Schema::str( __( 'Optional. Search only this one custom field.', 'mosmcp-abilities' ) ),
+						'meta_key' => Schema::str( __( 'Optional. Search only this one custom field.', 'mosmcp-abilities' ) ), // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- Schema property name, not a query.
 					),
 					array( 'post_id', 'text' )
 				),
@@ -222,7 +222,7 @@ class Editing_Pack extends Ability_Pack {
 						'fields'       => Schema::arr(
 							Schema::object(
 								array(
-									'meta_key'    => Schema::str(),
+									'meta_key'    => Schema::str(), // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- Schema property name, not a query.
 									'occurrences' => Schema::int(),
 									'match_mode'  => Schema::str(),
 									'stored_text' => Schema::str( __( 'The wording exactly as stored. Pass this as find_text when replacing.', 'mosmcp-abilities' ) ),
@@ -259,7 +259,7 @@ class Editing_Pack extends Ability_Pack {
 				'input_schema'  => Schema::object(
 					array(
 						'post_id'      => Schema::int( __( 'The ID of the post that holds the field.', 'mosmcp-abilities' ), array( 'minimum' => 1 ) ),
-						'meta_key'     => Schema::str( __( 'The name of the custom field to edit.', 'mosmcp-abilities' ) ),
+						'meta_key'     => Schema::str( __( 'The name of the custom field to edit.', 'mosmcp-abilities' ) ), // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- Schema property name, not a query.
 						'find_text'    => Schema::str( __( 'The existing wording to replace. Get this from mosmcp/content-find-in-meta.', 'mosmcp-abilities' ) ),
 						'replace_with' => Schema::str( __( 'The new wording. Pass an empty string to delete the found text.', 'mosmcp-abilities' ) . ' ' . Html_Policy::rule_summary() ),
 						'replace_all'  => Schema::boolean(

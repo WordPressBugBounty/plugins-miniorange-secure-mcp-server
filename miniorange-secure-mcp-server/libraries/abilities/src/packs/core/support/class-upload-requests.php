@@ -34,11 +34,17 @@ if ( ! defined( 'ABSPATH' ) ) {
  * gives it to the person, and they upload on their own site: the page sits in
  * wp-admin behind their normal sign-in, accepts only what the request allows,
  * and only for the account that asked. The AI then reads the new media IDs.
+ *
+ * A direct upload ('via' => 'direct', see Direct_Uploads) is the same kind of
+ * request for an AI app that can send the bytes itself: no page, one file, a
+ * shorter life, and a token sent in a header instead of a link. Each one is its own
+ * option, not an entry in the links' shared list: agents open uploads in parallel,
+ * and a read-change-write of one list would let one opening overwrite another.
  */
 class Upload_Requests {
 
 	/**
-	 * Requests kept.
+	 * Links kept.
 	 */
 	const KEEP = 50;
 
@@ -46,6 +52,18 @@ class Upload_Requests {
 	 * Longest a link stays open, in hours.
 	 */
 	const MAX_HOURS = 72;
+
+	/**
+	 * Minutes a direct upload stays open: long enough for an AI app whose own servers
+	 * make the transfer later (Claude's file transfers need 20), short enough that a
+	 * leaked token is soon worthless.
+	 */
+	const DIRECT_MINUTES = 30;
+
+	/**
+	 * Direct uploads one account can have open at once.
+	 */
+	const DIRECT_OPEN = 20;
 
 	/**
 	 * Hooks the upload page.
@@ -108,6 +126,225 @@ class Upload_Requests {
 	}
 
 	/**
+	 * Opens a direct upload for the current account. Its token is returned once and
+	 * stored only as a hash.
+	 *
+	 * @param array<string, mixed> $fields  Upload fields from Media_Uploader::prepare_upload(); filename required.
+	 * @param array<string, mixed> $context Whatever the host keeps about who opened it, handed back when the file arrives.
+	 * @return array{request:array<string, mixed>,token:string}|WP_Error
+	 */
+	public static function create_direct( array $fields, array $context ) {
+		self::purge_direct();
+
+		// The token has a shape of its own, so a data rule can be written to leave it alone.
+		$token   = 'mou_' . wp_generate_password( 40, false, false );
+		$request = array(
+			'via'       => 'direct',
+			'ability'   => Config::prefix() . '/media-upload-direct-create',
+			'token'     => wp_hash( $token ),
+			'user'      => get_current_user_id(),
+			'created'   => time(),
+			'expires'   => time() + self::DIRECT_MINUTES * MINUTE_IN_SECONDS,
+			'purpose'   => sanitize_text_field( (string) $fields['filename'] ),
+			'accept'    => 'any',
+			'max_files' => 1,
+			'fields'    => $fields,
+			'context'   => $context,
+			'uploaded'  => array(),
+		);
+
+		// A clashing ID is drawn again rather than overwriting another upload.
+		for ( $attempt = 0; $attempt < 3; $attempt++ ) {
+			$request['id'] = strtolower( wp_generate_password( 12, false, false ) );
+			if ( self::add_option_once( self::direct_key( $request['id'] ), $request ) ) {
+				return array(
+					'request' => $request,
+					'token'   => $token,
+				);
+			}
+		}
+
+		return new WP_Error( 'upload_not_opened', __( 'The upload could not be opened. Try again.', 'mosmcp-abilities' ) );
+	}
+
+	/**
+	 * A direct upload by ID, or null.
+	 *
+	 * @param string $id Request ID.
+	 * @return array<string, mixed>|null
+	 */
+	public static function find_direct( $id ) {
+		$request = get_option( self::direct_key( sanitize_key( (string) $id ) ), null );
+		return self::is_direct( $request ) ? $request : null;
+	}
+
+	/**
+	 * Direct uploads an account has open: not yet used and not expired.
+	 *
+	 * @param int $user_id Account.
+	 * @return int
+	 */
+	public static function open_direct( $user_id ) {
+		$open = 0;
+		foreach ( self::all_direct() as $request ) {
+			if ( (int) $request['user'] === (int) $user_id && time() <= (int) $request['expires']
+				&& false === get_option( self::claim_key( (string) $request['id'] ) ) ) {
+				++$open;
+			}
+		}
+		return $open;
+	}
+
+	/**
+	 * Every stored direct upload.
+	 *
+	 * @return array<int, array<string, mixed>>
+	 */
+	private static function all_direct() {
+		global $wpdb;
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Each upload is its own option; this lists them by name prefix.
+		$values = $wpdb->get_col(
+			$wpdb->prepare(
+				'SELECT option_value FROM %i WHERE option_name LIKE %s',
+				$wpdb->options,
+				$wpdb->esc_like( Config::prefix() . '_direct_upload_' ) . '%'
+			)
+		);
+
+		$uploads = array();
+		foreach ( (array) $values as $value ) {
+			$request = maybe_unserialize( $value );
+			if ( self::is_direct( $request ) && isset( $request['id'] ) ) {
+				$uploads[] = $request;
+			}
+		}
+		return $uploads;
+	}
+
+	/**
+	 * Removes direct uploads a day past their expiry, with their claims. Only then, so
+	 * a used upload can never come back without the claim that keeps it used.
+	 *
+	 * @return void
+	 */
+	private static function purge_direct() {
+		foreach ( self::all_direct() as $request ) {
+			if ( (int) $request['expires'] < time() - DAY_IN_SECONDS ) {
+				delete_option( self::direct_key( (string) $request['id'] ) );
+				delete_option( self::claim_key( (string) $request['id'] ) );
+			}
+		}
+	}
+
+	/**
+	 * The option holding one direct upload.
+	 *
+	 * @param string $id Request ID.
+	 * @return string
+	 */
+	private static function direct_key( $id ) {
+		return Config::prefix() . '_direct_upload_' . $id;
+	}
+
+	/**
+	 * Uses up a direct upload. True for the one request that gets it, so two uploads sent
+	 * at once can't both use one token.
+	 *
+	 * @param string $id Request ID.
+	 * @return bool
+	 */
+	public static function claim( $id ) {
+		return self::add_option_once( self::claim_key( (string) $id ), time() );
+	}
+
+	/**
+	 * Adds an option only if no option of that name exists: true for the one caller that
+	 * wrote it. Not add_option(), which checks first and then upserts
+	 * (INSERT … ON DUPLICATE KEY UPDATE): two callers can both pass the check, and the
+	 * second then overwrites the row and is told it won. INSERT IGNORE leaves the row
+	 * alone, and the database's unique key decides. The option is not autoloaded.
+	 *
+	 * @param string $name  Option name.
+	 * @param mixed  $value Value.
+	 * @return bool
+	 */
+	private static function add_option_once( $name, $value ) {
+		global $wpdb;
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- See above; the caches are cleared below, as add_option() would.
+		$inserted = $wpdb->query(
+			$wpdb->prepare(
+				'INSERT IGNORE INTO %i (option_name, option_value, autoload) VALUES (%s, %s, %s)',
+				$wpdb->options,
+				$name,
+				maybe_serialize( $value ),
+				'off'
+			)
+		);
+		if ( 1 !== (int) $inserted ) {
+			return false;
+		}
+
+		wp_cache_delete( $name, 'options' );
+		$notoptions = wp_cache_get( 'notoptions', 'options' );
+		if ( is_array( $notoptions ) && isset( $notoptions[ $name ] ) ) {
+			unset( $notoptions[ $name ] );
+			wp_cache_set( 'notoptions', $notoptions, 'options' );
+		}
+		return true;
+	}
+
+	/**
+	 * Records the media item a direct upload made, on the item (what status() reads) and
+	 * on the upload. Only the request that claimed the upload gets here, so nothing else
+	 * writes that option at the same time.
+	 *
+	 * @param string $id            Request ID.
+	 * @param int    $attachment_id New media item.
+	 * @return void
+	 */
+	public static function record_direct( $id, $attachment_id ) {
+		update_post_meta( (int) $attachment_id, self::meta_key(), wp_slash( sanitize_key( (string) $id ) ) );
+
+		$request = self::find_direct( $id );
+		if ( null !== $request ) {
+			$request['uploaded'][] = (int) $attachment_id;
+			update_option( self::direct_key( (string) $request['id'] ), $request, false );
+		}
+	}
+
+	/**
+	 * Whether a stored request is a direct upload.
+	 *
+	 * @param mixed $request Stored request.
+	 * @return bool
+	 */
+	private static function is_direct( $request ) {
+		return is_array( $request ) && isset( $request['via'] ) && 'direct' === $request['via'];
+	}
+
+	/**
+	 * The option that marks a direct upload as used.
+	 *
+	 * @param string $id Request ID.
+	 * @return string
+	 */
+	private static function claim_key( $id ) {
+		return Config::prefix() . '_upload_claim_' . $id;
+	}
+
+	/**
+	 * The attachment meta naming the direct upload that made a media item. Public for
+	 * the host's uninstaller.
+	 *
+	 * @return string
+	 */
+	public static function meta_key() {
+		return '_' . Config::prefix() . '_upload_request';
+	}
+
+	/**
 	 * What became of a request, for the account that opened it.
 	 *
 	 * @param string $id Request ID.
@@ -115,6 +352,9 @@ class Upload_Requests {
 	 */
 	public static function status( $id ) {
 		$request = self::get( sanitize_key( (string) $id ) );
+		if ( null === $request ) {
+			$request = self::find_direct( $id );
+		}
 		if ( null === $request || get_current_user_id() !== (int) $request['user'] ) {
 			return Site_Support::error(
 				'mosmcp_upload_request_not_found',
@@ -125,8 +365,27 @@ class Upload_Requests {
 			);
 		}
 
+		$uploaded = (array) $request['uploaded'];
+		if ( self::is_direct( $request ) ) {
+			$uploaded = array_unique(
+				array_merge(
+					$uploaded,
+					get_posts(
+						array(
+							'post_type'      => 'attachment',
+							'post_status'    => 'inherit',
+							'fields'         => 'ids',
+							'posts_per_page' => 1,
+							'meta_key'       => self::meta_key(), // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- One request's file, looked up by its own key.
+							'meta_value'     => (string) $request['id'], // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- As above.
+						)
+					)
+				)
+			);
+		}
+
 		$files = array();
-		foreach ( (array) $request['uploaded'] as $attachment_id ) {
+		foreach ( $uploaded as $attachment_id ) {
 			$post = get_post( (int) $attachment_id );
 			if ( ! $post ) {
 				continue;
@@ -144,9 +403,18 @@ class Upload_Requests {
 		}
 
 		$expired = time() > (int) $request['expires'];
+		// A direct upload is sent once: sent with no file kept means it was refused.
+		$used = self::is_direct( $request ) && false !== get_option( self::claim_key( (string) $request['id'] ) );
+		if ( ! empty( $files ) ) {
+			$state = 'uploaded';
+		} elseif ( $used ) {
+			$state = 'used';
+		} else {
+			$state = $expired ? 'expired' : 'waiting';
+		}
 		return array(
 			'request_id' => (string) $request['id'],
-			'status'     => ! empty( $files ) ? 'uploaded' : ( $expired ? 'expired' : 'waiting' ),
+			'status'     => $state,
 			'purpose'    => (string) $request['purpose'],
 			'expires'    => gmdate( 'Y-m-d H:i:s', (int) $request['expires'] ) . ' UTC',
 			'files'      => $files,
@@ -178,7 +446,8 @@ class Upload_Requests {
 		// phpcs:enable WordPress.Security.NonceVerification.Recommended
 
 		$request = '' !== $id ? self::get( $id ) : null;
-		if ( null === $request || '' === $token || ! hash_equals( (string) $request['token'], wp_hash( $token ) ) ) {
+		// A direct upload's token never goes in a link, and it has no page.
+		if ( null === $request || self::is_direct( $request ) || '' === $token || ! hash_equals( (string) $request['token'], wp_hash( $token ) ) ) {
 			self::render_message( __( 'This upload link is not valid. Ask your AI for a new one.', 'mosmcp-abilities' ) );
 		}
 		if ( get_current_user_id() !== (int) $request['user'] ) {

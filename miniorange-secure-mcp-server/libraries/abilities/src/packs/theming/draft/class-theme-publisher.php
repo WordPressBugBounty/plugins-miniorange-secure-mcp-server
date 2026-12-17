@@ -8,6 +8,7 @@
 
 namespace MoSMCP\Abilities\Packs\Theming\Draft;
 
+use MoSMCP\Abilities\Config;
 use MoSMCP\Abilities\Packs\Blocks\Block_Patterns;
 use MoSMCP\Abilities\Packs\Blocks\Block_Tree;
 use MoSMCP\Abilities\Packs\Site\Site_Support;
@@ -72,11 +73,6 @@ class Theme_Publisher {
 	 * Folder under wp-content holding backed-up files.
 	 */
 	const BACKUP_DIR = 'mosmcp-theme-backups';
-
-	/**
-	 * How many backups are kept.
-	 */
-	const KEEP = 5;
 
 	/**
 	 * True while a rollback runs: an undo is exempt from the host's REST write refusal, because
@@ -687,7 +683,8 @@ class Theme_Publisher {
 	}
 
 	/**
-	 * Saves a backup manifest and prunes old ones.
+	 * Saves a backup manifest and prunes old ones, keeping as many as the host
+	 * configured ({@see Config::theme_backups_keep()}).
 	 *
 	 * @param array<string, mixed> $backup Backup.
 	 * @return void
@@ -696,15 +693,18 @@ class Theme_Publisher {
 		$list = self::backups();
 		array_unshift( $list, $backup );
 
+		// A lower limit than before (a lapsed licence) stops the list growing; it never
+		// deletes the extra backups at once, only the oldest one as each new one comes in.
+		$keep = max( Config::theme_backups_keep(), count( $list ) - 1 );
 		$base = untrailingslashit( wp_normalize_path( WP_CONTENT_DIR ) ) . '/' . self::BACKUP_DIR . '/';
-		foreach ( array_slice( $list, self::KEEP ) as $old ) {
+		foreach ( array_slice( $list, $keep ) as $old ) {
 			// Only ever delete inside our own backup folder.
 			if ( ! empty( $old['dir'] ) && 0 === strpos( wp_normalize_path( (string) $old['dir'] ), $base ) ) {
 				Theme_Support::delete_path( (string) $old['dir'] );
 			}
 			delete_option( self::USAGE_OPTION . $old['id'] );
 		}
-		$list = array_slice( $list, 0, self::KEEP );
+		$list = array_slice( $list, 0, $keep );
 
 		update_option( self::BACKUPS_OPTION, $list, false );
 	}

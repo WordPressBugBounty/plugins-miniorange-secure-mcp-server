@@ -42,5 +42,4 @@ class Stats_Controller extends Abstract_Admin_Controller {
 			200
 		);
 	}
-
 }

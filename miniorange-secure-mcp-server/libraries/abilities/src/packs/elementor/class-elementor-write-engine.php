@@ -124,6 +124,7 @@ class Elementor_Write_Engine {
 		$result = array(
 			'warnings'      => array(),
 			'changes'       => array(),
+
 			/*
 			 * Element IDs that must exist after the save. A mutation which replaces
 			 * a whole subtree has one readable change entry rather than one per
@@ -131,6 +132,7 @@ class Elementor_Write_Engine {
 			 * stays thorough without the change report becoming a wall of noise.
 			 */
 			'verify_ids'    => array(),
+
 			/*
 			 * Exact values that must be readable back after the save, as
 			 * { element_id, control, value }. Confirming the setting merely exists
@@ -331,7 +333,7 @@ class Elementor_Write_Engine {
 				return null;
 			}
 			$node = $current[ (int) $index ];
-			if ( $depth === count( $path ) - 1 ) {
+			if ( count( $path ) - 1 === $depth ) {
 				return $node;
 			}
 			$current = isset( $node['elements'] ) && is_array( $node['elements'] ) ? $node['elements'] : array();

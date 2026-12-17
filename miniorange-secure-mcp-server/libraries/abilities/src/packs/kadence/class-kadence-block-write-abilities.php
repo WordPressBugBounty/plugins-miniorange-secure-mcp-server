@@ -124,7 +124,7 @@ class Kadence_Block_Write_Abilities {
 	}
 
 	/**
-	 * mosmcp/kadence-block-update-text.
+	 * Registers mosmcp/kadence-block-update-text.
 	 *
 	 * @return void
 	 */
@@ -169,7 +169,7 @@ class Kadence_Block_Write_Abilities {
 	}
 
 	/**
-	 * mosmcp/kadence-block-update-attributes.
+	 * Registers mosmcp/kadence-block-update-attributes.
 	 *
 	 * @return void
 	 */
@@ -211,7 +211,7 @@ class Kadence_Block_Write_Abilities {
 	}
 
 	/**
-	 * mosmcp/kadence-block-delete.
+	 * Registers mosmcp/kadence-block-delete.
 	 *
 	 * @return void
 	 */
@@ -243,7 +243,7 @@ class Kadence_Block_Write_Abilities {
 	}
 
 	/**
-	 * mosmcp/kadence-block-duplicate.
+	 * Registers mosmcp/kadence-block-duplicate.
 	 *
 	 * @return void
 	 */

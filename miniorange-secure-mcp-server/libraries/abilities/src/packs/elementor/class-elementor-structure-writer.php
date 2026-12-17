@@ -132,9 +132,9 @@ class Elementor_Structure_Writer {
 			$used = self::collect_ids( $tree );
 			self::regenerate_ids( $copy, $used );
 
-			$index         = (int) $path[ count( $path ) - 1 ];
-			$parent_path   = array_slice( $path, 0, -1 );
-			$inserted      = self::insert( $tree, $parent_path, $index + 1, $copy );
+			$index       = (int) $path[ count( $path ) - 1 ];
+			$parent_path = array_slice( $path, 0, -1 );
+			$inserted    = self::insert( $tree, $parent_path, $index + 1, $copy );
 
 			if ( is_wp_error( $inserted ) ) {
 				return $inserted;
@@ -176,7 +176,7 @@ class Elementor_Structure_Writer {
 				return new WP_Error( 'element_not_found', __( 'The element could not be read from the layout.', 'mosmcp-abilities' ) );
 			}
 
-			$target_id   = isset( $input['target_container_id'] ) ? trim( (string) $input['target_container_id'] ) : '';
+			$target_id    = isset( $input['target_container_id'] ) ? trim( (string) $input['target_container_id'] ) : '';
 			$has_position = array_key_exists( 'position', $input ) && '' !== trim( (string) $input['position'] );
 			$position     = $has_position ? absint( $input['position'] ) : null;
 
@@ -323,13 +323,13 @@ class Elementor_Structure_Writer {
 		$applied = Elementor_Write_Engine::apply_at(
 			$tree,
 			$parent_path,
-			static function ( array &$parent ) use ( $index, &$node ) {
-				if ( ! isset( $parent['elements'] ) || ! is_array( $parent['elements'] ) || ! isset( $parent['elements'][ $index ] ) ) {
+			static function ( array &$parent_node ) use ( $index, &$node ) {
+				if ( ! isset( $parent_node['elements'] ) || ! is_array( $parent_node['elements'] ) || ! isset( $parent_node['elements'][ $index ] ) ) {
 					return new WP_Error( 'invalid_path', __( 'Internal error: the element is no longer where it was found.', 'mosmcp-abilities' ) );
 				}
-				$node = $parent['elements'][ $index ];
-				unset( $parent['elements'][ $index ] );
-				$parent['elements'] = array_values( $parent['elements'] );
+				$node = $parent_node['elements'][ $index ];
+				unset( $parent_node['elements'][ $index ] );
+				$parent_node['elements'] = array_values( $parent_node['elements'] );
 				return true;
 			}
 		);
@@ -362,12 +362,12 @@ class Elementor_Structure_Writer {
 		return Elementor_Write_Engine::apply_at(
 			$tree,
 			$container_path,
-			static function ( array &$parent ) use ( $index, $node ) {
-				if ( ! isset( $parent['elements'] ) || ! is_array( $parent['elements'] ) ) {
-					$parent['elements'] = array();
+			static function ( array &$parent_node ) use ( $index, $node ) {
+				if ( ! isset( $parent_node['elements'] ) || ! is_array( $parent_node['elements'] ) ) {
+					$parent_node['elements'] = array();
 				}
-				$at = min( $index, count( $parent['elements'] ) );
-				array_splice( $parent['elements'], $at, 0, array( $node ) );
+				$at = min( $index, count( $parent_node['elements'] ) );
+				array_splice( $parent_node['elements'], $at, 0, array( $node ) );
 				return true;
 			}
 		);
@@ -462,9 +462,9 @@ class Elementor_Structure_Writer {
 	 * @return void
 	 */
 	public static function regenerate_ids( array &$node, array &$used ) {
-		$id           = self::mint_id( $used );
-		$used[ $id ]  = true;
-		$node['id']   = $id;
+		$id          = self::mint_id( $used );
+		$used[ $id ] = true;
+		$node['id']  = $id;
 
 		if ( ! empty( $node['elements'] ) && is_array( $node['elements'] ) ) {
 			foreach ( $node['elements'] as $index => $child ) {

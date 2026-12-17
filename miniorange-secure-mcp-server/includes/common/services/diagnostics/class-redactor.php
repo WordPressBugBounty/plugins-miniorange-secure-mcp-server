@@ -43,10 +43,10 @@ class Redactor {
 		}
 
 		$patterns = array(
-			'/(authorization\s*[:=]\s*)(?:bearer\s+|basic\s+)?[^\s"\',;]+/i'                     => '$1' . self::MASK,
-			'/\b(bearer|basic)\s+[A-Za-z0-9._~+\/=-]{8,}/i'                                      => '$1 ' . self::MASK,
+			'/(authorization\s*[:=]\s*)(?:bearer\s+|basic\s+)?[^\s"\',;]+/i' => '$1' . self::MASK,
+			'/\b(bearer|basic)\s+[A-Za-z0-9._~+\/=-]{8,}/i' => '$1 ' . self::MASK,
 			'/([?&](?:code|access_token|refresh_token|id_token|token|client_secret|state|code_challenge|code_verifier)=)[^&\s"\']+/i' => '$1' . self::MASK,
-			'/\b[A-Za-z0-9_-]{32,}\b/'                                                           => '[redacted-token]',
+			'/\b[A-Za-z0-9_-]{32,}\b/' => '[redacted-token]',
 		);
 
 		return (string) preg_replace( array_keys( $patterns ), array_values( $patterns ), $text );

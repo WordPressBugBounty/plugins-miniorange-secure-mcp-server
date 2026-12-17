@@ -98,7 +98,7 @@ class Pages_Pack extends Ability_Pack {
 			'mosmcp/page-create-draft',
 			array(
 				'label'         => __( 'Create Draft Page', 'mosmcp-abilities' ),
-				'description'   => __( 'Creates a new page as a draft, authored by the current user. The page is not published. Optionally set a parent page to create it as a sub-page.', 'mosmcp-abilities' ),
+				'description'   => __( 'Creates a new page as a draft, authored by the current user unless an author is given. The page is not published. Optionally set a parent page to create it as a sub-page.', 'mosmcp-abilities' ),
 				'category'      => self::CATEGORY,
 				'capability'    => 'edit_pages',
 				'annotations'   => self::annotations( false, false, false, false ),
@@ -109,6 +109,7 @@ class Pages_Pack extends Ability_Pack {
 						'content'   => Schema::str( __( 'Optional content/body of the new draft page.', 'mosmcp-abilities' ) . ' ' . Html_Policy::rule_summary() . ' ' . Schema::block_content_hint(), array( 'default' => '' ) ),
 						'parent_id' => Schema::int( __( 'Optional ID of a parent page, to create this as a sub-page.', 'mosmcp-abilities' ), array( 'minimum' => 1 ) ),
 						'slug'      => Schema::str( __( 'New URL slug. Omit to leave the address unchanged. Reduced to a URL-safe form, and a suffix is added if it is already taken.', 'mosmcp-abilities' ) ),
+						'author'    => Schema::author_input(),
 					),
 					array( 'title' )
 				),
@@ -120,6 +121,7 @@ class Pages_Pack extends Ability_Pack {
 						'slug'      => Schema::str( __( 'The URL slug as stored.', 'mosmcp-abilities' ) ),
 						'parent_id' => Schema::int(),
 						'edit_url'  => Schema::str(),
+						'author_id' => Schema::author_id_output(),
 						'warnings'  => Schema::warnings( __( 'Notes about the save, such as attributes that could not be kept or content that WordPress changed while saving.', 'mosmcp-abilities' ) ),
 					),
 					array( 'id', 'title', 'status' )
@@ -138,7 +140,7 @@ class Pages_Pack extends Ability_Pack {
 			'mosmcp/page-update',
 			array(
 				'label'         => __( 'Update Page', 'mosmcp-abilities' ),
-				'description'   => __( 'Edits the title, content and/or excerpt of an existing page, including pages authored by other users. Requires edit rights on that specific page, so a contributor still cannot edit a published page. Replaces the fields you pass and leaves the rest untouched; the page keeps its current status. If the post is built with Elementor, what visitors read comes from the Elementor layout rather than from this content, so change the text on the Elementor elements instead. This replaces a whole field with the text you supply. To change only part of the text, use mosmcp/content-replace-in-post instead: it is far cheaper on a long page and cannot lose formatting, shortcodes or block markup the way rewriting the whole field can.', 'mosmcp-abilities' ),
+				'description'   => __( 'Edits the title, content, excerpt and/or author of an existing page, including pages authored by other users. Requires edit rights on that specific page, so a contributor still cannot edit a published page. Replaces the fields you pass and leaves the rest untouched; the page keeps its current status. If the post is built with Elementor, what visitors read comes from the Elementor layout rather than from this content, so change the text on the Elementor elements instead. This replaces a whole field with the text you supply. To change only part of the text, use mosmcp/content-replace-in-post instead: it is far cheaper on a long page and cannot lose formatting, shortcodes or block markup the way rewriting the whole field can.', 'mosmcp-abilities' ),
 				'category'      => self::CATEGORY,
 				'capability'    => 'edit_page',
 				'cap_args'      => self::id_args(),
@@ -151,6 +153,7 @@ class Pages_Pack extends Ability_Pack {
 						'content' => Schema::str( __( 'New content for the page. Omit to keep the current content.', 'mosmcp-abilities' ) . ' ' . Html_Policy::rule_summary() . ' ' . Schema::block_content_hint() ),
 						'excerpt' => Schema::str( __( 'New excerpt for the page. Omit to keep the current excerpt; pass an empty string to clear it.', 'mosmcp-abilities' ) ),
 						'slug'    => Schema::str( __( 'New URL slug. Omit to leave the address unchanged. Reduced to a URL-safe form, and a suffix is added if it is already taken.', 'mosmcp-abilities' ) ),
+						'author'  => Schema::author_input( true ),
 					),
 					array( 'id' )
 				),
@@ -1088,7 +1091,7 @@ class Pages_Pack extends Ability_Pack {
 	 * Requires the page type's create capability in addition to edit_post on the
 	 * source (permission_extra).
 	 *
-	 * wp_insert_post enforces no capabilities of its own, so without this a user
+	 * Since wp_insert_post enforces no capabilities of its own, without this a user
 	 * who may edit a page could create new ones they have no right to.
 	 *
 	 * @return callable

@@ -12,6 +12,7 @@ namespace MoSMCP\Abilities\Packs\Core;
 use MoSMCP\Abilities\Ability;
 use MoSMCP\Abilities\Ability_Pack;
 use MoSMCP\Abilities\Packs\Core\Support\Core_Schema as Schema;
+use MoSMCP\Abilities\Packs\Core\Support\Direct_Uploads;
 use MoSMCP\Abilities\Packs\Site\Site_Support;
 use MoSMCP\Abilities\Support\Image_Geometry;
 
@@ -59,6 +60,7 @@ class Media_Tools_Pack extends Ability_Pack {
 			$this->list_missing_alt(),
 			$this->upload_link_create(),
 			$this->upload_link_status(),
+			$this->upload_direct_create(),
 		);
 	}
 
@@ -328,7 +330,7 @@ class Media_Tools_Pack extends Ability_Pack {
 			'mosmcp/media-upload-link-create',
 			array(
 				'label'         => __( 'Create Upload Link', 'mosmcp-abilities' ),
-				'description'   => __( 'Makes a link the person opens to upload a file you need — a logo, a photo, a PDF — straight into this site\'s media library. A file attached to the chat cannot reach the site, so this is how to get one. The page is in wp-admin behind their normal sign-in, works only for this account, and takes only what you allow. Then call mosmcp/media-upload-link-status for the new media IDs. Also known as: send me the file, upload from my computer, attach an image.', 'mosmcp-abilities' ),
+				'description'   => __( 'Makes a link the person opens to upload a file you need — a logo, a photo, a PDF — straight into this site\'s media library. A file attached to the chat cannot reach the site, so this is how to get one. The page is in wp-admin behind their normal sign-in, works only for this account, and takes only what you allow. Then call mosmcp/media-upload-link-status for the new media IDs. If you hold the file yourself and can send HTTP requests (from a terminal or your own code), mosmcp/media-upload-direct-create takes it without the person. Also known as: send me the file, upload from my computer, attach an image.', 'mosmcp-abilities' ),
 				'category'      => Media_Pack::CATEGORY,
 				'capability'    => 'upload_files',
 				'annotations'   => Site_Support::annotations( false, false, false, false ),
@@ -386,21 +388,21 @@ class Media_Tools_Pack extends Ability_Pack {
 			'mosmcp/media-upload-link-status',
 			array(
 				'label'         => __( 'Check Upload Link', 'mosmcp-abilities' ),
-				'description'   => __( 'Says whether the person has uploaded through a link from mosmcp/media-upload-link-create, and returns each new media item\'s ID, address and size. Read-only.', 'mosmcp-abilities' ),
+				'description'   => __( 'Says whether the person has uploaded through a link from mosmcp/media-upload-link-create, or whether a file reached an upload opened with mosmcp/media-upload-direct-create, and returns each new media item\'s ID, address and size. Read-only.', 'mosmcp-abilities' ),
 				'category'      => Media_Pack::CATEGORY,
 				'capability'    => 'upload_files',
 				'annotations'   => Site_Support::annotations( true, false, true, false ),
 				'execute'       => array( Media_Tools_Provider::class, 'upload_link_status' ),
 				'input_schema'  => Schema::object(
 					array(
-						'request_id' => Schema::str( __( 'From mosmcp/media-upload-link-create.', 'mosmcp-abilities' ) ),
+						'request_id' => Schema::str( __( 'From mosmcp/media-upload-link-create or mosmcp/media-upload-direct-create.', 'mosmcp-abilities' ) ),
 					),
 					array( 'request_id' )
 				),
 				'output_schema' => Schema::object(
 					array(
 						'request_id' => Schema::str(),
-						'status'     => Schema::str( __( '"waiting", "uploaded" or "expired".', 'mosmcp-abilities' ) ),
+						'status'     => Schema::str( __( '"waiting", "uploaded" or "expired"; "used" for a direct upload that was sent but refused.', 'mosmcp-abilities' ) ),
 						'purpose'    => Schema::str(),
 						'expires'    => Schema::str(),
 						'files'      => Schema::arr(
@@ -419,6 +421,58 @@ class Media_Tools_Pack extends Ability_Pack {
 						'notes'      => Schema::arr( Schema::str() ),
 					),
 					array( 'request_id', 'status' )
+				),
+			)
+		);
+	}
+
+	/**
+	 * Defines mosmcp/media-upload-direct-create.
+	 *
+	 * @return Ability
+	 */
+	private function upload_direct_create() {
+		return new Ability(
+			'mosmcp/media-upload-direct-create',
+			array(
+				'label'         => __( 'Open a Direct Upload', 'mosmcp-abilities' ),
+				'description'   => __( 'Opens a one-time address where you send a file you hold — one in your workspace, or one your code made — straight into this site\'s media library with an HTTP PUT. Use it only if you can send HTTP requests yourself, for example from a terminal; for a file already on the web use mosmcp/media-upload-from-url, and to have the person upload it use mosmcp/media-upload-link-create. Returns upload_url, the headers to send and a ready curl command; the reply to the upload is the new media item, as mosmcp/media-upload-from-url returns it. The address takes one file, for 30 minutes, for this account only, and only types this site accepts within its upload limit. Also known as: upload a local file, upload with curl, send the file\'s bytes.', 'mosmcp-abilities' ),
+				'category'      => Media_Pack::CATEGORY,
+				'capability'    => 'upload_files',
+				// Opening it is what lets a file in, so it counts as a write (approvals hold it).
+				'annotations'   => Site_Support::annotations( false, false, false, false ),
+				'execute'       => array( Media_Tools_Provider::class, 'upload_direct_create' ),
+				'input_schema'  => Schema::object(
+					array_merge(
+						array(
+							'filename' => Schema::str( __( 'Name to save the file as, with its extension, e.g. "blue-lighthouse.png". The extension must be a type this site accepts; the contents are checked when the file arrives.', 'mosmcp-abilities' ) ),
+							'size'     => Schema::int(
+								__( 'The file\'s size in bytes, if you know it, so a file over the site\'s upload limit is refused now rather than after sending.', 'mosmcp-abilities' ),
+								array( 'minimum' => 1 )
+							),
+						),
+						Media_Pack::upload_common_props()
+					),
+					array( 'filename' )
+				),
+				'output_schema' => Schema::object(
+					array(
+						'request_id' => Schema::str( __( 'Pass to mosmcp/media-upload-link-status to check on it later.', 'mosmcp-abilities' ) ),
+						'upload_url' => Schema::str( __( 'Where to send the file.', 'mosmcp-abilities' ) ),
+						'method'     => Schema::str( __( '"PUT". POST works too, where a firewall refuses PUT.', 'mosmcp-abilities' ) ),
+						'headers'    => Schema::object(
+							array(
+								'Content-Type' => Schema::str(),
+								Direct_Uploads::TOKEN_HEADER => Schema::str(),
+							)
+						),
+						'max_bytes'  => Schema::int( __( 'Largest file this site takes.', 'mosmcp-abilities' ) ),
+						'expires'    => Schema::str(),
+						'curl'       => Schema::str( __( 'A ready command; put the file\'s path after the @.', 'mosmcp-abilities' ) ),
+						'warnings'   => Schema::warnings(),
+						'notes'      => Schema::arr( Schema::str() ),
+					),
+					array( 'request_id', 'upload_url', 'method', 'headers' )
 				),
 			)
 		);

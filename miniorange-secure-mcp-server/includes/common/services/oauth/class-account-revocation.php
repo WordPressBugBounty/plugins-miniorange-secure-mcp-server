@@ -8,6 +8,7 @@
 namespace MoSMCP\Common\Services\OAuth;
 
 use MoSMCP\Common\Migration\Migration;
+use MoSMCP\Common\Repositories\NHI_Store;
 use MoSMCP\Common\Repositories\Store;
 use MoSMCP\Common\Services\Diagnostics\Test_Token;
 use MoSMCP\Common\Services\Logging\Debug_Logger;
@@ -119,6 +120,43 @@ class Account_Revocation {
 		add_action( 'wpmu_delete_user', array( __CLASS__, 'on_delete' ) );
 		// Fires on the site the user leaves, also for each of their sites when deleted from the network.
 		add_action( 'remove_user_from_blog', array( __CLASS__, 'on_remove_from_site' ) );
+		// A direct upload's file comes without a bearer token: hold it to the same rules.
+		add_filter( 'mosmcp_direct_upload_allowed', array( __CLASS__, 'direct_upload_allowed' ), 10, 2 );
+	}
+
+	/**
+	 * `mosmcp_direct_upload_allowed`: refuses a direct upload whose right to be used ended
+	 * after it was opened, as a bearer token would be refused. That is when its account
+	 * has been signed out (a password change the person didn't keep AI apps connected
+	 * through, removal from the site, deletion), when the AI app that opened it no longer
+	 * holds a token for that account (its connection revoked), or when the ability is no
+	 * longer allowed for the account's roles (which also covers a role change, now that
+	 * one keeps AI apps connected).
+	 *
+	 * @param mixed $allowed Whether it may be used so far.
+	 * @param mixed $upload  The upload (the abilities library's Upload_Requests::create_direct()).
+	 * @return bool
+	 */
+	public static function direct_upload_allowed( $allowed, $upload ) {
+		if ( true !== $allowed || ! is_array( $upload ) ) {
+			return false;
+		}
+		$user_id = isset( $upload['user'] ) ? (int) $upload['user'] : 0;
+
+		if ( self::is_signed_out( $user_id, isset( $upload['created'] ) ? (int) $upload['created'] : 0, true ) ) {
+			return false;
+		}
+
+		// Opened through an AI app's connection (not, say, WP-CLI): that connection must still stand.
+		$client_id = isset( $upload['context']['client_id'] ) ? (string) $upload['context']['client_id'] : '';
+		if ( '' !== $client_id && ! Store::client_has_token( $client_id, $user_id ) ) {
+			return false;
+		}
+
+		$user      = get_userdata( $user_id );
+		$abilities = NHI_Store::resolve_for_roles( $user ? (array) $user->roles : array() );
+		$ability   = isset( $upload['ability'] ) ? (string) $upload['ability'] : '';
+		return null === $abilities || in_array( $ability, $abilities, true );
 	}
 
 	/**

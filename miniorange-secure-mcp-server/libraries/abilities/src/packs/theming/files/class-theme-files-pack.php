@@ -296,7 +296,7 @@ class Theme_Files_Pack extends Ability_Pack {
 		return $this->ability(
 			'mosmcp/theme-file-edit',
 			__( 'Edit Theme File', 'mosmcp-abilities' ),
-			__( 'Changes one passage inside a theme file — for example a function in functions.php or a rule in style.css — without rewriting the rest. The change goes into the theme draft, never the live theme. Refuses when the text is missing or appears more than once unless replace_all is set; PHP is checked for syntax errors, JSON for validity and templates for balanced blocks before the change is accepted. Also known as: edit functions.php, change CSS, modify theme code, add custom code.', 'mosmcp-abilities' ),
+			__( 'Changes one passage inside a theme file — for example a function in functions.php or a rule in style.css — without rewriting the rest. The change goes into the theme draft; nothing goes live until the draft is published with mosmcp/theme-draft-publish. Refuses when the text is missing or appears more than once unless replace_all is set; PHP is checked for syntax errors, JSON for validity and templates for balanced blocks before the change is accepted. Also known as: edit functions.php, change CSS, modify theme code, add custom code.', 'mosmcp-abilities' ),
 			'edit_theme_options',
 			array( Theme_Files_Provider::class, 'file_edit' ),
 			Site_Support::annotations( false, false, false, false ),
@@ -328,7 +328,7 @@ class Theme_Files_Pack extends Ability_Pack {
 		return $this->ability(
 			'mosmcp/theme-file-write',
 			__( 'Write Theme File', 'mosmcp-abilities' ),
-			__( 'Writes a whole theme file, creating it if it does not exist — for example a new stylesheet or an include for functions.php. The file goes into the theme draft, never the live theme, after the same syntax, JSON and block checks as an edit. To change part of an existing file, mosmcp/theme-file-edit is safer.', 'mosmcp-abilities' ),
+			__( 'Writes a whole theme file, creating it if it does not exist — for example a new stylesheet or an include for functions.php. The file goes into the theme draft after the same syntax, JSON and block checks as an edit; nothing goes live until the draft is published with mosmcp/theme-draft-publish. To change part of an existing file, mosmcp/theme-file-edit is safer.', 'mosmcp-abilities' ),
 			'edit_theme_options',
 			array( Theme_Files_Provider::class, 'file_write' ),
 			Site_Support::annotations( false, false, true, false ),

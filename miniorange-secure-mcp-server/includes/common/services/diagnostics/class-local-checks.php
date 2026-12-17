@@ -159,12 +159,12 @@ class Local_Checks {
 	 *
 	 * @param string   $id    Row id.
 	 * @param string   $label Row label.
-	 * @param callable $fn    Returns a verdict.
+	 * @param callable $check Returns a verdict.
 	 * @return array
 	 */
-	private static function guard( $id, $label, callable $fn ) {
+	private static function guard( $id, $label, callable $check ) {
 		try {
-			$verdict = $fn();
+			$verdict = $check();
 		} catch ( \Throwable $e ) {
 			/* translators: %s: error message. */
 			$verdict = Response_Classifier::verdict( Response_Classifier::FAIL, 'check_error', sprintf( __( 'This check could not run: %s', 'miniorange-secure-mcp-server' ), Redactor::redact_text( substr( $e->getMessage(), 0, 200 ) ) ) );
@@ -391,16 +391,16 @@ class Local_Checks {
 	 */
 	private static function http_rows( array $res ) {
 		$labels = array(
-			'mcp_health'                     => __( 'REST API reachable (/wp-json/ and ?rest_route=)', 'miniorange-secure-mcp-server' ),
-			'mcp_json_passthrough'           => __( 'MCP endpoint answers 401 without a valid token', 'miniorange-secure-mcp-server' ),
-			'auth_header_passthrough'        => __( 'Authorization header reaches WordPress', 'miniorange-secure-mcp-server' ),
-			'oauth_registration_endpoint'    => __( 'Client registration endpoint', 'miniorange-secure-mcp-server' ),
-			'oauth_token_endpoint'           => __( 'Token endpoint', 'miniorange-secure-mcp-server' ),
-			'oauth_authorization_endpoint'   => __( 'Authorization endpoint', 'miniorange-secure-mcp-server' ),
+			'mcp_health'                   => __( 'REST API reachable (/wp-json/ and ?rest_route=)', 'miniorange-secure-mcp-server' ),
+			'mcp_json_passthrough'         => __( 'MCP endpoint answers 401 without a valid token', 'miniorange-secure-mcp-server' ),
+			'auth_header_passthrough'      => __( 'Authorization header reaches WordPress', 'miniorange-secure-mcp-server' ),
+			'oauth_registration_endpoint'  => __( 'Client registration endpoint', 'miniorange-secure-mcp-server' ),
+			'oauth_token_endpoint'         => __( 'Token endpoint', 'miniorange-secure-mcp-server' ),
+			'oauth_authorization_endpoint' => __( 'Authorization endpoint', 'miniorange-secure-mcp-server' ),
 		);
 
-		$none   = Response_Classifier::response( 0, array(), '', 'no response' );
-		$get    = function ( $key ) use ( $res, $none ) {
+		$none = Response_Classifier::response( 0, array(), '', 'no response' );
+		$get  = function ( $key ) use ( $res, $none ) {
 			return isset( $res[ $key ] ) ? $res[ $key ] : $none;
 		};
 
@@ -409,21 +409,21 @@ class Local_Checks {
 		$mcp      = Response_Classifier::classify_mcp_endpoint( $get( 'mcp' ) );
 
 		$verdicts = array(
-			'mcp_health'                     => Setup_Evaluator::evaluate_rest_paths( $pretty, $fallback ),
-			'mcp_json_passthrough'           => $mcp['mcp'],
-			'auth_header_passthrough'        => $mcp['auth_header'],
-			'oauth_registration_endpoint'    => Response_Classifier::classify_oauth_error( $get( 'register' ) ),
-			'oauth_token_endpoint'           => Response_Classifier::classify_oauth_error( $get( 'token' ) ),
-			'oauth_authorization_endpoint'   => Response_Classifier::classify_authorize( $get( 'authorize' ) ),
+			'mcp_health'                   => Setup_Evaluator::evaluate_rest_paths( $pretty, $fallback ),
+			'mcp_json_passthrough'         => $mcp['mcp'],
+			'auth_header_passthrough'      => $mcp['auth_header'],
+			'oauth_registration_endpoint'  => Response_Classifier::classify_oauth_error( $get( 'register' ) ),
+			'oauth_token_endpoint'         => Response_Classifier::classify_oauth_error( $get( 'token' ) ),
+			'oauth_authorization_endpoint' => Response_Classifier::classify_authorize( $get( 'authorize' ) ),
 		);
 
 		$status_for = array(
-			'mcp_health'                     => 'health_pretty',
-			'mcp_json_passthrough'           => 'mcp',
-			'auth_header_passthrough'        => 'mcp',
-			'oauth_registration_endpoint'    => 'register',
-			'oauth_token_endpoint'           => 'token',
-			'oauth_authorization_endpoint'   => 'authorize',
+			'mcp_health'                   => 'health_pretty',
+			'mcp_json_passthrough'         => 'mcp',
+			'auth_header_passthrough'      => 'mcp',
+			'oauth_registration_endpoint'  => 'register',
+			'oauth_token_endpoint'         => 'token',
+			'oauth_authorization_endpoint' => 'authorize',
 		);
 
 		$rows = array();

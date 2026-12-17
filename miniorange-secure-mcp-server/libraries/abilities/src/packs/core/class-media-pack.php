@@ -81,11 +81,11 @@ class Media_Pack extends Ability_Pack {
 	}
 
 	/**
-	 * Input fields both upload abilities share.
+	 * Input fields every upload ability shares (Media_Tools_Pack's direct upload too).
 	 *
 	 * @return array<string, array<string, mixed>>
 	 */
-	private static function upload_common_props() {
+	public static function upload_common_props() {
 		return array(
 			'title'             => Schema::str( __( 'Title for the media item. Defaults to the filename without its extension.', 'mosmcp-abilities' ) ),
 			'alt_text'          => Schema::str( __( 'Alternative text, read aloud by screen readers and shown when an image cannot load. Always worth setting for images.', 'mosmcp-abilities' ) ),
@@ -143,7 +143,7 @@ class Media_Pack extends Ability_Pack {
 			'mosmcp/media-upload-file',
 			array(
 				'label'         => __( 'Add Media From File Contents', 'mosmcp-abilities' ),
-				'description'   => __( 'Adds a file to the media library from base64-encoded contents, for when the file is not available at a URL. Returns the new attachment_id. The real file type is detected from the contents and must be one this site accepts, and the size must be within the site upload limit.', 'mosmcp-abilities' ),
+				'description'   => __( 'Adds a file to the media library from base64-encoded contents, for when the file is not available at a URL. Only for small files: a model copying base64 corrupts larger ones, so for a file you hold, open a direct upload with mosmcp/media-upload-direct-create if you can send HTTP requests. Returns the new attachment_id. The real file type is detected from the contents and must be one this site accepts, and the size must be within the site upload limit.', 'mosmcp-abilities' ),
 				'category'      => self::CATEGORY,
 				'capability'    => 'upload_files',
 				'annotations'   => self::annotations( false, false, false, false ),

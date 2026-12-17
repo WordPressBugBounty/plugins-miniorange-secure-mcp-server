@@ -13,6 +13,8 @@ use WP_Error;
 use MoSMCP\Abilities\Packs\Theming\Blocktheme\Block_Templates;
 use MoSMCP\Abilities\Packs\Theming\Identity\Site_Identity;
 use MoSMCP\Abilities\Packs\Theming\Theme_Support;
+use MoSMCP\Abilities\Naming;
+use MoSMCP\Abilities\Config;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -149,6 +151,10 @@ class Theme_Draft_Provider {
 			return $draft;
 		}
 
+		if ( Theme_Draft::touches_php( $draft ) && ! self::agent_may_publish() ) {
+			return self::lint_only_check( $draft );
+		}
+
 		$token = Theme_Draft::ensure_token( $draft );
 		Theme_Draft::save( $draft );
 
@@ -163,6 +169,80 @@ class Theme_Draft_Provider {
 		}
 
 		return $health;
+	}
+
+	/**
+	 * Whether the calling agent is granted mosmcp/theme-draft-publish.
+	 *
+	 * @return bool
+	 */
+	private static function agent_may_publish() {
+		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound -- Prefixed via Config::prefix(); the library's prefix is host-configurable and cannot be a literal.
+		$allowed = apply_filters( Config::prefix() . '_overview_ability_access', null );
+
+		return is_array( $allowed ) && in_array( Naming::name( 'mosmcp/theme-draft-publish' ), $allowed, true );
+	}
+
+	/**
+	 * Syntax-checks the draft's changed PHP without running it.
+	 *
+	 * @param array<string, mixed> $draft Draft.
+	 * @return array<string, mixed>
+	 */
+	private static function lint_only_check( array $draft ) {
+		$workspace = Theme_Draft::workspace_path( $draft );
+		$checks    = array();
+		$ok        = true;
+
+		foreach ( array_keys( (array) $draft['files']['touched'] ) as $relative ) {
+			if ( 'php' !== Theme_Support::extension( (string) $relative ) ) {
+				continue;
+			}
+			$path = '' === $workspace ? '' : trailingslashit( $workspace ) . ltrim( (string) $relative, '/' );
+			if ( '' === $path || ! is_file( $path ) ) {
+				continue;
+			}
+
+			$check = array(
+				'page'        => (string) $relative,
+				'status'      => 'ok',
+				'http_status' => 0,
+				'message'     => '',
+				'file'        => (string) $relative,
+				'line'        => 0,
+			);
+
+			// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Reading a local draft file to tokenize it, not a remote resource.
+			$source = file_get_contents( $path );
+			if ( false === $source ) {
+				$check['status']  = 'unverified';
+				$check['message'] = __( 'This file could not be read, so it was not syntax-checked.', 'mosmcp-abilities' );
+				$checks[]         = $check;
+				continue;
+			}
+			try {
+				token_get_all( $source, TOKEN_PARSE );
+			} catch ( \Error $e ) {
+				$ok               = false;
+				$check['status']  = 'fatal';
+				$check['message'] = Theme_Health::readable_message( $e->getMessage() );
+				$check['line']    = (int) $e->getLine();
+			}
+
+			$checks[] = $check;
+		}
+
+		return array(
+			'ok'         => $ok,
+			'conclusive' => false,
+			'target'     => 'draft (syntax only)',
+			'checks'     => $checks,
+			'conflicts'  => Theme_Publisher::conflicts( $draft ),
+			'warnings'   => Block_Templates::deleted_pattern_warnings( $draft ),
+			'note'       => $ok
+				? __( 'This draft changes one or more PHP files, and a check does not run a draft\'s PHP unless the agent is allowed to publish, so it was syntax-checked but not run: every changed PHP file parses without a syntax error. A syntax check cannot catch errors that only appear when the code runs. The full check, which loads the site with the draft applied, runs at publish time.', 'mosmcp-abilities' )
+				: __( 'This draft changes one or more PHP files, and a check does not run a draft\'s PHP unless the agent is allowed to publish, so it was syntax-checked but not run, and at least one changed PHP file has a syntax error — see the files listed. Fix it before publishing.', 'mosmcp-abilities' ),
+		);
 	}
 
 	/**

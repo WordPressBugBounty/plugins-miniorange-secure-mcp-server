@@ -38,16 +38,16 @@ class Media_Batch {
 	/**
 	 * Reads ids, cursor and batch from ability input.
 	 *
-	 * @param array<string, mixed> $input   Input.
-	 * @param int                  $default Batch size when none is given.
-	 * @param int                  $max     Largest batch allowed.
+	 * @param array<string, mixed> $input         Input.
+	 * @param int                  $default_batch Batch size when none is given.
+	 * @param int                  $max           Largest batch allowed.
 	 * @return array{only:int[], cursor:int, batch:int}
 	 */
-	public static function read( array $input, $default, $max ) {
+	public static function read( array $input, $default_batch, $max ) {
 		return array(
 			'only'   => isset( $input['ids'] ) && is_array( $input['ids'] ) ? array_values( array_unique( array_filter( array_map( 'absint', $input['ids'] ) ) ) ) : array(),
 			'cursor' => isset( $input['cursor'] ) ? max( 0, (int) $input['cursor'] ) : 0,
-			'batch'  => isset( $input['batch'] ) ? max( 1, min( (int) $max, (int) $input['batch'] ) ) : (int) $default,
+			'batch'  => isset( $input['batch'] ) ? max( 1, min( (int) $max, (int) $input['batch'] ) ) : (int) $default_batch,
 		);
 	}
 
@@ -92,10 +92,10 @@ class Media_Batch {
 				}
 				$where .= ' AND (' . implode( ' OR ', $match ) . ')';
 			}
-			// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Keyset paging by ID over attachments, which WP_Query cannot express; $where holds only placeholders.
+			// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- Keyset paging by ID over attachments, which WP_Query cannot express; $where holds only placeholders.
 			$ids   = array_map( 'intval', (array) $wpdb->get_col( $wpdb->prepare( "SELECT ID FROM {$wpdb->posts} WHERE {$where} ORDER BY ID ASC LIMIT %d", array_merge( $args, array( $batch ) ) ) ) );
 			$total = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$wpdb->posts} WHERE {$where}", $args ) );
-			// phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+			// phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
 		}
 
 		$left = max( 0, $total - count( $ids ) );
@@ -114,7 +114,7 @@ class Media_Batch {
 	 * at the first one not handled.
 	 *
 	 * @param array{ids:int[], left:int, next_cursor:int, done:bool} $page    From next().
-	 * @param int                                                     $handled Items handled, in order.
+	 * @param int                                                    $handled Items handled, in order.
 	 * @return array{ids:int[], left:int, next_cursor:int, done:bool}
 	 */
 	public static function stop_after( array $page, $handled ) {

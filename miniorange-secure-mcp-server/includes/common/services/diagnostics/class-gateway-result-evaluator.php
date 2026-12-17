@@ -362,7 +362,7 @@ class Gateway_Result_Evaluator {
 				/* translators: %s: gateway IP address. */
 				? sprintf( __( 'Gateway IP %s', 'miniorange-secure-mcp-server' ), $ip )
 				: __( 'Gateway (default route)', 'miniorange-secure-mcp-server' );
-			$meta  = array( 'ip' => $ip );
+			$meta = array( 'ip' => $ip );
 
 			if ( isset( $entry['probed'] ) && false === $entry['probed'] ) {
 				$rows[] = self::row( 'gateway_egress_' . $i, $label, Response_Classifier::verdict( Response_Classifier::SKIP, 'not_probed', __( 'This IP was not probed individually. Allowlist it anyway.', 'miniorange-secure-mcp-server' ) ), $meta );

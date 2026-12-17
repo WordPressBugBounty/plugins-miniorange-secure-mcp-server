@@ -108,7 +108,7 @@ class Reports_Abilities {
 	 * Resolves period/date_min/date_max input into a concrete [date_min, date_max]
 	 * pair. Exactly one of period, or the date_min+date_max pair, is required.
 	 *
-	 * @param array<string, mixed> $input
+	 * @param array<string, mixed> $input Ability input.
 	 * @return array{0:string,1:string}|WP_Error
 	 */
 	private static function resolve_date_range( array $input ) {
@@ -137,6 +137,8 @@ class Reports_Abilities {
 	}
 
 	/**
+	 * Converts a named period into a [date_min, date_max] pair.
+	 *
 	 * @param string $period One of self::PERIODS.
 	 * @return array{0:string,1:string}
 	 */
@@ -167,11 +169,14 @@ class Reports_Abilities {
 	}
 
 	/*
-	-------------------------------------------------------------------- *
+	 * --------------------------------------------------------------------
 	 * Sales
-	 * -------------------------------------------------------------------- */
+	 * --------------------------------------------------------------------
+	 */
 
 	/**
+	 * Registers the mosmcp/report-sales ability.
+	 *
 	 * @return void
 	 */
 	private static function register_sales() {
@@ -263,7 +268,9 @@ class Reports_Abilities {
 	}
 
 	/**
-	 * @param array<string, mixed> $input
+	 * Executes the mosmcp/report-sales ability.
+	 *
+	 * @param array<string, mixed> $input Ability input.
 	 * @return array<string, mixed>|WP_Error
 	 */
 	public static function report_sales( $input = array() ) {
@@ -302,7 +309,7 @@ class Reports_Abilities {
 		$refunds = self::refunds_in_range( $date_min, $date_max, $statuses, $orders );
 		$totals  = self::aggregate_sales( $orders, $refunds, $product_filter, $category_filter, $category_product_ids );
 
-		$days          = max( 1, ( strtotime( $date_max ) - strtotime( $date_min ) ) / DAY_IN_SECONDS + 1 );
+		$days = max( 1, ( strtotime( $date_max ) - strtotime( $date_min ) ) / DAY_IN_SECONDS + 1 );
 		// WooCommerce floors tax at 0 here (refunds of older orders can make it negative).
 		$net_sales     = $totals['total_sales'] - max( 0.0, $totals['total_tax'] ) - $totals['total_shipping'];
 		$average_sales = $net_sales / $days;
@@ -566,6 +573,8 @@ class Reports_Abilities {
 	}
 
 	/**
+	 * Whether a line item passes the product and category filters.
+	 *
 	 * @param \WC_Order_Item_Product $item                 The line item.
 	 * @param int                    $product_filter       Product ID to match, or 0 for no filter.
 	 * @param int                    $category_filter      Category ID to match, or 0 for no filter.
@@ -605,11 +614,14 @@ class Reports_Abilities {
 	}
 
 	/*
-	-------------------------------------------------------------------- *
+	 * --------------------------------------------------------------------
 	 * Top sellers
-	 * -------------------------------------------------------------------- */
+	 * --------------------------------------------------------------------
+	 */
 
 	/**
+	 * Registers the mosmcp/report-top-sellers ability.
+	 *
 	 * @return void
 	 */
 	private static function register_top_sellers() {
@@ -675,7 +687,9 @@ class Reports_Abilities {
 	}
 
 	/**
-	 * @param array<string, mixed> $input
+	 * Executes the mosmcp/report-top-sellers ability.
+	 *
+	 * @param array<string, mixed> $input Ability input.
 	 * @return array<string, mixed>|WP_Error
 	 */
 	public static function report_top_sellers( $input = array() ) {
@@ -767,11 +781,14 @@ class Reports_Abilities {
 	}
 
 	/*
-	-------------------------------------------------------------------- *
+	 * --------------------------------------------------------------------
 	 * Orders totals
-	 * -------------------------------------------------------------------- */
+	 * --------------------------------------------------------------------
+	 */
 
 	/**
+	 * Registers the mosmcp/report-orders ability.
+	 *
 	 * @return void
 	 */
 	private static function register_orders() {
@@ -832,7 +849,9 @@ class Reports_Abilities {
 	}
 
 	/**
-	 * @param array<string, mixed> $input
+	 * Executes the mosmcp/report-orders ability.
+	 *
+	 * @param array<string, mixed> $input Ability input.
 	 * @return array<string, mixed>|WP_Error
 	 */
 	public static function report_orders( $input = array() ) {
@@ -891,11 +910,14 @@ class Reports_Abilities {
 	}
 
 	/*
-	-------------------------------------------------------------------- *
+	 * --------------------------------------------------------------------
 	 * Products totals
-	 * -------------------------------------------------------------------- */
+	 * --------------------------------------------------------------------
+	 */
 
 	/**
+	 * Registers the mosmcp/report-products ability.
+	 *
 	 * @return void
 	 */
 	private static function register_products() {
@@ -947,7 +969,9 @@ class Reports_Abilities {
 	}
 
 	/**
-	 * @param array<string, mixed> $input
+	 * Executes the mosmcp/report-products ability.
+	 *
+	 * @param array<string, mixed> $input Ability input.
 	 * @return array<string, mixed>
 	 */
 	public static function report_products( $input = array() ) {
@@ -985,11 +1009,14 @@ class Reports_Abilities {
 	}
 
 	/*
-	-------------------------------------------------------------------- *
+	 * --------------------------------------------------------------------
 	 * Customers totals
-	 * -------------------------------------------------------------------- */
+	 * --------------------------------------------------------------------
+	 */
 
 	/**
+	 * Registers the mosmcp/report-customers ability.
+	 *
 	 * @return void
 	 */
 	private static function register_customers() {
@@ -1041,7 +1068,9 @@ class Reports_Abilities {
 	}
 
 	/**
-	 * @param array<string, mixed> $input
+	 * Executes the mosmcp/report-customers ability.
+	 *
+	 * @param array<string, mixed> $input Ability input.
 	 * @return array<string, mixed>
 	 */
 	public static function report_customers( $input = array() ) {
@@ -1073,11 +1102,14 @@ class Reports_Abilities {
 	}
 
 	/*
-	-------------------------------------------------------------------- *
+	 * --------------------------------------------------------------------
 	 * Coupon usage
-	 * -------------------------------------------------------------------- */
+	 * --------------------------------------------------------------------
+	 */
 
 	/**
+	 * Registers the mosmcp/report-coupon-usage ability.
+	 *
 	 * @return void
 	 */
 	private static function register_coupon_usage() {
@@ -1143,7 +1175,9 @@ class Reports_Abilities {
 	}
 
 	/**
-	 * @param array<string, mixed> $input
+	 * Executes the mosmcp/report-coupon-usage ability.
+	 *
+	 * @param array<string, mixed> $input Ability input.
 	 * @return array<string, mixed>|WP_Error
 	 */
 	public static function report_coupon_usage( $input = array() ) {

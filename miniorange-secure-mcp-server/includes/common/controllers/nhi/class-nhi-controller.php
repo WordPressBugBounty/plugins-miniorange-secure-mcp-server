@@ -249,7 +249,7 @@ class NHI_Controller extends Abstract_Admin_Controller {
 		$wp_roles = wp_roles();
 		if ( $wp_roles && is_array( $wp_roles->roles ) ) {
 			foreach ( $wp_roles->roles as $slug => $role ) {
-				$caps = isset( $role['capabilities'] ) && is_array( $role['capabilities'] ) ? array_filter( $role['capabilities'] ) : array();
+				$caps    = isset( $role['capabilities'] ) && is_array( $role['capabilities'] ) ? array_filter( $role['capabilities'] ) : array();
 				$roles[] = array(
 					'slug'         => (string) $slug,
 					'name'         => isset( $role['name'] ) ? translate_user_role( (string) $role['name'] ) : (string) $slug,

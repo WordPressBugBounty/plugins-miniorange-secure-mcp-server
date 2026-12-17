@@ -28,7 +28,7 @@ use WP_REST_Response;
 class Debug_Controller extends Abstract_Admin_Controller {
 
 	/**
-	 * admin-post.php action name that routes to download_logs().
+	 * Action name for admin-post.php that routes to download_logs().
 	 */
 	const DOWNLOAD_ACTION = 'mosmcp_download_debug_logs';
 

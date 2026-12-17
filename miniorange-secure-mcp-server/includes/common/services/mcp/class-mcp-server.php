@@ -41,6 +41,16 @@ class MCP_Server {
 	const ERROR_DETAILS_MAX = 4000;
 
 	/**
+	 * MCP tool hints, by the annotation key an ability declares them under.
+	 */
+	const ANNOTATION_HINTS = array(
+		'readonly'    => 'readOnlyHint',
+		'destructive' => 'destructiveHint',
+		'idempotent'  => 'idempotentHint',
+		'open_world'  => 'openWorldHint',
+	);
+
+	/**
 	 * Ability names the current NHI client is allowed to use.
 	 * NULL means all abilities are permitted.
 	 *
@@ -91,7 +101,7 @@ class MCP_Server {
 	/**
 	 * Whether the exposure-narrowed warning has already been emitted this request.
 	 *
-	 * exposed_abilities() also runs on every tools/call, and the condition cannot
+	 * The exposed_abilities() also runs on every tools/call, and the condition cannot
 	 * change within a request, so repeating the warning would be pure noise.
 	 *
 	 * @var bool
@@ -446,6 +456,8 @@ class MCP_Server {
 	}
 
 	/**
+	 * Builds the result of an `initialize` request.
+	 *
 	 * @param array<string, mixed> $params The `initialize` request params.
 	 * @return array<string, mixed>
 	 */
@@ -489,6 +501,8 @@ class MCP_Server {
 	}
 
 	/**
+	 * Builds the result of a `tools/list` request.
+	 *
 	 * @return array<string, mixed>
 	 */
 	private static function list_tools() {
@@ -615,8 +629,10 @@ class MCP_Server {
 	}
 
 	/**
-	 * @param mixed                $id
-	 * @param array<string, mixed> $params
+	 * Runs a `tools/call` request against the matching exposed ability.
+	 *
+	 * @param mixed                $id     JSON-RPC request id.
+	 * @param array<string, mixed> $params The `tools/call` request params.
 	 * @return array<string, mixed>
 	 */
 	private static function call_tool( $id, array $params ) {
@@ -927,6 +943,8 @@ class MCP_Server {
 	}
 
 	/**
+	 * Abilities exposed as MCP tools after filters and access checks.
+	 *
 	 * @return \WP_Ability[]
 	 */
 	private static function exposed_abilities() {
@@ -934,7 +952,11 @@ class MCP_Server {
 
 		$registry_total = count( $abilities );
 
-		/** @param \WP_Ability[] $abilities */
+		/**
+		 * Filters the abilities exposed as MCP tools.
+		 *
+		 * @param \WP_Ability[] $abilities Registered abilities.
+		 */
 		$abilities = apply_filters( 'mosmcp_exposed_abilities', $abilities );
 
 		// A filter returning a non-array is treated as having removed everything,
@@ -1118,7 +1140,9 @@ class MCP_Server {
 	}
 
 	/**
-	 * @param \WP_Ability $ability
+	 * Converts an ability into an MCP tool definition.
+	 *
+	 * @param \WP_Ability $ability Ability to convert.
 	 * @return array<string, mixed>
 	 */
 	private static function ability_to_tool( $ability ) {
@@ -1131,13 +1155,9 @@ class MCP_Server {
 			'inputSchema' => self::wrap_input_schema( $ability->get_input_schema() ),
 		);
 
-		// Emit behavioral hints only for abilities we can vouch for — WordPress core
-		// and this plugin's own abilities. For those, all four hints are always set as
-		// booleans (never null). Third-party abilities are left untouched: we don't
-		// guess hints on their behalf (their author can declare their own annotations).
-		$namespace = strtolower( (string) strstr( $name, '/', true ) );
-		if ( in_array( $namespace, array( 'core', 'mosmcp' ), true ) ) {
-			$tool['annotations'] = self::map_annotations( $ability );
+		$annotations = self::tool_annotations( $ability );
+		if ( $annotations ) {
+			$tool['annotations'] = $annotations;
 		}
 
 		return $tool;
@@ -1218,7 +1238,9 @@ class MCP_Server {
 	}
 
 	/**
-	 * @param array $schema
+	 * Wraps an ability's input schema as the tool's object input schema.
+	 *
+	 * @param array $schema Ability input schema.
 	 * @return array<string, mixed>
 	 */
 	private static function wrap_input_schema( $schema ) {
@@ -1303,52 +1325,119 @@ class MCP_Server {
 	/**
 	 * Whether an ability can destroy data, as far as this site can tell.
 	 *
-	 * The same hint AI clients get for WordPress core and this plugin's own
-	 * abilities. Any other ability counts only when its author declared it, so a
-	 * warning is never guessed for something we know nothing about.
+	 * The destructive hint AI clients are given (see tool_annotations()), so a
+	 * warning is never guessed for an ability whose author declared nothing.
 	 *
 	 * @param \WP_Ability $ability The ability.
 	 * @return bool
 	 */
 	public static function is_destructive( $ability ) {
-		$namespace = strtolower( (string) strstr( (string) $ability->get_name(), '/', true ) );
-		if ( in_array( $namespace, array( 'core', 'mosmcp' ), true ) ) {
-			$annotations = self::map_annotations( $ability );
-			return ! empty( $annotations['destructiveHint'] );
-		}
+		$annotations = self::tool_annotations( $ability );
 
-		$source = $ability->get_meta_item( 'annotations' );
-
-		return is_array( $source ) && isset( $source['destructive'] ) && true === $source['destructive'];
+		return isset( $annotations['destructiveHint'] ) && true === $annotations['destructiveHint'];
 	}
 
 	/**
 	 * Whether an ability only reads, as far as this site can tell.
 	 *
-	 * For WordPress core and this plugin's own abilities, the same read-only hint
-	 * AI clients are given (declared, or from the verb). Any other ability counts
-	 * as read-only only when its author declared it so; when in doubt, it is
-	 * treated as one that can make changes.
+	 * The read-only hint AI clients are given (see tool_annotations()). An ability
+	 * without one is treated as one that can make changes.
 	 *
 	 * @param \WP_Ability $ability The ability.
 	 * @return bool
 	 */
 	public static function is_read_only( $ability ) {
-		$namespace = strtolower( (string) strstr( (string) $ability->get_name(), '/', true ) );
-		if ( in_array( $namespace, array( 'core', 'mosmcp' ), true ) ) {
-			$annotations = self::map_annotations( $ability );
-			return ! empty( $annotations['readOnlyHint'] );
-		}
+		$annotations = self::tool_annotations( $ability );
 
-		$source = $ability->get_meta_item( 'annotations' );
-
-		return is_array( $source ) && isset( $source['readonly'] ) && true === $source['readonly'];
+		return isset( $annotations['readOnlyHint'] ) && true === $annotations['readOnlyHint'];
 	}
 
 	/**
-	 * Builds the MCP tool annotations for an ability.
+	 * The MCP tool annotations of an ability: what AI clients are told, and what
+	 * is_read_only() and is_destructive() answer, so the three always agree.
 	 *
-	 * Only called for abilities we can vouch for (WordPress core + this plugin's own).
+	 * WordPress core's and this plugin's own abilities get all four hints. Any
+	 * other ability gets only the hints its author declared as true or false:
+	 * nothing is guessed for an ability we know nothing about. The filter then
+	 * runs for every ability, and only well-formed hints and a title are kept, so
+	 * a filter cannot break tools/list.
+	 *
+	 * @param \WP_Ability $ability The ability.
+	 * @return array<string, bool|string> Empty when there is no hint to give.
+	 */
+	private static function tool_annotations( $ability ) {
+		$namespace   = strtolower( (string) strstr( (string) $ability->get_name(), '/', true ) );
+		$annotations = in_array( $namespace, array( 'core', 'mosmcp' ), true )
+			? self::map_annotations( $ability )
+			: self::declared_annotations( $ability );
+
+		/**
+		 * Filters the MCP tool annotations of an ability.
+		 *
+		 * Runs for every ability. Only readOnlyHint, destructiveHint,
+		 * idempotentHint and openWorldHint as booleans, and title as a non-empty
+		 * string, are kept. A tool left without a hint gets no annotations.
+		 *
+		 * @param array<string, bool|string> $annotations The hints, and the title.
+		 * @param \WP_Ability                $ability     The ability.
+		 */
+		$annotations = apply_filters( 'mosmcp_tool_annotations', $annotations, $ability );
+
+		if ( ! is_array( $annotations ) ) {
+			return array();
+		}
+
+		$clean = array();
+		foreach ( self::ANNOTATION_HINTS as $hint ) {
+			if ( isset( $annotations[ $hint ] ) && is_bool( $annotations[ $hint ] ) ) {
+				$clean[ $hint ] = $annotations[ $hint ];
+			}
+		}
+		if ( ! $clean ) {
+			return array();
+		}
+
+		if ( isset( $annotations['title'] ) && is_string( $annotations['title'] ) && '' !== $annotations['title'] ) {
+			$clean['title'] = $annotations['title'];
+		}
+
+		return $clean;
+	}
+
+	/**
+	 * The hints an ability's author declared, for abilities that are not ours.
+	 *
+	 * A value counts only when it is a real boolean: WordPress fills undeclared
+	 * hints with null, and a value such as 1 or 'yes' is not taken as true, as
+	 * is_read_only() and is_destructive() never did.
+	 *
+	 * @param \WP_Ability $ability The ability.
+	 * @return array<string, bool|string>
+	 */
+	private static function declared_annotations( $ability ) {
+		$source = $ability->get_meta_item( 'annotations' );
+		if ( ! is_array( $source ) ) {
+			$source = array();
+		}
+
+		$annotations = array();
+		foreach ( self::ANNOTATION_HINTS as $key => $hint ) {
+			if ( isset( $source[ $key ] ) && is_bool( $source[ $key ] ) ) {
+				$annotations[ $hint ] = $source[ $key ];
+			}
+		}
+
+		$title = $ability->get_label();
+		if ( is_string( $title ) && '' !== $title ) {
+			$annotations['title'] = $title;
+		}
+
+		return $annotations;
+	}
+
+	/**
+	 * Builds the MCP tool annotations of WordPress core's and this plugin's own abilities.
+	 *
 	 * Every hint is always resolved to an explicit boolean (never null/omitted), as
 	 * required by MCP app reviewers. Values come from the ability's declared
 	 * `annotations` meta when present, otherwise from a verb heuristic on the
@@ -1401,14 +1490,15 @@ class MCP_Server {
 			$annotations['title'] = $title;
 		}
 
-		/** @param array<string, bool> $annotations @param \WP_Ability $ability */
-		return apply_filters( 'mosmcp_tool_annotations', $annotations, $ability );
+		return $annotations;
 	}
 
 	/**
-	 * @param array<string, mixed> $source
-	 * @param string               $key
-	 * @param bool                 $fallback
+	 * Reads an annotation as a bool, falling back when it is unset or null.
+	 *
+	 * @param array<string, mixed> $source   Annotation values.
+	 * @param string               $key      Annotation key.
+	 * @param bool                 $fallback Value when the key is unset or null.
 	 * @return bool
 	 */
 	private static function annotation_bool( $source, $key, $fallback ) {
@@ -1490,7 +1580,9 @@ class MCP_Server {
 	}
 
 	/**
-	 * @param string $name
+	 * Encodes an ability name as a tool name, as MCP tool names cannot contain slashes.
+	 *
+	 * @param string $name Ability name.
 	 * @return string
 	 */
 	private static function encode_name( $name ) {
@@ -1498,8 +1590,10 @@ class MCP_Server {
 	}
 
 	/**
-	 * @param mixed $id
-	 * @param mixed $result
+	 * Builds a JSON-RPC success response.
+	 *
+	 * @param mixed $id     JSON-RPC request id.
+	 * @param mixed $result Response result.
 	 * @return array<string, mixed>
 	 */
 	private static function success_response( $id, $result ) {
@@ -1511,9 +1605,11 @@ class MCP_Server {
 	}
 
 	/**
-	 * @param mixed  $id
-	 * @param int    $code
-	 * @param string $message
+	 * Builds a JSON-RPC error response.
+	 *
+	 * @param mixed  $id      JSON-RPC request id.
+	 * @param int    $code    JSON-RPC error code.
+	 * @param string $message Error message.
 	 * @return array<string, mixed>
 	 */
 	private static function error_response( $id, $code, $message ) {

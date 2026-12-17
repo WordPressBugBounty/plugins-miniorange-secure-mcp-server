@@ -14,6 +14,7 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 
 require_once plugin_dir_path( __FILE__ ) . 'vendor/autoload.php';
 
+use MoSMCP\Abilities\Packs\Core\Support\Upload_Requests;
 use MoSMCP\Common\Hooks\Hooks;
 use MoSMCP\Common\Migration\Migration;
 use MoSMCP\Common\Repositories\Audit_Store;
@@ -30,6 +31,13 @@ if ( ! is_multisite() ) {
 	delete_metadata( 'user', 0, Account_Revocation::SIGNED_OUT_META, '', true );
 	delete_metadata( 'user', 0, Account_Revocation::site_meta_key(), '', true );
 }
+
+// Media added through a direct upload names that upload. The media stays; only the note
+// goes. The key comes from the abilities library, which the plugin (inactive by now)
+// hasn't loaded; the literal covers an older copy of the library winning arbitration.
+require_once plugin_dir_path( __FILE__ ) . 'libraries/abilities/bootstrap.php';
+$mosmcp_upload_meta = is_callable( array( Upload_Requests::class, 'meta_key' ) ) ? Upload_Requests::meta_key() : '_mosmcp_upload_request';
+delete_metadata( 'post', 0, $mosmcp_upload_meta, '', true );
 
 delete_option( 'mosmcp_settings' );
 delete_option( Migration::INSTALLED_AT_OPTION );

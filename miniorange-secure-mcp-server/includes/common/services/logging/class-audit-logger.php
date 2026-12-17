@@ -139,4 +139,62 @@ class Audit_Logger {
 		Audit_Store::insert( $row );
 	}
 
+	/**
+	 * `mosmcp_direct_upload_context`: the AI app opening a direct upload, kept with the
+	 * upload so the file's arrival, which comes outside any tool call, is logged against it.
+	 *
+	 * @param mixed $context What other callbacks keep.
+	 * @return array<string, mixed>
+	 */
+	public static function upload_context( $context ) {
+		return array_merge(
+			is_array( $context ) ? $context : array(),
+			array(
+				'client_id'   => (string) self::$context['client_id'],
+				'client_name' => (string) self::$context['client_name'],
+			)
+		);
+	}
+
+	/**
+	 * `mosmcp_direct_upload_received`: logs a file sent to a direct upload as a row of the
+	 * ability that opened it, marked `stage: file_received`. The upload request carries no
+	 * bearer token, so the context is the account that opened the upload and the AI app
+	 * upload_context() kept, with this request's IP.
+	 *
+	 * @param mixed $outcome What the library reports (Direct_Uploads::report()).
+	 * @return void
+	 */
+	public static function record_direct_upload( $outcome ) {
+		if ( ! is_array( $outcome ) || empty( $outcome['ability'] ) ) {
+			return;
+		}
+		$kept = isset( $outcome['context'] ) && is_array( $outcome['context'] ) ? $outcome['context'] : array();
+		$ip   = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
+
+		self::set_context(
+			array(
+				'user_id'     => isset( $outcome['user_id'] ) ? (int) $outcome['user_id'] : 0,
+				'client_id'   => isset( $kept['client_id'] ) ? (string) $kept['client_id'] : '',
+				'client_name' => isset( $kept['client_name'] ) ? (string) $kept['client_name'] : '',
+				'ip'          => filter_var( $ip, FILTER_VALIDATE_IP ) ? $ip : '',
+			)
+		);
+		self::set_meta(
+			array(
+				'stage'         => 'file_received',
+				'upload_id'     => isset( $outcome['request_id'] ) ? (string) $outcome['request_id'] : '',
+				'attachment_id' => isset( $outcome['attachment_id'] ) ? (int) $outcome['attachment_id'] : 0,
+				'bytes'         => isset( $outcome['bytes'] ) ? (int) $outcome['bytes'] : 0,
+			)
+		);
+		self::record_tool_call(
+			(string) $outcome['ability'],
+			isset( $outcome['status'] ) && 'success' === $outcome['status'] ? 'success' : 'failed',
+			isset( $outcome['latency_ms'] ) ? (int) $outcome['latency_ms'] : null,
+			isset( $outcome['error_code'] ) ? (string) $outcome['error_code'] : null,
+			isset( $outcome['error_message'] ) ? (string) $outcome['error_message'] : null,
+			null
+		);
+	}
 }

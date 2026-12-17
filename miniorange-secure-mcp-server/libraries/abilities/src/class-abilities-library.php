@@ -16,6 +16,7 @@ namespace MoSMCP\Abilities;
 use MoSMCP\Abilities\Packs\Woocommerce\WooCommerce_Abilities_Loader;
 use MoSMCP\Abilities\Packs\Acf\ACFA_Helpers;
 use MoSMCP\Abilities\Packs\Astra\Astra_Customizer_Adapter;
+use MoSMCP\Abilities\Packs\Core\Support\Direct_Uploads;
 use MoSMCP\Abilities\Packs\Core\Support\Upload_Requests;
 use MoSMCP\Abilities\Packs\Yoast\YSOA_Helpers;
 use MoSMCP\Abilities\Packs\Forms\Forms_Abilities;
@@ -66,6 +67,7 @@ class Abilities_Library {
 	 *     @type string        $prefix      Ability-name and category-slug prefix (no slash). Default "mosmcp".
 	 *     @type string        $version     Version surfaced in developer notices. Default read from the VERSION file.
 	 *     @type string[]|null $packs       Allow-list of pack groups (core, woocommerce, acf, yoast, forms, kadence, rankmath, wordfence, updraftplus). Null = all.
+	 *     @type int           $theme_backups_keep How many theme backups are kept. Default 5, never fewer than 1.
 	 * }
 	 * @return void
 	 * @throws \InvalidArgumentException When the required 'text_domain' is missing or empty.
@@ -120,6 +122,9 @@ class Abilities_Library {
 			// The wp-admin page where a person uploads a file their AI asked for.
 			Upload_Requests::boot();
 
+			// The REST endpoint where an AI app that can send HTTP requests puts a file itself.
+			Direct_Uploads::boot();
+
 			// Shareable draft links: hooks are only added when the request carries a token.
 			Preview_Links::boot();
 
@@ -143,7 +148,7 @@ class Abilities_Library {
 		if ( null === self::$version ) {
 			$version_file  = dirname( __DIR__ ) . '/VERSION';
 			$version       = is_readable( $version_file )
-				? trim( (string) file_get_contents( $version_file ) )
+				? trim( (string) file_get_contents( $version_file ) ) // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Local bundled file.
 				: '';
 			self::$version = '' !== $version ? $version : '0.0.0';
 		}

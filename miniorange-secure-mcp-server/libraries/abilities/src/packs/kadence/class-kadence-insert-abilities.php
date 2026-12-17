@@ -88,7 +88,7 @@ class Kadence_Insert_Abilities {
 	// ---------------------------------------------------------------------
 
 	/**
-	 * mosmcp/kadence-layout-create: new draft page seeded with a Row → Columns scaffold.
+	 * Registers mosmcp/kadence-layout-create: new draft page seeded with a Row → Columns scaffold.
 	 *
 	 * @return void
 	 */
@@ -131,7 +131,7 @@ class Kadence_Insert_Abilities {
 	}
 
 	/**
-	 * mosmcp/kadence-block-create: generic create-any-Kadence-block.
+	 * Registers mosmcp/kadence-block-create: generic create-any-Kadence-block.
 	 *
 	 * @return void
 	 */
@@ -170,7 +170,7 @@ class Kadence_Insert_Abilities {
 	}
 
 	/**
-	 * mosmcp/kadence-insert-row.
+	 * Registers mosmcp/kadence-insert-row.
 	 *
 	 * @return void
 	 */
@@ -215,7 +215,7 @@ class Kadence_Insert_Abilities {
 	}
 
 	/**
-	 * mosmcp/kadence-insert-column.
+	 * Registers mosmcp/kadence-insert-column.
 	 *
 	 * @return void
 	 */
@@ -235,7 +235,7 @@ class Kadence_Insert_Abilities {
 	}
 
 	/**
-	 * mosmcp/kadence-insert-heading.
+	 * Registers mosmcp/kadence-insert-heading.
 	 *
 	 * @return void
 	 */
@@ -271,7 +271,7 @@ class Kadence_Insert_Abilities {
 	}
 
 	/**
-	 * mosmcp/kadence-insert-image.
+	 * Registers mosmcp/kadence-insert-image.
 	 *
 	 * @return void
 	 */
@@ -300,7 +300,7 @@ class Kadence_Insert_Abilities {
 	}
 
 	/**
-	 * mosmcp/kadence-insert-button.
+	 * Registers mosmcp/kadence-insert-button.
 	 *
 	 * @return void
 	 */
@@ -329,7 +329,7 @@ class Kadence_Insert_Abilities {
 	}
 
 	/**
-	 * mosmcp/kadence-insert-icon.
+	 * Registers mosmcp/kadence-insert-icon.
 	 *
 	 * @return void
 	 */

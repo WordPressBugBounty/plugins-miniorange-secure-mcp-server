@@ -134,6 +134,8 @@ class WooCommerce_Response {
 	}
 
 	/**
+	 * Builds the meta block attached to every ability response.
+	 *
 	 * @param string                    $ability    Ability name.
 	 * @param array<string, mixed>|null $pagination Pagination metadata, or null when not applicable.
 	 * @param float|null                $started_at microtime(true) captured at the start of execution.

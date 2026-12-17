@@ -82,13 +82,18 @@ class Pages_Provider {
 			}
 		}
 
+		$author = Post_Fields::resolve_author( $input, 'page' );
+		if ( is_wp_error( $author ) ) {
+			return $author;
+		}
+
 		$postarr = array(
 			'post_type'    => 'page',
 			'post_status'  => 'draft',
 			'post_title'   => $title,
 			'post_content' => $content,
 			'post_parent'  => $parent_id,
-			'post_author'  => get_current_user_id(),
+			'post_author'  => $author,
 		);
 
 		if ( isset( $input['slug'] ) ) {
@@ -112,6 +117,7 @@ class Pages_Provider {
 			'slug'      => (string) get_post_field( 'post_name', $page_id ),
 			'status'    => (string) get_post_status( $page_id ),
 			'parent_id' => $parent_id,
+			'author_id' => (int) get_post_field( 'post_author', $page_id ),
 			'edit_url'  => self::edit_url( (int) $page_id ),
 			'warnings'  => array_merge( $warnings, Post_Fields::stored_warnings( (int) $page_id, $postarr ) ),
 		);

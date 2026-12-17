@@ -26,6 +26,8 @@ use WC_Product;
 class WooCommerce_Helper {
 
 	/**
+	 * Whether WooCommerce is active.
+	 *
 	 * @return bool Whether WooCommerce is active.
 	 */
 	public static function is_active() {
@@ -37,7 +39,7 @@ class WooCommerce_Helper {
 	 * WooCommerce REST API's own money formatting (e.g. "30" -> "30.00").
 	 * Plain (string) casts on WC getters drop trailing zeros, which this fixes.
 	 *
-	 * @param mixed $value
+	 * @param mixed $value Raw monetary value.
 	 * @return string
 	 */
 	public static function money( $value ) {
@@ -50,7 +52,7 @@ class WooCommerce_Helper {
 	 * v3 Product object (https://developer.woocommerce.com/docs/apis/rest-api/v3/products/)
 	 * so anything already familiar with that API maps directly onto these abilities.
 	 *
-	 * @param WC_Product $product
+	 * @param WC_Product $product Product to summarise.
 	 * @return array<string, mixed>
 	 */
 	public static function product_summary( $product ) {
@@ -114,8 +116,10 @@ class WooCommerce_Helper {
 	}
 
 	/**
-	 * @param int    $product_id
-	 * @param string $taxonomy 'product_cat' or 'product_tag'.
+	 * Builds the category or tag summaries for a product.
+	 *
+	 * @param int    $product_id Product ID.
+	 * @param string $taxonomy   'product_cat' or 'product_tag'.
 	 * @return array<int, array{id:int, name:string, slug:string}>
 	 */
 	private static function term_summaries( $product_id, $taxonomy ) {
@@ -140,7 +144,9 @@ class WooCommerce_Helper {
 	}
 
 	/**
-	 * @param int $attachment_id
+	 * Builds the image summary for an attachment.
+	 *
+	 * @param int $attachment_id Attachment ID.
 	 * @return array{id:int, src:string, alt:string}
 	 */
 	private static function image_summary( $attachment_id ) {
@@ -158,7 +164,7 @@ class WooCommerce_Helper {
 	 * including its billing/shipping/line_items/tax_lines/shipping_lines/
 	 * fee_lines/coupon_lines/refunds sub-objects.
 	 *
-	 * @param WC_Order $order
+	 * @param WC_Order $order Order to summarise.
 	 * @return array<string, mixed>
 	 */
 	public static function order_summary( $order ) {
@@ -223,16 +229,16 @@ class WooCommerce_Helper {
 	 * is which extra fields exist for which $type: orders only carry email/phone
 	 * on billing, while customers carry both on billing AND shipping.
 	 *
-	 * @param WC_Order|WC_Customer  $object       The order or customer.
+	 * @param WC_Order|WC_Customer  $wc_object    The order or customer.
 	 * @param string                $type         'billing' or 'shipping'.
 	 * @param array<string, string> $extra_fields Extra field name => sanitizer tag
 	 *                                            ('text' or 'email'), beyond the core set, for this $type.
 	 * @return array<string, string>
 	 */
-	private static function read_address( $object, $type, array $extra_fields = array() ) {
-		$field = static function ( $name ) use ( $object, $type ) {
+	private static function read_address( $wc_object, $type, array $extra_fields = array() ) {
+		$field = static function ( $name ) use ( $wc_object, $type ) {
 			$method = 'get_' . $type . '_' . $name;
-			return method_exists( $object, $method ) ? (string) $object->$method() : '';
+			return method_exists( $wc_object, $method ) ? (string) $wc_object->$method() : '';
 		};
 
 		$address = array();
@@ -249,21 +255,21 @@ class WooCommerce_Helper {
 	/**
 	 * Applies a billing/shipping address onto an order or customer object.
 	 *
-	 * @param WC_Order|WC_Customer  $object       The order or customer.
+	 * @param WC_Order|WC_Customer  $wc_object    The order or customer.
 	 * @param string                $type         'billing' or 'shipping'.
 	 * @param array<string, mixed>  $address      Caller-supplied address fields.
 	 * @param array<string, string> $extra_fields Extra field name => sanitizer tag
 	 *                                            ('text' or 'email'), beyond the core set, for this $type.
 	 * @return void
 	 */
-	public static function apply_address( $object, $type, array $address, array $extra_fields = array() ) {
+	public static function apply_address( $wc_object, $type, array $address, array $extra_fields = array() ) {
 		foreach ( self::ADDRESS_CORE_FIELDS as $name ) {
 			if ( ! isset( $address[ $name ] ) ) {
 				continue;
 			}
 			$method = 'set_' . $type . '_' . $name;
-			if ( method_exists( $object, $method ) ) {
-				$object->$method( sanitize_text_field( (string) $address[ $name ] ) );
+			if ( method_exists( $wc_object, $method ) ) {
+				$wc_object->$method( sanitize_text_field( (string) $address[ $name ] ) );
 			}
 		}
 
@@ -272,17 +278,19 @@ class WooCommerce_Helper {
 				continue;
 			}
 			$method = 'set_' . $type . '_' . $name;
-			if ( ! method_exists( $object, $method ) ) {
+			if ( ! method_exists( $wc_object, $method ) ) {
 				continue;
 			}
 			$value = 'email' === $sanitizer ? sanitize_email( (string) $address[ $name ] ) : sanitize_text_field( (string) $address[ $name ] );
-			$object->$method( $value );
+			$wc_object->$method( $value );
 		}
 	}
 
 	/**
-	 * @param WC_Order $order
-	 * @param string   $type 'billing' or 'shipping'.
+	 * Reads an order's billing or shipping address.
+	 *
+	 * @param WC_Order $order Order to read from.
+	 * @param string   $type  'billing' or 'shipping'.
 	 * @return array<string, string>
 	 */
 	private static function order_address( $order, $type ) {
@@ -299,7 +307,7 @@ class WooCommerce_Helper {
 	 * Public: also reused by Orders_Abilities::refund_detail(), since a
 	 * refund's line items are the same WC_Order_Item_Product shape.
 	 *
-	 * @param \WC_Order_Item_Product $item
+	 * @param \WC_Order_Item_Product $item Order line item.
 	 * @return array<string, mixed>
 	 */
 	public static function line_item_summary( $item ) {
@@ -333,7 +341,9 @@ class WooCommerce_Helper {
 	}
 
 	/**
-	 * @param \WC_Order_Item_Tax $item
+	 * Builds the summary for an order tax line.
+	 *
+	 * @param \WC_Order_Item_Tax $item Tax line item.
 	 * @return array<string, mixed>
 	 */
 	private static function tax_line_summary( $item ) {
@@ -349,7 +359,9 @@ class WooCommerce_Helper {
 	}
 
 	/**
-	 * @param \WC_Order_Item_Shipping $item
+	 * Builds the summary for an order shipping line.
+	 *
+	 * @param \WC_Order_Item_Shipping $item Shipping line item.
 	 * @return array<string, mixed>
 	 */
 	private static function shipping_line_summary( $item ) {
@@ -363,7 +375,9 @@ class WooCommerce_Helper {
 	}
 
 	/**
-	 * @param \WC_Order_Item_Fee $item
+	 * Builds the summary for an order fee line.
+	 *
+	 * @param \WC_Order_Item_Fee $item Fee line item.
 	 * @return array<string, mixed>
 	 */
 	private static function fee_line_summary( $item ) {
@@ -378,7 +392,9 @@ class WooCommerce_Helper {
 	}
 
 	/**
-	 * @param \WC_Order_Item_Coupon $item
+	 * Builds the summary for an order coupon line.
+	 *
+	 * @param \WC_Order_Item_Coupon $item Coupon line item.
 	 * @return array<string, mixed>
 	 */
 	private static function coupon_line_summary( $item ) {
@@ -395,7 +411,7 @@ class WooCommerce_Helper {
 	 * {@see Orders_Abilities::refund_detail()} for the fuller shape returned
 	 * by list-order-refunds.
 	 *
-	 * @param \WC_Order_Refund $refund
+	 * @param \WC_Order_Refund $refund Refund to summarise.
 	 * @return array<string, mixed>
 	 */
 	private static function refund_line_summary( $refund ) {
@@ -414,7 +430,7 @@ class WooCommerce_Helper {
 	 * not documented there, but cheaply available via WC_Customer and
 	 * directly useful, so kept as a deliberate bonus rather than omitted.
 	 *
-	 * @param int $customer_id
+	 * @param int $customer_id Customer user ID.
 	 * @return array<string, mixed>
 	 */
 	public static function customer_summary( $customer_id ) {
@@ -444,8 +460,8 @@ class WooCommerce_Helper {
 	 * Unlike order addresses, the official Customer schema gives billing and
 	 * shipping an identical shape — both carry phone and email.
 	 *
-	 * @param WC_Customer $customer
-	 * @param string      $type 'billing' or 'shipping'.
+	 * @param WC_Customer $customer Customer to read from.
+	 * @param string      $type     'billing' or 'shipping'.
 	 * @return array<string, string>
 	 */
 	private static function customer_address( $customer, $type ) {
@@ -466,7 +482,7 @@ class WooCommerce_Helper {
 	 * names and semantics deliberately mirror the WooCommerce REST API v3
 	 * Coupon object (https://developer.woocommerce.com/docs/apis/rest-api/v3/coupons/).
 	 *
-	 * @param int $coupon_id
+	 * @param int $coupon_id Coupon ID.
 	 * @return array<string, mixed>
 	 */
 	public static function coupon_summary( $coupon_id ) {

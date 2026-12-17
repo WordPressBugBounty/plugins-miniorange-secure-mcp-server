@@ -9,6 +9,7 @@ namespace MoSMCP\Abilities\Packs\Woocommerce;
 
 use MoSMCP\Abilities\Naming;
 use MoSMCP\Abilities\Support\Post_Visibility;
+use MoSMCP\Abilities\Packs\Site\Site_Support;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -36,6 +37,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 use WC_Product_Attribute;
 use WC_Product_External;
 use WC_Product_Simple;
+use WC_Product_Variable;
 use WP_Error;
 
 /**
@@ -49,16 +51,11 @@ use WP_Error;
  * REST API v3 Product object so anything already familiar with that API
  * maps directly onto these abilities.
  *
- * create-product only builds 'simple' and 'external' products. 'variable'
- * and 'grouped' are deliberately left out of the creatable set: a variable
- * product with no attributes can't have meaningful variations, and a
- * grouped product with no grouped_products list groups nothing. Assigning
- * attributes via set-product-attributes is supported (including the
- * variation flag), but there are no variation-object abilities yet
- * (create/update/delete a WC_Product_Variation) â so a variable product
- * can be given attributes but not actual variations, through this plugin
- * alone. list-products can still filter by any type, including
- * variable/grouped products that already exist (e.g. created in wp-admin).
+ * create-product builds 'simple', 'external' and 'variable' products. A
+ * variable product starts empty: give it attributes with the variation flag
+ * through set-product-attributes, then add variations through the
+ * Variations_Abilities. 'grouped' stays out of the creatable set, since a
+ * grouped product with no grouped_products list groups nothing.
  */
 class Products_Abilities {
 
@@ -75,7 +72,7 @@ class Products_Abilities {
 	/**
 	 * Product types create-product can actually build correctly. See class docblock.
 	 */
-	const CREATABLE_TYPES = array( 'simple', 'external' );
+	const CREATABLE_TYPES = array( 'simple', 'external', 'variable' );
 
 	/**
 	 * Stock statuses a client may set or filter by.
@@ -376,7 +373,9 @@ class Products_Abilities {
 	}
 
 	/**
-	 * @param array<string, mixed> $product_item_schema
+	 * Registers the mosmcp/list-products ability.
+	 *
+	 * @param array<string, mixed> $product_item_schema Product item output schema.
 	 * @return void
 	 */
 	private static function register_list( array $product_item_schema ) {
@@ -523,7 +522,9 @@ class Products_Abilities {
 	}
 
 	/**
-	 * @param array<string, mixed> $input
+	 * Executes the mosmcp/list-products ability.
+	 *
+	 * @param array<string, mixed> $input Ability input.
 	 * @return array<string, mixed>|WP_Error
 	 */
 	public static function list_products( $input = array() ) {
@@ -679,7 +680,7 @@ class Products_Abilities {
 	 * native query var, since _virtual/_downloadable/_sku/_price are guaranteed
 	 * WooCommerce postmeta keys regardless of query-var support across versions.
 	 *
-	 * @param array<string, mixed> $input
+	 * @param array<string, mixed> $input Ability input.
 	 * @return array<int, array<string, mixed>>
 	 */
 	private static function build_meta_query_filters( array $input ) {
@@ -736,7 +737,9 @@ class Products_Abilities {
 	}
 
 	/**
-	 * @param array<string, mixed> $product_item_schema
+	 * Registers the mosmcp/get-product ability.
+	 *
+	 * @param array<string, mixed> $product_item_schema Product item output schema.
 	 * @return void
 	 */
 	private static function register_get( array $product_item_schema ) {
@@ -775,7 +778,9 @@ class Products_Abilities {
 	}
 
 	/**
-	 * @param array<string, mixed> $input
+	 * Executes the mosmcp/get-product ability.
+	 *
+	 * @param array<string, mixed> $input Ability input.
 	 * @return array<string, mixed>|WP_Error
 	 */
 	public static function get_product( $input = array() ) {
@@ -811,7 +816,9 @@ class Products_Abilities {
 	}
 
 	/**
-	 * @param array<string, mixed> $product_item_schema
+	 * Registers the mosmcp/create-product ability.
+	 *
+	 * @param array<string, mixed> $product_item_schema Product item output schema.
 	 * @return void
 	 */
 	private static function register_create( array $product_item_schema ) {
@@ -825,7 +832,7 @@ class Products_Abilities {
 					'type'        => 'string',
 					'enum'        => self::CREATABLE_TYPES,
 					'default'     => 'simple',
-					'description' => __( 'Product type. Defaults to simple. Variable and grouped products are not yet supported by this ability.', 'mosmcp-abilities' ),
+					'description' => __( 'Product type. Defaults to simple. A variable product is created with no variations: set its attributes with mosmcp/set-product-attributes (variation true), then add variations with mosmcp/create-product-variation. Grouped products are not supported.', 'mosmcp-abilities' ),
 				),
 				'status' => array(
 					'type'        => 'string',
@@ -841,7 +848,7 @@ class Products_Abilities {
 			'mosmcp/create-product',
 			array(
 				'label'               => __( 'Create Product', 'mosmcp-abilities' ),
-				'description'         => __( 'Creates a new simple or external WooCommerce product. Defaults to a draft simple product. Also known as: add a product, new product, list an item for sale.', 'mosmcp-abilities' ),
+				'description'         => __( 'Creates a new simple, external or variable WooCommerce product. Defaults to a draft simple product. Also known as: add a product, new product, list an item for sale, product with sizes or colours.', 'mosmcp-abilities' ),
 				'category'            => WooCommerce_Abilities_Loader::CATEGORY,
 				'input_schema'        => array(
 					'type'                 => 'object',
@@ -867,7 +874,9 @@ class Products_Abilities {
 	}
 
 	/**
-	 * @param array<string, mixed> $input
+	 * Executes the mosmcp/create-product ability.
+	 *
+	 * @param array<string, mixed> $input Ability input.
 	 * @return array<string, mixed>|WP_Error
 	 */
 	public static function create_product( $input = array() ) {
@@ -884,7 +893,13 @@ class Products_Abilities {
 			return $type;
 		}
 
-		$product = 'external' === $type ? new WC_Product_External() : new WC_Product_Simple();
+		if ( 'external' === $type ) {
+			$product = new WC_Product_External();
+		} elseif ( 'variable' === $type ) {
+			$product = new WC_Product_Variable();
+		} else {
+			$product = new WC_Product_Simple();
+		}
 		$product->set_name( $name );
 
 		if ( 'external' === $type ) {
@@ -927,7 +942,9 @@ class Products_Abilities {
 	}
 
 	/**
-	 * @param array<string, mixed> $product_item_schema
+	 * Registers the mosmcp/update-product ability.
+	 *
+	 * @param array<string, mixed> $product_item_schema Product item output schema.
 	 * @return void
 	 */
 	private static function register_update( array $product_item_schema ) {
@@ -980,7 +997,9 @@ class Products_Abilities {
 	}
 
 	/**
-	 * @param array<string, mixed> $input
+	 * Executes the mosmcp/update-product ability.
+	 *
+	 * @param array<string, mixed> $input Ability input.
 	 * @return array<string, mixed>|WP_Error
 	 */
 	public static function update_product( $input = array() ) {
@@ -1062,10 +1081,17 @@ class Products_Abilities {
 		if ( is_wp_error( $validated ) ) {
 			return $validated;
 		}
-		$product->$setter_method( $validated );
+		$product->$setter_method( 'set_date_on_sale_to' === $setter_method ? WooCommerce_Validator::sale_end( $validated ) : $validated );
 		return $validated;
 	}
 
+	/**
+	 * Applies whichever writable fields are present in $input to $product.
+	 *
+	 * @param \WC_Product          $product Product to update.
+	 * @param array<string, mixed> $input   Writable fields to apply.
+	 * @return true|WP_Error
+	 */
 	private static function apply_writable_fields( $product, array $input ) {
 		if ( isset( $input['slug'] ) ) {
 			$product->set_slug( sanitize_title( (string) $input['slug'] ) );
@@ -1217,6 +1243,8 @@ class Products_Abilities {
 	}
 
 	/**
+	 * Registers the mosmcp/delete-product ability.
+	 *
 	 * @return void
 	 */
 	private static function register_delete() {
@@ -1270,7 +1298,9 @@ class Products_Abilities {
 	}
 
 	/**
-	 * @param array<string, mixed> $input
+	 * Executes the mosmcp/delete-product ability.
+	 *
+	 * @param array<string, mixed> $input Ability input.
 	 * @return array<string, mixed>|WP_Error
 	 */
 	public static function delete_product( $input = array() ) {
@@ -1318,6 +1348,8 @@ class Products_Abilities {
 	}
 
 	/**
+	 * Registers the mosmcp/list-product-categories ability.
+	 *
 	 * @return void
 	 */
 	private static function register_list_categories() {
@@ -1377,7 +1409,9 @@ class Products_Abilities {
 	}
 
 	/**
-	 * @param array<string, mixed> $input
+	 * Executes the mosmcp/list-product-categories ability.
+	 *
+	 * @param array<string, mixed> $input Ability input.
 	 * @return array<string, mixed>
 	 */
 	public static function list_product_categories( $input = array() ) {
@@ -1412,6 +1446,8 @@ class Products_Abilities {
 	}
 
 	/**
+	 * Registers the mosmcp/create-product-category ability.
+	 *
 	 * @return void
 	 */
 	private static function register_create_category() {
@@ -1474,7 +1510,9 @@ class Products_Abilities {
 	}
 
 	/**
-	 * @param array<string, mixed> $input
+	 * Executes the mosmcp/create-product-category ability.
+	 *
+	 * @param array<string, mixed> $input Ability input.
 	 * @return array<string, mixed>|WP_Error
 	 */
 	public static function create_product_category( $input = array() ) {
@@ -1524,7 +1562,7 @@ class Products_Abilities {
 	/**
 	 * Shared summary shape for a product_cat or product_tag term.
 	 *
-	 * @param \WP_Term $term
+	 * @param \WP_Term $term Term to summarise.
 	 * @return array<string, mixed>
 	 */
 	private static function term_summary( $term ) {
@@ -1538,6 +1576,8 @@ class Products_Abilities {
 	}
 
 	/**
+	 * Registers the mosmcp/delete-product-category ability.
+	 *
 	 * @return void
 	 */
 	private static function register_delete_category() {
@@ -1586,7 +1626,9 @@ class Products_Abilities {
 	}
 
 	/**
-	 * @param array<string, mixed> $input
+	 * Executes the mosmcp/delete-product-category ability.
+	 *
+	 * @param array<string, mixed> $input Ability input.
 	 * @return array<string, mixed>|WP_Error
 	 */
 	public static function delete_product_category( $input = array() ) {
@@ -1623,6 +1665,8 @@ class Products_Abilities {
 	}
 
 	/**
+	 * Registers the mosmcp/list-product-tags ability.
+	 *
 	 * @return void
 	 */
 	private static function register_list_tags() {
@@ -1686,7 +1730,9 @@ class Products_Abilities {
 	}
 
 	/**
-	 * @param array<string, mixed> $input
+	 * Executes the mosmcp/list-product-tags ability.
+	 *
+	 * @param array<string, mixed> $input Ability input.
 	 * @return array<string, mixed>
 	 */
 	public static function list_product_tags( $input = array() ) {
@@ -1724,6 +1770,8 @@ class Products_Abilities {
 	}
 
 	/**
+	 * Registers the mosmcp/create-product-tag ability.
+	 *
 	 * @return void
 	 */
 	private static function register_create_tag() {
@@ -1782,7 +1830,9 @@ class Products_Abilities {
 	}
 
 	/**
-	 * @param array<string, mixed> $input
+	 * Executes the mosmcp/create-product-tag ability.
+	 *
+	 * @param array<string, mixed> $input Ability input.
 	 * @return array<string, mixed>|WP_Error
 	 */
 	public static function create_product_tag( $input = array() ) {
@@ -1826,7 +1876,7 @@ class Products_Abilities {
 	 * wc_get_attribute_taxonomies()), mirroring the WooCommerce REST API's
 	 * /products/attributes/<id> shape.
 	 *
-	 * @param \stdClass $attribute
+	 * @param \stdClass $attribute Row from wc_get_attribute_taxonomies().
 	 * @return array<string, mixed>
 	 */
 	private static function attribute_summary( $attribute ) {
@@ -1846,7 +1896,7 @@ class Products_Abilities {
 	 * by-ID lookup function, since that list call is the one behavior
 	 * guaranteed stable across WooCommerce versions.
 	 *
-	 * @param int $attribute_id
+	 * @param int $attribute_id Global attribute ID.
 	 * @return \stdClass|null
 	 */
 	private static function find_attribute_taxonomy( $attribute_id ) {
@@ -1859,6 +1909,8 @@ class Products_Abilities {
 	}
 
 	/**
+	 * Registers the mosmcp/list-product-attributes ability.
+	 *
 	 * @return void
 	 */
 	private static function register_list_attributes() {
@@ -1913,7 +1965,9 @@ class Products_Abilities {
 	}
 
 	/**
-	 * @param array<string, mixed> $input
+	 * Executes the mosmcp/list-product-attributes ability.
+	 *
+	 * @param array<string, mixed> $input Ability input.
 	 * @return array<string, mixed>
 	 */
 	public static function list_product_attributes( $input = array() ) {
@@ -1938,6 +1992,8 @@ class Products_Abilities {
 	}
 
 	/**
+	 * Registers the mosmcp/get-product-attribute ability.
+	 *
 	 * @return void
 	 */
 	private static function register_get_attribute() {
@@ -1989,7 +2045,9 @@ class Products_Abilities {
 	}
 
 	/**
-	 * @param array<string, mixed> $input
+	 * Executes the mosmcp/get-product-attribute ability.
+	 *
+	 * @param array<string, mixed> $input Ability input.
 	 * @return array<string, mixed>|WP_Error
 	 */
 	public static function get_product_attribute( $input = array() ) {
@@ -2018,6 +2076,8 @@ class Products_Abilities {
 	}
 
 	/**
+	 * Registers the mosmcp/set-product-attributes ability.
+	 *
 	 * @return void
 	 */
 	private static function register_set_attributes() {
@@ -2025,7 +2085,7 @@ class Products_Abilities {
 			'mosmcp/set-product-attributes',
 			array(
 				'label'               => __( 'Set Product Attributes', 'mosmcp-abilities' ),
-				'description'         => __( "Replaces a product's attribute list. Each attribute is either global (attribute_id from list/get-product-attribute, with options as existing term IDs in that attribute's own taxonomy) or custom (attribute_id 0, with a free-form name and text options). Pass an empty attributes array to remove all attributes. Also known as: set size and colour options, product options.", 'mosmcp-abilities' ),
+				'description'         => __( "Replaces a product's attribute list. Each attribute is either global (attribute_id from list/get-product-attribute, with options as existing term IDs in that attribute's own taxonomy) or custom (attribute_id 0, with a free-form name and text options). Pass an empty attributes array to remove all attributes. On a variable product, resend every attribute its variations use, with variation true: removing or un-flagging one needs confirm true. Also known as: set size and colour options, product options.", 'mosmcp-abilities' ),
 				'category'            => WooCommerce_Abilities_Loader::CATEGORY,
 				'input_schema'        => array(
 					'type'                 => 'object',
@@ -2063,12 +2123,16 @@ class Products_Abilities {
 									),
 									'variation'    => array(
 										'type'        => 'boolean',
-										'default'     => false,
-										'description' => __( 'Whether this attribute is used to define variations.', 'mosmcp-abilities' ),
+										'description' => __( 'Whether this attribute is used to define variations. Left out, an attribute the product already has keeps its current setting; a new one is false.', 'mosmcp-abilities' ),
 									),
 								),
 								'additionalProperties' => false,
 							),
+						),
+						'confirm'    => array(
+							'type'        => 'boolean',
+							'default'     => false,
+							'description' => __( 'Must be true to remove or un-flag an attribute that a variable product\'s variations use, once the person has agreed.', 'mosmcp-abilities' ),
 						),
 					),
 					'additionalProperties' => false,
@@ -2116,7 +2180,9 @@ class Products_Abilities {
 	}
 
 	/**
-	 * @param array<string, mixed> $input
+	 * Executes the mosmcp/set-product-attributes ability.
+	 *
+	 * @param array<string, mixed> $input Ability input.
 	 * @return array<string, mixed>|WP_Error
 	 */
 	public static function set_product_attributes( $input = array() ) {
@@ -2133,6 +2199,8 @@ class Products_Abilities {
 		}
 
 		$raw_attributes = isset( $input['attributes'] ) && is_array( $input['attributes'] ) ? $input['attributes'] : array();
+		// Keyed by sanitize_title( name ), the key WooCommerce stores attributes and variation meta under.
+		$existing = array_filter( $product->get_attributes() );
 
 		$attributes = array();
 		$position   = 0;
@@ -2145,12 +2213,34 @@ class Products_Abilities {
 			if ( is_wp_error( $built ) ) {
 				return $built;
 			}
+			// An attribute resent without variation keeps its flag: defaulting to false would
+			// orphan the variations that use it.
+			$key = sanitize_title( $built->get_name() );
+			if ( ! isset( $raw_attribute['variation'] ) && isset( $existing[ $key ] ) ) {
+				$built->set_variation( $existing[ $key ]->get_variation() );
+			}
 
-			$attributes[] = $built;
+			$attributes[ $key ] = $built;
 			++$position;
 		}
 
-		$product->set_attributes( $attributes );
+		$dropped = self::dropped_variation_attributes( $product, $existing, $attributes );
+		if ( ! empty( $dropped ) ) {
+			$unconfirmed = Site_Support::require_confirm(
+				$input,
+				sprintf(
+					/* translators: 1: comma-separated attribute names, 2: number of variations. */
+					__( 'variations would no longer be told apart by %1$s, so the product\'s %2$d variations can collapse into one choice with one price and stock, and the next save of a variation deletes its value for that attribute. To keep them, resend the attribute with variation true', 'mosmcp-abilities' ),
+					implode( ', ', $dropped ),
+					count( $product->get_children() )
+				)
+			);
+			if ( $unconfirmed instanceof WP_Error ) {
+				return $unconfirmed;
+			}
+		}
+
+		$product->set_attributes( array_values( $attributes ) );
 		$product->save();
 
 		WooCommerce_Helper::log(
@@ -2166,7 +2256,9 @@ class Products_Abilities {
 			'mosmcp/set-product-attributes',
 			array(
 				'id'         => $product_id,
-				'attributes' => array_map( array( __CLASS__, 'product_attribute_summary' ), $product->get_attributes() ),
+				// get_attributes() is keyed by slug (array_values() keeps the JSON a list) and keeps
+				// removed or renamed attributes as null entries (array_filter() drops them).
+				'attributes' => array_values( array_map( array( __CLASS__, 'product_attribute_summary' ), array_filter( $product->get_attributes() ) ) ),
 			),
 			__( 'Product attributes updated.', 'mosmcp-abilities' ),
 			null,
@@ -2175,10 +2267,38 @@ class Products_Abilities {
 	}
 
 	/**
+	 * Variation attributes of a variable product with variations that the new list
+	 * removes or un-flags. WooCommerce then ignores those values when matching a
+	 * shopper's choice, and deletes them from a variation the next time it is saved.
+	 *
+	 * @param WC_Product                          $product  Product before the change.
+	 * @param array<string, WC_Product_Attribute> $existing Current attributes, keyed by slug.
+	 * @param array<string, WC_Product_Attribute> $incoming New attributes, keyed by slug.
+	 * @return string[] Labels of the attributes that would be dropped.
+	 */
+	private static function dropped_variation_attributes( $product, array $existing, array $incoming ) {
+		if ( ! $product->is_type( 'variable' ) || empty( $product->get_children() ) ) {
+			return array();
+		}
+
+		$dropped = array();
+		foreach ( $existing as $key => $attribute ) {
+			if ( ! $attribute->get_variation() ) {
+				continue;
+			}
+			if ( ! isset( $incoming[ $key ] ) || ! $incoming[ $key ]->get_variation() ) {
+				$dropped[] = $attribute->is_taxonomy() ? wc_attribute_label( $attribute->get_name() ) : $attribute->get_name();
+			}
+		}
+
+		return $dropped;
+	}
+
+	/**
 	 * Builds one WC_Product_Attribute from a single raw input entry.
 	 *
-	 * @param array<string, mixed> $raw_attribute
-	 * @param int                  $position
+	 * @param array<string, mixed> $raw_attribute One raw entry from the attributes input.
+	 * @param int                  $position      Position of the attribute on the product.
 	 * @return WC_Product_Attribute|WP_Error
 	 */
 	private static function build_product_attribute( array $raw_attribute, $position ) {
@@ -2213,7 +2333,9 @@ class Products_Abilities {
 	}
 
 	/**
-	 * @param WC_Product_Attribute $attribute
+	 * Summary shape for an attribute set on a product.
+	 *
+	 * @param WC_Product_Attribute $attribute Attribute set on the product.
 	 * @return array<string, mixed>
 	 */
 	private static function product_attribute_summary( $attribute ) {

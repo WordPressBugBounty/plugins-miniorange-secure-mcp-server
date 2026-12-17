@@ -52,7 +52,7 @@ class WooCommerce_Abilities_Loader {
 			self::CATEGORY,
 			array(
 				'label'       => __( 'WooCommerce', 'mosmcp-abilities' ),
-				'description' => __( 'Abilities that read and manage WooCommerce products, orders, customers, coupons, and reports.', 'mosmcp-abilities' ),
+				'description' => __( 'Abilities that read and manage WooCommerce products, variations, orders, customers, coupons and reports, and read shipping, tax and payment settings.', 'mosmcp-abilities' ),
 			)
 		);
 	}
@@ -77,6 +77,10 @@ class WooCommerce_Abilities_Loader {
 		Customers_Abilities::register();
 		Coupons_Abilities::register();
 		Reports_Abilities::register();
+		Variations_Abilities::register();
+		Shipping_Abilities::register();
+		Tax_Abilities::register();
+		Payments_Abilities::register();
 	}
 
 	/**

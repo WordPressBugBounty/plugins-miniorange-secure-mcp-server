@@ -168,9 +168,9 @@ class Theme_Draft_Pack extends Ability_Pack {
 		return $this->ability(
 			'mosmcp/theme-draft-check',
 			__( 'Check Theme Draft', 'mosmcp-abilities' ),
-			__( 'Tests that the site still loads with the pending theme changes applied — requesting wp-admin, the home page and the newest post and page with the draft in place, and catching any fatal PHP error or page that comes back empty. Other page types (404, archives, shop pages) are not loaded — without publishing anything. Also reports anything on the live site that changed since the draft started. Publishing runs this check itself; this is for finding problems early.', 'mosmcp-abilities' ),
+			__( 'Tests that the site still loads with the pending theme changes applied — requesting wp-admin, the home page and the newest post and page with the draft in place, and catching any fatal PHP error or page that comes back empty. Other page types (404, archives, shop pages) are not loaded — without publishing anything. Because it loads the site with the draft in place, a draft that changes a PHP file runs that file on the server as part of the check — the same code publishing would run — so it is not a read-only operation. A draft that changes a PHP file is run only when the agent is allowed to publish; an agent that cannot publish instead gets a syntax check of the draft\'s PHP, which never runs it. Also reports anything on the live site that changed since the draft started. Publishing runs this check itself; this is for finding problems early.', 'mosmcp-abilities' ),
 			array( Theme_Draft_Provider::class, 'check' ),
-			Site_Support::annotations( true, false, true, false ),
+			Site_Support::annotations( false, true, false, false ),
 			Schema::object( array() ),
 			self::health_output(
 				array(

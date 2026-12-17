@@ -41,9 +41,9 @@ if ( ! isset( $GLOBALS['mosmcp_abilities_registry'] ) ) {
 }
 
 $mosmcp_abilities_version = is_readable( __DIR__ . '/VERSION' )
-	? trim( (string) file_get_contents( __DIR__ . '/VERSION' ) )
+	? trim( (string) file_get_contents( __DIR__ . '/VERSION' ) ) // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Local bundled file.
 	: '';
-$mosmcp_abilities_dir = __DIR__;
+$mosmcp_abilities_dir     = __DIR__;
 
 // First registrant for a given version wins a tie; later identical-version
 // requires from the same or another plugin are no-ops here.
@@ -87,13 +87,13 @@ if ( ! function_exists( 'mosmcp_abilities_arbitrate' ) ) {
 		// resolves MoSMCP\Abilities\* ahead of any host plugin's Composer
 		// classmap, without affecting any other namespace.
 		spl_autoload_register(
-			function ( $class ) use ( $winner_path ) {
+			function ( $class_name ) use ( $winner_path ) {
 				$prefix = 'MoSMCP\\Abilities\\';
-				if ( 0 !== strpos( $class, $prefix ) ) {
+				if ( 0 !== strpos( $class_name, $prefix ) ) {
 					return;
 				}
 
-				$relative = substr( $class, strlen( $prefix ) );
+				$relative = substr( $class_name, strlen( $prefix ) );
 				$parts    = explode( '\\', $relative );
 				$class_nm = array_pop( $parts );
 

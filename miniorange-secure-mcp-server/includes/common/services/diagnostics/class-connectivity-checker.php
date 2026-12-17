@@ -78,8 +78,8 @@ class Connectivity_Checker {
 
 			$request = array( 'site_url' => home_url() );
 			if ( $handle ) {
-				$secrets[]                       = $handle['token'];
-				$request['test_token']           = $handle['token'];
+				$secrets[]                         = $handle['token'];
+				$request['test_token']             = $handle['token'];
 				$request['expected_ability_count'] = (int) $local['facts']['expected_count'];
 			}
 
@@ -180,12 +180,12 @@ class Connectivity_Checker {
 	 * checks reach this server directly instead of looping out through a public tunnel (which is slow
 	 * and can deadlock a single-worker server).
 	 *
-	 * @param callable $fn The callback.
+	 * @param callable $task The callback.
 	 * @return mixed The callback's return value.
 	 */
-	private static function without_public_base_override( callable $fn ) {
+	private static function without_public_base_override( callable $task ) {
 		if ( '' === Utils::public_base() ) {
-			return $fn();
+			return $task();
 		}
 
 		$filters  = array( 'home_url', 'site_url', 'rest_url', 'admin_url' );
@@ -196,7 +196,7 @@ class Connectivity_Checker {
 		}
 
 		try {
-			return $fn();
+			return $task();
 		} finally {
 			foreach ( $filters as $filter ) {
 				add_filter( $filter, $callback, 99 );

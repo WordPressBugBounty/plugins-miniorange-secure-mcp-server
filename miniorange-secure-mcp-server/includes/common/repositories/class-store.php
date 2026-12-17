@@ -583,6 +583,29 @@ class Store {
 	}
 
 	/**
+	 * Whether an AI app still holds a live token for a user: what revoking its connection
+	 * ("Revoke" on Connections, or revoke all) takes away.
+	 *
+	 * @param string $client_id The AI app's client ID.
+	 * @param int    $user_id   WordPress user ID.
+	 * @return bool
+	 */
+	public static function client_has_token( $client_id, $user_id ) {
+		global $wpdb;
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		return (bool) $wpdb->get_var(
+			$wpdb->prepare(
+				'SELECT EXISTS ( SELECT 1 FROM %i WHERE client_id = %s AND user_id = %d AND expires >= %d )',
+				self::table( 'tokens' ),
+				(string) $client_id,
+				(int) $user_id,
+				time()
+			)
+		);
+	}
+
+	/**
 	 * Whether a user holds any token or pending authorization code.
 	 *
 	 * @param int $user_id WordPress user ID.

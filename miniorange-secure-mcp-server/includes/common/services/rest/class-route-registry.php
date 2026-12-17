@@ -398,7 +398,7 @@ class Route_Registry {
 	/**
 	 * Picks the verb a multi-method handler is granted and displayed under.
 	 *
-	 * @param list<string> $methods Wire methods the handler answers to.
+	 * @param string[] $methods Wire methods the handler answers to.
 	 * @return string The canonical method.
 	 */
 	private static function canonical_method( array $methods ) {
@@ -491,13 +491,13 @@ class Route_Registry {
 	 * @return string|null The concrete path, or null when a captured name has no value.
 	 */
 	public static function fill_pattern( $pattern, array $values ) {
-		$out  = '';
+		$out    = '';
 		$cursor = 0;
 
 		foreach ( self::walk_groups( $pattern, true ) as $span ) {
 			list( $start, $end, $group ) = $span;
-			$out .= substr( $pattern, $cursor, $start - $cursor );
-			$cursor = $end + 1;
+			$out                        .= substr( $pattern, $cursor, $start - $cursor );
+			$cursor                      = $end + 1;
 
 			if ( ! preg_match( '/^\(\?P<(\w+)>/', $group, $matches ) ) {
 				continue;

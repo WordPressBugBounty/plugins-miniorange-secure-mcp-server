@@ -60,99 +60,170 @@ class WooCommerce_Permissions {
 
 	const VIEW_REPORTS = 'view_woocommerce_reports';
 
-	/** @return bool */
+	/**
+	 * Whether the current user can read products.
+	 *
+	 * @return bool
+	 */
 	public static function can_read_products() {
 		return current_user_can( self::READ_PRODUCTS );
 	}
 
-	/** @return bool */
+	/**
+	 * Whether the current user can manage product terms.
+	 *
+	 * @return bool
+	 */
 	public static function can_manage_product_terms() {
 		return current_user_can( self::MANAGE_PRODUCT_TERMS );
 	}
 
-	/** @return bool */
+	/**
+	 * Whether the current user can delete product terms.
+	 *
+	 * @return bool
+	 */
 	public static function can_delete_product_terms() {
 		return current_user_can( self::DELETE_PRODUCT_TERMS );
 	}
 
-	/** @return bool */
+	/**
+	 * Whether the current user can create products.
+	 *
+	 * @return bool
+	 */
 	public static function can_create_products() {
 		return current_user_can( self::CREATE_PRODUCTS );
 	}
 
-	/** @return bool */
+	/**
+	 * Whether the current user can edit products.
+	 *
+	 * @return bool
+	 */
 	public static function can_edit_products() {
 		return current_user_can( self::EDIT_PRODUCTS );
 	}
 
 	/**
+	 * Per-product read check: another user's draft needs edit_others_products and
+	 * their private product read_private_products, which edit_products alone lacks.
+	 *
+	 * @param int $product_id The product being read.
+	 * @return bool
+	 */
+	public static function can_read_product( $product_id ) {
+		return current_user_can( 'read_product', $product_id ); // phpcs:ignore WordPress.WP.Capabilities.Unknown -- WooCommerce meta capability.
+	}
+
+	/**
+	 * Whether the current user can edit the given product.
+	 *
 	 * @param int $product_id The product being edited.
 	 * @return bool
 	 */
 	public static function can_edit_product( $product_id ) {
-		return current_user_can( 'edit_product', $product_id );
+		return current_user_can( 'edit_product', $product_id ); // phpcs:ignore WordPress.WP.Capabilities.Unknown -- WooCommerce meta capability.
 	}
 
-	/** @return bool */
+	/**
+	 * Whether the current user can delete products.
+	 *
+	 * @return bool
+	 */
 	public static function can_delete_products() {
 		return current_user_can( self::DELETE_PRODUCTS );
 	}
 
 	/**
+	 * Whether the current user can delete the given product.
+	 *
 	 * @param int $product_id The product being deleted.
 	 * @return bool
 	 */
 	public static function can_delete_product( $product_id ) {
-		return current_user_can( 'delete_product', $product_id );
+		return current_user_can( 'delete_product', $product_id ); // phpcs:ignore WordPress.WP.Capabilities.Unknown -- WooCommerce meta capability.
 	}
 
-	/** @return bool */
+	/**
+	 * Whether the current user can read orders.
+	 *
+	 * @return bool
+	 */
 	public static function can_read_orders() {
 		return current_user_can( self::READ_ORDERS );
 	}
 
-	/** @return bool */
+	/**
+	 * Whether the current user can create orders.
+	 *
+	 * @return bool
+	 */
 	public static function can_create_orders() {
 		return current_user_can( self::CREATE_ORDERS );
 	}
 
-	/** @return bool */
+	/**
+	 * Whether the current user can edit orders.
+	 *
+	 * @return bool
+	 */
 	public static function can_edit_orders() {
 		return current_user_can( self::EDIT_ORDERS );
 	}
 
 	/**
+	 * Whether the current user can edit the given order.
+	 *
 	 * @param int $order_id The order being edited.
 	 * @return bool
 	 */
 	public static function can_edit_order( $order_id ) {
-		return current_user_can( 'edit_shop_order', $order_id );
+		return current_user_can( 'edit_shop_order', $order_id ); // phpcs:ignore WordPress.WP.Capabilities.Unknown -- WooCommerce meta capability.
 	}
 
-	/** @return bool */
+	/**
+	 * Whether the current user can delete orders.
+	 *
+	 * @return bool
+	 */
 	public static function can_delete_orders() {
 		return current_user_can( self::DELETE_ORDERS );
 	}
 
 	/**
+	 * Whether the current user can delete the given order.
+	 *
 	 * @param int $order_id The order being deleted.
 	 * @return bool
 	 */
 	public static function can_delete_order( $order_id ) {
-		return current_user_can( 'delete_shop_order', $order_id );
+		return current_user_can( 'delete_shop_order', $order_id ); // phpcs:ignore WordPress.WP.Capabilities.Unknown -- WooCommerce meta capability.
 	}
 
-	/** @return bool */
+	/**
+	 * Whether the current user can read customers.
+	 *
+	 * @return bool
+	 */
 	public static function can_read_customers() {
 		return current_user_can( self::READ_CUSTOMERS );
 	}
 
-	/** @return bool */
+	/**
+	 * Whether the current user can create customers.
+	 *
+	 * @return bool
+	 */
 	public static function can_create_customers() {
 		return current_user_can( self::CREATE_CUSTOMERS );
 	}
 
-	/** @return bool */
+	/**
+	 * Whether the current user can edit customers.
+	 *
+	 * @return bool
+	 */
 	public static function can_edit_customers() {
 		return current_user_can( self::EDIT_CUSTOMERS );
 	}
@@ -170,7 +241,11 @@ class WooCommerce_Permissions {
 		return current_user_can( 'edit_user', $customer_id );
 	}
 
-	/** @return bool */
+	/**
+	 * Whether the current user can delete customers.
+	 *
+	 * @return bool
+	 */
 	public static function can_delete_customers() {
 		return current_user_can( self::DELETE_CUSTOMERS );
 	}
@@ -186,44 +261,83 @@ class WooCommerce_Permissions {
 		return current_user_can( 'delete_user', $customer_id );
 	}
 
-	/** @return bool */
+	/**
+	 * Whether the current user can read coupons.
+	 *
+	 * @return bool
+	 */
 	public static function can_read_coupons() {
 		return current_user_can( self::READ_COUPONS );
 	}
 
-	/** @return bool */
+	/**
+	 * Whether the current user can create coupons.
+	 *
+	 * @return bool
+	 */
 	public static function can_create_coupons() {
 		return current_user_can( self::CREATE_COUPONS );
 	}
 
-	/** @return bool */
+	/**
+	 * Whether the current user can edit coupons.
+	 *
+	 * @return bool
+	 */
 	public static function can_edit_coupons() {
 		return current_user_can( self::EDIT_COUPONS );
 	}
 
 	/**
+	 * Whether the current user can edit the given coupon.
+	 *
 	 * @param int $coupon_id The coupon being edited.
 	 * @return bool
 	 */
 	public static function can_edit_coupon( $coupon_id ) {
-		return current_user_can( 'edit_shop_coupon', $coupon_id );
+		return current_user_can( 'edit_shop_coupon', $coupon_id ); // phpcs:ignore WordPress.WP.Capabilities.Unknown -- WooCommerce meta capability.
 	}
 
-	/** @return bool */
+	/**
+	 * Whether the current user can delete coupons.
+	 *
+	 * @return bool
+	 */
 	public static function can_delete_coupons() {
 		return current_user_can( self::DELETE_COUPONS );
 	}
 
 	/**
+	 * Whether the current user can delete the given coupon.
+	 *
 	 * @param int $coupon_id The coupon being deleted.
 	 * @return bool
 	 */
 	public static function can_delete_coupon( $coupon_id ) {
-		return current_user_can( 'delete_shop_coupon', $coupon_id );
+		return current_user_can( 'delete_shop_coupon', $coupon_id ); // phpcs:ignore WordPress.WP.Capabilities.Unknown -- WooCommerce meta capability.
 	}
 
-	/** @return bool */
+	/**
+	 * Whether the current user can view reports.
+	 *
+	 * @return bool
+	 */
 	public static function can_view_reports() {
 		return current_user_can( self::VIEW_REPORTS );
+	}
+
+	/**
+	 * Store settings (shipping zones, tax rates, payment gateways) sit behind the
+	 * same capability as WooCommerce > Settings.
+	 */
+	const MANAGE_SETTINGS = 'manage_woocommerce';
+
+	/**
+	 * Whether the current user can change WooCommerce settings.
+	 *
+	 * @return bool
+	 */
+	public static function can_manage_settings() {
+		return current_user_can( self::MANAGE_SETTINGS );
 	}
 }

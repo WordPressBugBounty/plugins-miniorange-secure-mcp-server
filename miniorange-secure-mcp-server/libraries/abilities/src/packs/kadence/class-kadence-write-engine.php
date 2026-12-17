@@ -226,7 +226,7 @@ class Kadence_Write_Engine {
 			if ( ! isset( $cur[ $idx ] ) || ! is_array( $cur[ $idx ] ) ) {
 				return null;
 			}
-			if ( $depth === count( $path ) - 1 ) {
+			if ( count( $path ) - 1 === $depth ) {
 				$node = $cur[ $idx ];
 			} else {
 				$cur = isset( $cur[ $idx ]['innerBlocks'] ) && is_array( $cur[ $idx ]['innerBlocks'] )
@@ -268,11 +268,11 @@ class Kadence_Write_Engine {
 	 * Splices children of the parent node at a path: removes and/or inserts inner
 	 * blocks while keeping the parent's innerContent null-markers consistent.
 	 *
-	 * @param array<int, array<string, mixed>>  $blocks       Block tree (by reference).
-	 * @param int[]                             $parent_path  Path to the parent block, or [] for the root.
-	 * @param int                               $offset       Child index at which to splice.
-	 * @param int                               $remove       Number of children to remove.
-	 * @param array<int, array<string, mixed>>  $insert       New child blocks to insert at the offset.
+	 * @param array<int, array<string, mixed>> $blocks       Block tree (by reference).
+	 * @param int[]                            $parent_path  Path to the parent block, or [] for the root.
+	 * @param int                              $offset       Child index at which to splice.
+	 * @param int                              $remove       Number of children to remove.
+	 * @param array<int, array<string, mixed>> $insert       New child blocks to insert at the offset.
 	 * @return bool Whether the splice was applied.
 	 */
 	public static function splice_children( array &$blocks, array $parent_path, $offset, $remove, array $insert = array() ) {
@@ -505,9 +505,14 @@ class Kadence_Write_Engine {
 			// now always emits containers as [lead, trail] even when empty) has
 			// exactly 2: the first is the lead, the last is the trail — there is no
 			// null to split on yet because nothing has been placed inside it.
-			$non_null = array_values( array_filter( $ic, static function ( $chunk ) {
-				return null !== $chunk;
-			} ) );
+			$non_null = array_values(
+				array_filter(
+					$ic,
+					static function ( $chunk ) {
+						return null !== $chunk;
+					}
+				)
+			);
 
 			$split = 1 === count( $non_null ) && $count > 0 ? self::split_empty_container( $non_null[0] ) : null;
 

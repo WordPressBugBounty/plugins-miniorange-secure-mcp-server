@@ -106,8 +106,8 @@ class Elementor_Renderer {
 		$truncated  = false;
 
 		if ( $full_bytes > $max_bytes ) {
-			$body      = substr( $body, 0, $max_bytes );
-			$truncated = true;
+			$body       = substr( $body, 0, $max_bytes );
+			$truncated  = true;
 			$warnings[] = array(
 				'code'    => 'output_truncated',
 				'message' => sprintf(
@@ -137,28 +137,28 @@ class Elementor_Renderer {
 		}
 
 		return array(
-			'id'                  => (int) $post->ID,
-			'title'               => (string) get_the_title( $post ),
-			'element_id'          => $element_id,
-			'scope'               => '' !== $element_id ? 'element' : 'post',
-			'format'              => $format,
-			'output'              => $body,
-			'bytes'               => strlen( $body ),
-			'full_bytes'          => $full_bytes,
-			'truncated'           => $truncated,
-			'includes_css'        => $include_css && '' === $element_id,
+			'id'                   => (int) $post->ID,
+			'title'                => (string) get_the_title( $post ),
+			'element_id'           => $element_id,
+			'scope'                => '' !== $element_id ? 'element' : 'post',
+			'format'               => $format,
+			'output'               => $body,
+			'bytes'                => strlen( $body ),
+			'full_bytes'           => $full_bytes,
+			'truncated'            => $truncated,
+			'includes_css'         => $include_css && '' === $element_id,
 			'rendered_element_ids' => $element_ids,
-			'view_url'            => (string) get_permalink( $post->ID ),
-			'warnings'            => $warnings,
+			'view_url'             => (string) get_permalink( $post->ID ),
+			'warnings'             => $warnings,
 		);
 	}
 
 	/**
 	 * Renders the whole post through Elementor's front-end pipeline.
 	 *
-	 * @param WP_Post              $post        Target post.
-	 * @param bool                 $include_css Whether to include the generated CSS.
-	 * @param array<int, mixed>    $warnings    Warnings accumulator, modified in place.
+	 * @param WP_Post           $post        Target post.
+	 * @param bool              $include_css Whether to include the generated CSS.
+	 * @param array<int, mixed> $warnings    Warnings accumulator, modified in place.
 	 * @return string|WP_Error
 	 */
 	private static function render_post( WP_Post $post, $include_css, array &$warnings ) {
@@ -178,7 +178,7 @@ class Elementor_Renderer {
 		 * post happened to be current.
 		 */
 		$previous        = isset( $GLOBALS['post'] ) ? $GLOBALS['post'] : null;
-		$GLOBALS['post'] = $post;
+		$GLOBALS['post'] = $post; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Widgets read the global post, so it is set for the render.
 		setup_postdata( $post );
 
 		$html = '';
@@ -193,7 +193,7 @@ class Elementor_Renderer {
 			);
 		} finally {
 			wp_reset_postdata();
-			$GLOBALS['post'] = $previous;
+			$GLOBALS['post'] = $previous; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Restores the global post swapped in for the render.
 		}
 
 		return $html;
@@ -231,10 +231,10 @@ class Elementor_Renderer {
 		}
 
 		$previous        = isset( $GLOBALS['post'] ) ? $GLOBALS['post'] : null;
-		$GLOBALS['post'] = $post;
+		$GLOBALS['post'] = $post; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Widgets read the global post, so it is set for the render.
 		setup_postdata( $post );
 
-		$html    = '';
+		$html     = '';
 		$buffered = false;
 
 		try {
@@ -269,7 +269,7 @@ class Elementor_Renderer {
 				ob_end_clean();
 			}
 			wp_reset_postdata();
-			$GLOBALS['post'] = $previous;
+			$GLOBALS['post'] = $previous; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Restores the global post swapped in for the render.
 		}
 
 		return $html;

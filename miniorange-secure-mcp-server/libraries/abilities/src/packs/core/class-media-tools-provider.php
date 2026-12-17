@@ -8,8 +8,11 @@
 
 namespace MoSMCP\Abilities\Packs\Core;
 
+use MoSMCP\Abilities\Config;
+use MoSMCP\Abilities\Packs\Core\Support\Direct_Uploads;
 use MoSMCP\Abilities\Packs\Core\Support\Image_Edits;
 use MoSMCP\Abilities\Packs\Core\Support\Media_Batch;
+use MoSMCP\Abilities\Packs\Core\Support\Media_Uploader;
 use MoSMCP\Abilities\Packs\Core\Support\Upload_Requests;
 use MoSMCP\Abilities\Packs\Site\Site_Support;
 use MoSMCP\Abilities\Support\Pagination;
@@ -402,12 +405,74 @@ class Media_Tools_Provider {
 			$notes[] = __( 'Nothing has been uploaded yet. Ask the person whether they opened the link, and check again once they say it is done.', 'mosmcp-abilities' );
 		} elseif ( 'expired' === $status['status'] ) {
 			$notes[] = __( 'The link expired before anything was uploaded. Make a new one with mosmcp/media-upload-link-create.', 'mosmcp-abilities' );
+		} elseif ( 'used' === $status['status'] ) {
+			$notes[] = __( 'A file was sent to this direct upload but refused; the reply to that upload said why. Fix the cause and open a new one with mosmcp/media-upload-direct-create.', 'mosmcp-abilities' );
 		} else {
 			$notes[] = __( 'Use these media IDs with other abilities, for example mosmcp/site-set-logo or a featured image.', 'mosmcp-abilities' );
 		}
 		$status['notes'] = $notes;
 
 		return $status;
+	}
+
+	/**
+	 * Opens a direct upload: a one-time address the agent PUTs the file's bytes to
+	 * (Direct_Uploads). Whatever can be refused before the bytes arrive is refused here.
+	 *
+	 * @param array<string, mixed> $input Input.
+	 * @return array<string, mixed>|WP_Error
+	 */
+	public static function upload_direct_create( $input = array() ) {
+		$input    = is_array( $input ) ? $input : array();
+		$prepared = Media_Uploader::prepare_upload( $input );
+		if ( is_wp_error( $prepared ) ) {
+			return $prepared;
+		}
+
+		if ( Upload_Requests::open_direct( get_current_user_id() ) >= Upload_Requests::DIRECT_OPEN ) {
+			return Site_Support::error(
+				'mosmcp_too_many_uploads_open',
+				sprintf(
+					/* translators: 1: number of uploads, 2: minutes an upload stays open. */
+					__( 'This account already has %1$d direct uploads open. Send files to those, or let them expire (each lasts %2$d minutes), before opening more.', 'mosmcp-abilities' ),
+					Upload_Requests::DIRECT_OPEN,
+					Upload_Requests::DIRECT_MINUTES
+				),
+				Site_Support::CAUSE_CONFLICT,
+				true
+			);
+		}
+
+		$fields  = array_intersect_key(
+			$prepared['input'],
+			array_flip( array( 'filename', 'title', 'alt_text', 'caption', 'description', 'attach_to_post_id' ) )
+		);
+		$context = apply_filters( Config::prefix() . '_direct_upload_context', array() );
+		$created = Upload_Requests::create_direct( $fields, is_array( $context ) ? $context : array() );
+		if ( is_wp_error( $created ) ) {
+			return $created;
+		}
+		$request = $created['request'];
+		$url     = Direct_Uploads::url( (string) $request['id'] );
+
+		return array(
+			'request_id' => (string) $request['id'],
+			'upload_url' => $url,
+			'method'     => 'PUT',
+			'headers'    => array(
+				'Content-Type'               => 'application/octet-stream',
+				Direct_Uploads::TOKEN_HEADER => $created['token'],
+			),
+			'max_bytes'  => (int) $prepared['max_bytes'],
+			'expires'    => gmdate( 'Y-m-d H:i:s', (int) $request['expires'] ) . ' UTC',
+			'curl'       => Direct_Uploads::curl( $url, $created['token'], (string) $fields['filename'] ),
+			'warnings'   => $prepared['warnings'],
+			'notes'      => array(
+				__( 'Send the file\'s bytes as the whole request body, with these headers, before it expires. The reply is the new media item: pass its attachment_id to other abilities, for example to set a featured image.', 'mosmcp-abilities' ),
+				__( 'It takes one file, once. If the upload is refused, fix the cause and open a new one.', 'mosmcp-abilities' ),
+				__( 'If you cannot send HTTP requests yourself, use mosmcp/media-upload-link-create instead, so the person uploads the file.', 'mosmcp-abilities' ),
+			),
+		);
 	}
 
 	/**

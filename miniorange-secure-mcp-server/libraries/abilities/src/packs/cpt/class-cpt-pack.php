@@ -291,6 +291,7 @@ class Cpt_Pack extends Ability_Pack {
 						),
 						'parent_id' => Schema::int( __( 'Parent item, for hierarchical types.', 'mosmcp-abilities' ), array( 'minimum' => 1 ) ),
 						'slug'      => Schema::str( __( 'New URL slug. Omit to leave the address unchanged. Reduced to a URL-safe form, and a suffix is added if it is already taken.', 'mosmcp-abilities' ) ),
+						'author'    => Schema::author_input(),
 						'meta'      => Schema::map( __( 'Custom fields to set on the new item, as field name => value. Use the exact field names from the describe-type ability. Values are converted to the format each field is stored in, so a date field that holds a Unix timestamp accepts a readable date. A field that cannot be written does not fail the call: it is reported in warnings, and fields_set lists the ones that were stored.', 'mosmcp-abilities' ) ),
 					),
 					array( 'post_type', 'title' )
@@ -303,6 +304,7 @@ class Cpt_Pack extends Ability_Pack {
 						'slug'       => Schema::str( __( 'The URL slug as stored.', 'mosmcp-abilities' ) ),
 						'status'     => Schema::str(),
 						'edit_url'   => Schema::str(),
+						'author_id'  => Schema::author_id_output(),
 						'view_url'   => Schema::str(),
 						'fields_set' => Schema::arr(
 							Schema::str(),
@@ -326,7 +328,7 @@ class Cpt_Pack extends Ability_Pack {
 			'mosmcp/cpt-update',
 			array(
 				'label'         => __( 'Update Custom Content Item', 'mosmcp-abilities' ),
-				'description'   => __( 'Edits the title, body and/or excerpt of a custom content item. Fields the type does not support are refused rather than written where nothing would display them. A custom type\'s real information usually lives in its custom fields, so use the field abilities for those. This replaces a whole field with the text you supply. To change only part of the text, use mosmcp/content-replace-in-post instead: it is far cheaper on a long page and cannot lose formatting, shortcodes or block markup the way rewriting the whole field can.', 'mosmcp-abilities' ),
+				'description'   => __( 'Edits the title, body, excerpt and/or author of a custom content item. Fields the type does not support are refused rather than written where nothing would display them. A custom type\'s real information usually lives in its custom fields, so use the field abilities for those. This replaces a whole field with the text you supply. To change only part of the text, use mosmcp/content-replace-in-post instead: it is far cheaper on a long page and cannot lose formatting, shortcodes or block markup the way rewriting the whole field can.', 'mosmcp-abilities' ),
 				'category'      => self::CATEGORY,
 				'capability'    => 'edit_post',
 				'cap_args'      => self::id_args(),
@@ -341,6 +343,7 @@ class Cpt_Pack extends Ability_Pack {
 						'content'   => Schema::str( __( 'New body text. Omit to keep the current text.', 'mosmcp-abilities' ) . ' ' . Html_Policy::rule_summary() . ' ' . Schema::block_content_hint() ),
 						'excerpt'   => Schema::str( __( 'New excerpt. Pass an empty string to clear it.', 'mosmcp-abilities' ) ),
 						'slug'      => Schema::str( __( 'New URL slug. Omit to leave the address unchanged. Reduced to a URL-safe form, and a suffix is added if it is already taken.', 'mosmcp-abilities' ) ),
+						'author'    => Schema::author_input( true ),
 					),
 					array( 'post_type', 'id' )
 				),

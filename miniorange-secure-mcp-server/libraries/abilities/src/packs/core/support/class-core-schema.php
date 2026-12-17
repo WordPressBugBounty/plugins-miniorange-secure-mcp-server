@@ -216,6 +216,32 @@ class Core_Schema {
 	}
 
 	/**
+	 * The optional author input shared by the create and update abilities.
+	 *
+	 * @param bool $reassign True for an update ability, false for a create one.
+	 * @return array<string, mixed>
+	 */
+	public static function author_input( $reassign = false ) {
+		$intro = $reassign
+			? __( 'Optional user ID or username to reassign the author to. Omit to keep the current author.', 'mosmcp-abilities' )
+			: __( 'Optional user ID or username to credit as the author, instead of the connected account.', 'mosmcp-abilities' );
+
+		return array(
+			'type'        => array( 'integer', 'string' ),
+			'description' => $intro . ' ' . __( 'A number is read as a user ID and anything else as a username (a username made only of digits must be given as its ID). Needs permission to edit other users\' content, and the user must be able to write this type.', 'mosmcp-abilities' ),
+		);
+	}
+
+	/**
+	 * The author_id output shared by the create abilities.
+	 *
+	 * @return array<string, mixed>
+	 */
+	public static function author_id_output() {
+		return self::int( __( 'The ID of the user credited as author.', 'mosmcp-abilities' ) );
+	}
+
+	/**
 	 * Standard warnings array: non-fatal issues an ability wants to surface.
 	 *
 	 * @param string $description Description for the array.

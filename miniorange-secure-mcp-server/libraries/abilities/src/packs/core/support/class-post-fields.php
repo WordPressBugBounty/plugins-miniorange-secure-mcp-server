@@ -47,12 +47,13 @@ class Post_Fields {
 	const FIELD_SUPPORTS = array(
 		'content' => 'editor',
 		'excerpt' => 'excerpt',
+		'author'  => 'author',
 	);
 
 	/**
 	 * Word cap applied to a manual excerpt before it is returned.
 	 *
-	 * post_excerpt has no length ceiling of its own — a site can hold a
+	 * The post_excerpt field has no length ceiling of its own — a site can hold a
 	 * multi-paragraph value there — and callers include list abilities that
 	 * return many rows in one response to an AI client with finite context.
 	 * Generous enough that a real manual excerpt is never visibly cut, but
@@ -106,6 +107,17 @@ class Post_Fields {
 			$changed[]           = 'slug';
 		}
 
+		if ( isset( $input['author'] ) ) {
+			$author = self::resolve_author( $input, $post->post_type );
+			if ( is_wp_error( $author ) ) {
+				return $author;
+			}
+			if ( (int) $post->post_author !== $author ) {
+				$update['post_author'] = $author;
+				$changed[]             = 'author';
+			}
+		}
+
 		if ( isset( $input['title'] ) && '' !== trim( (string) $input['title'] ) ) {
 			$update['post_title'] = sanitize_text_field( $input['title'] );
 			$changed[]            = 'title';
@@ -140,7 +152,7 @@ class Post_Fields {
 		if ( ! $changed ) {
 			return new WP_Error(
 				'nothing_to_update',
-				__( 'Provide a new title, content and/or excerpt to update.', 'mosmcp-abilities' )
+				__( 'Provide a new title, content, excerpt and/or a different author to update.', 'mosmcp-abilities' )
 			);
 		}
 
@@ -429,6 +441,62 @@ class Post_Fields {
 		}
 
 		return $warnings;
+	}
+
+	/**
+	 * Resolves the author for a save: the requested one if the caller may assign it, else the caller.
+	 *
+	 * Same rules as the editor's author picker: crediting someone else needs the
+	 * type's edit_others cap, and the user must be able to write that type.
+	 *
+	 * @param array<string, mixed> $input     Ability input.
+	 * @param string               $post_type Post type slug.
+	 * @return int|WP_Error
+	 */
+	public static function resolve_author( array $input, $post_type ) {
+		if ( ! isset( $input['author'] ) ) {
+			return get_current_user_id();
+		}
+
+		$raw  = $input['author'];
+		$type = get_post_type_object( (string) $post_type );
+		$user = false;
+
+		// A number is a user ID and anything else a login name, so a login made only of digits needs its ID.
+		if ( is_int( $raw ) || ( is_string( $raw ) && ctype_digit( $raw ) ) ) {
+			$user = (int) $raw > 0 ? get_userdata( (int) $raw ) : false;
+		} elseif ( is_string( $raw ) && '' !== trim( $raw ) ) {
+			$user = get_user_by( 'login', trim( $raw ) );
+		}
+
+		if ( ! $type ) {
+			return new WP_Error( 'invalid_author', __( 'The content type is not registered.', 'mosmcp-abilities' ) );
+		}
+
+		// Checked before saying whether the user exists, so a caller who may not assign authors cannot tell which usernames exist.
+		$is_self = $user && get_current_user_id() === (int) $user->ID;
+		if ( ! $is_self && ! current_user_can( $type->cap->edit_others_posts ) ) {
+			return new WP_Error(
+				'cannot_assign_author',
+				__( 'You do not have permission to credit another user as the author of this content.', 'mosmcp-abilities' )
+			);
+		}
+
+		if ( ! $user ) {
+			return new WP_Error(
+				'invalid_author',
+				__( 'No user was found with that ID or username. Check the user ID or the exact username.', 'mosmcp-abilities' )
+			);
+		}
+
+		if ( ! user_can( $user, $type->cap->edit_posts ) ) {
+			return new WP_Error(
+				'author_cannot_write_type',
+				__( 'That user cannot write this type of content, so they cannot be its author. Choose a user whose role can write this type of content.', 'mosmcp-abilities' )
+			);
+		}
+
+		return (int) $user->ID;
 	}
 
 	/**

@@ -223,4 +223,15 @@ class WooCommerce_Validator {
 
 		return '';
 	}
+
+	/**
+	 * A sale end date as WooCommerce means it: the end of that day, as wp-admin
+	 * saves it. A bare date would end the sale as that day begins.
+	 *
+	 * @param string $date Validated YYYY-MM-DD date.
+	 * @return string
+	 */
+	public static function sale_end( $date ) {
+		return $date . ' 23:59:59';
+	}
 }

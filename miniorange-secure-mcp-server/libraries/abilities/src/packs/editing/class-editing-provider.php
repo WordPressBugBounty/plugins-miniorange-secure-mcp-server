@@ -332,7 +332,7 @@ class Editing_Provider {
 			$first = $found['matches'][0];
 
 			$fields[] = array(
-				'meta_key'    => $key,
+				'meta_key'    => $key, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- Output field name, not a query.
 				'occurrences' => (int) $found['total'],
 				'match_mode'  => (string) $found['mode'],
 				'stored_text' => (string) $first['matched_text'],

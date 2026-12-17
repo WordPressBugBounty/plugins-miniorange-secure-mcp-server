@@ -32,7 +32,7 @@ class Rest_Bridge {
 	const MAX_RESPONSE_BYTES = 60000;
 
 	/**
-	 * per_page injected into collection reads when the caller does not set one.
+	 * Value for per_page injected into collection reads when the caller does not set one.
 	 */
 	const DEFAULT_PER_PAGE = 10;
 
@@ -290,11 +290,11 @@ class Rest_Bridge {
 	 * switches and filter).
 	 *
 	 * @param array<string, mixed> $entry     Route_Registry entry for the matched route.
-	 * @param string                $canonical Canonical grant method for this route.
-	 * @param string                $method    Wire HTTP method to send.
-	 * @param string                $path      Concrete request path, placeholders filled in.
-	 * @param array<string, mixed>  $params    Query parameters (GET/DELETE) or body (otherwise).
-	 * @param string                $fields    Optional "_fields" projection.
+	 * @param string               $canonical Canonical grant method for this route.
+	 * @param string               $method    Wire HTTP method to send.
+	 * @param string               $path      Concrete request path, placeholders filled in.
+	 * @param array<string, mixed> $params    Query parameters (GET/DELETE) or body (otherwise).
+	 * @param string               $fields    Optional "_fields" projection.
 	 * @return array<string, mixed>|WP_Error
 	 */
 	public static function dispatch( array $entry, $canonical, $method, $path, array $params, $fields = '' ) {
@@ -310,7 +310,7 @@ class Rest_Bridge {
 		/**
 		 * Fires after the bridge has authorized a call but before it dispatches it.
 		 *
-		 * rest_do_request() dispatches directly rather than through serve_request(), so
+		 * The rest_do_request() function dispatches directly rather than through serve_request(), so
 		 * the core 'rest_authentication_errors' filter never runs for bridge calls — a
 		 * security plugin that uses it for rate limiting, IP blocking or step-up auth
 		 * gets no say over an otherwise-authorized bridge call. Hook here instead to get
@@ -1039,7 +1039,7 @@ class Rest_Bridge {
 
 		$total = count( $data );
 
-		while ( count( $data ) > 1 ) {
+		while ( count( $data ) > 1 ) { // phpcs:ignore Squiz.PHP.DisallowSizeFunctionsInLoops.Found -- The body halves $data, so its size must be re-read each pass.
 			$data    = array_slice( $data, 0, (int) floor( count( $data ) / 2 ) );
 			$encoded = wp_json_encode( $data );
 

@@ -214,8 +214,8 @@ class Coupons_Abilities {
 	 * Applies whichever writable fields are present in $input to $coupon.
 	 * Shared by create_coupon() and update_coupon().
 	 *
-	 * @param \WC_Coupon           $coupon
-	 * @param array<string, mixed> $input
+	 * @param \WC_Coupon           $coupon Coupon to update.
+	 * @param array<string, mixed> $input  Ability input.
 	 * @return true|WP_Error
 	 */
 	private static function apply_writable_fields( $coupon, array $input ) {
@@ -293,12 +293,15 @@ class Coupons_Abilities {
 	}
 
 	/*
-	-------------------------------------------------------------------- *
+	 * --------------------------------------------------------------------
 	 * List / Get
-	 * -------------------------------------------------------------------- */
+	 * --------------------------------------------------------------------
+	 */
 
 	/**
-	 * @param array<string, mixed> $coupon_item_schema
+	 * Registers the mosmcp/list-coupons ability.
+	 *
+	 * @param array<string, mixed> $coupon_item_schema Coupon item output schema.
 	 * @return void
 	 */
 	private static function register_list( array $coupon_item_schema ) {
@@ -362,7 +365,9 @@ class Coupons_Abilities {
 	}
 
 	/**
-	 * @param array<string, mixed> $input
+	 * Executes the mosmcp/list-coupons ability.
+	 *
+	 * @param array<string, mixed> $input Ability input.
 	 * @return array<string, mixed>
 	 */
 	public static function list_coupons( $input = array() ) {
@@ -407,8 +412,10 @@ class Coupons_Abilities {
 	}
 
 	/**
-	 * @param mixed $raw_code
-	 * @param float $started_at
+	 * Lists the coupon whose code exactly matches $raw_code, if any.
+	 *
+	 * @param mixed $raw_code   Coupon code as supplied in the input.
+	 * @param float $started_at microtime(true) captured at the start of execution.
 	 * @return array<string, mixed>
 	 */
 	private static function list_by_exact_code( $raw_code, $started_at ) {
@@ -439,7 +446,9 @@ class Coupons_Abilities {
 	}
 
 	/**
-	 * @param array<string, mixed> $coupon_item_schema
+	 * Registers the mosmcp/get-coupon ability.
+	 *
+	 * @param array<string, mixed> $coupon_item_schema Coupon item output schema.
 	 * @return void
 	 */
 	private static function register_get( array $coupon_item_schema ) {
@@ -478,7 +487,9 @@ class Coupons_Abilities {
 	}
 
 	/**
-	 * @param array<string, mixed> $input
+	 * Executes the mosmcp/get-coupon ability.
+	 *
+	 * @param array<string, mixed> $input Ability input.
 	 * @return array<string, mixed>|WP_Error
 	 */
 	public static function get_coupon( $input = array() ) {
@@ -502,12 +513,15 @@ class Coupons_Abilities {
 	}
 
 	/*
-	-------------------------------------------------------------------- *
+	 * --------------------------------------------------------------------
 	 * Create / Update
-	 * -------------------------------------------------------------------- */
+	 * --------------------------------------------------------------------
+	 */
 
 	/**
-	 * @param array<string, mixed> $coupon_item_schema
+	 * Registers the mosmcp/create-coupon ability.
+	 *
+	 * @param array<string, mixed> $coupon_item_schema Coupon item output schema.
 	 * @return void
 	 */
 	private static function register_create( array $coupon_item_schema ) {
@@ -555,7 +569,9 @@ class Coupons_Abilities {
 	}
 
 	/**
-	 * @param array<string, mixed> $input
+	 * Executes the mosmcp/create-coupon ability.
+	 *
+	 * @param array<string, mixed> $input Ability input.
 	 * @return array<string, mixed>|WP_Error
 	 */
 	public static function create_coupon( $input = array() ) {
@@ -605,7 +621,9 @@ class Coupons_Abilities {
 	}
 
 	/**
-	 * @param array<string, mixed> $coupon_item_schema
+	 * Registers the mosmcp/update-coupon ability.
+	 *
+	 * @param array<string, mixed> $coupon_item_schema Coupon item output schema.
 	 * @return void
 	 */
 	private static function register_update( array $coupon_item_schema ) {
@@ -657,7 +675,9 @@ class Coupons_Abilities {
 	}
 
 	/**
-	 * @param array<string, mixed> $input
+	 * Executes the mosmcp/update-coupon ability.
+	 *
+	 * @param array<string, mixed> $input Ability input.
 	 * @return array<string, mixed>|WP_Error
 	 */
 	public static function update_coupon( $input = array() ) {
@@ -718,11 +738,14 @@ class Coupons_Abilities {
 	}
 
 	/*
-	-------------------------------------------------------------------- *
+	 * --------------------------------------------------------------------
 	 * Delete
-	 * -------------------------------------------------------------------- */
+	 * --------------------------------------------------------------------
+	 */
 
 	/**
+	 * Registers the mosmcp/delete-coupon ability.
+	 *
 	 * @return void
 	 */
 	private static function register_delete() {
@@ -776,7 +799,9 @@ class Coupons_Abilities {
 	}
 
 	/**
-	 * @param array<string, mixed> $input
+	 * Executes the mosmcp/delete-coupon ability.
+	 *
+	 * @param array<string, mixed> $input Ability input.
 	 * @return array<string, mixed>|WP_Error
 	 */
 	public static function delete_coupon( $input = array() ) {

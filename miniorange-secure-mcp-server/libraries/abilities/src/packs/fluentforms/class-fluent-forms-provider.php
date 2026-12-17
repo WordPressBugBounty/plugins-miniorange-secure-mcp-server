@@ -443,7 +443,7 @@ class Fluent_Forms_Provider {
 			$meta_table,
 			array(
 				'form_id'  => $form_id,
-				'meta_key' => self::NOTIFICATION_KEY,
+				'meta_key' => self::NOTIFICATION_KEY, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- Column in Fluent Forms' own meta table insert, not a meta query.
 				'value'    => wp_json_encode( $notification ),
 			),
 			array( '%d', '%s', '%s' )
@@ -1100,7 +1100,7 @@ class Fluent_Forms_Provider {
 			$table,
 			array(
 				'form_id'  => $form_id,
-				'meta_key' => self::SETTINGS_KEY,
+				'meta_key' => self::SETTINGS_KEY, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- Column in Fluent Forms' own meta table insert, not a meta query.
 				'value'    => wp_json_encode( $settings ),
 			),
 			array( '%d', '%s', '%s' )

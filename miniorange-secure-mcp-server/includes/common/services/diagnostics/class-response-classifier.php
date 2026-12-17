@@ -140,7 +140,7 @@ class Response_Classifier {
 		$status = $res['status'];
 		$print  = self::fingerprint( $res );
 
-		$blocks = array(
+		$blocks          = array(
 			'cloudflare_challenge' => __( 'Cloudflare is showing its "Just a moment" challenge to automated requests, so AI clients cannot get through.', 'miniorange-secure-mcp-server' ),
 			'cloudflare_block'     => __( 'Cloudflare blocked the request (firewall or bot rule).', 'miniorange-secure-mcp-server' ),
 			'wordfence_block'      => __( 'Wordfence blocked the request.', 'miniorange-secure-mcp-server' ),
@@ -149,7 +149,7 @@ class Response_Classifier {
 			'imunify_block'        => __( 'Imunify360 (a server firewall) blocked the request.', 'miniorange-secure-mcp-server' ),
 		);
 		$is_block_status = in_array( $status, array( 403, 406, 429, 503 ), true );
-		$cf_challenge     = isset( $res['headers']['cf-mitigated'] ) && 'challenge' === strtolower( $res['headers']['cf-mitigated'] );
+		$cf_challenge    = isset( $res['headers']['cf-mitigated'] ) && 'challenge' === strtolower( $res['headers']['cf-mitigated'] );
 		if ( isset( $blocks[ $print ] ) && ( $is_block_status || $cf_challenge ) ) {
 			return self::verdict( self::FAIL, $print, $blocks[ $print ] );
 		}
@@ -384,5 +384,4 @@ class Response_Classifier {
 
 		return false === $pos ? $url : substr( $url, 0, $pos );
 	}
-
 }

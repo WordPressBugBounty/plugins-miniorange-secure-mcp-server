@@ -50,7 +50,7 @@ class Cpt_Provider {
 	 * @param array<string, mixed> $input Ability input.
 	 * @return array<string, mixed>
 	 */
-	public static function list_types( $input = array() ) {
+	public static function list_types( $input = array() ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.Found -- Ability execute callback; the registry passes the input.
 		$types = array();
 
 		foreach ( Cpt_Support::eligible_types() as $object ) {
@@ -250,15 +250,15 @@ class Cpt_Provider {
 		}
 
 		return array(
-			'id'         => (int) $post->ID,
-			'post_type'  => (string) $post->post_type,
-			'title'      => (string) get_the_title( $post ),
-			'status'     => (string) $post->post_status,
-			'slug'       => (string) $post->post_name,
-			'content'    => post_type_supports( $post->post_type, 'editor' ) ? (string) $post->post_content : '',
-			'excerpt'    => post_type_supports( $post->post_type, 'excerpt' ) ? (string) $post->post_excerpt : '',
-			'modified'   => (string) $post->post_modified,
-			'hierarchy'  => array(
+			'id'             => (int) $post->ID,
+			'post_type'      => (string) $post->post_type,
+			'title'          => (string) get_the_title( $post ),
+			'status'         => (string) $post->post_status,
+			'slug'           => (string) $post->post_name,
+			'content'        => post_type_supports( $post->post_type, 'editor' ) ? (string) $post->post_content : '',
+			'excerpt'        => post_type_supports( $post->post_type, 'excerpt' ) ? (string) $post->post_excerpt : '',
+			'modified'       => (string) $post->post_modified,
+			'hierarchy'      => array(
 				'parent_id'    => (int) $post->post_parent,
 				'menu_order'   => (int) $post->menu_order,
 				'child_count'  => (int) $children,
@@ -269,15 +269,15 @@ class Cpt_Provider {
 				'attachment_id' => (int) get_post_thumbnail_id( $post->ID ),
 				'url'           => (string) get_the_post_thumbnail_url( $post->ID, 'full' ),
 			),
-			'terms'      => $terms,
-			'fields'     => self::read_fields( $post ),
-			'elementor'  => array(
+			'terms'          => $terms,
+			'fields'         => self::read_fields( $post ),
+			'elementor'      => array(
 				'enabled'  => post_type_supports( $post->post_type, 'elementor' ),
 				'has_data' => '' !== (string) get_post_meta( $post->ID, '_elementor_data', true ),
 			),
-			'page_template' => (string) get_post_meta( $post->ID, '_wp_page_template', true ),
-			'edit_url'   => (string) get_edit_post_link( $post->ID, 'raw' ),
-			'view_url'   => (string) get_permalink( $post->ID ),
+			'page_template'  => (string) get_post_meta( $post->ID, '_wp_page_template', true ),
+			'edit_url'       => (string) get_edit_post_link( $post->ID, 'raw' ),
+			'view_url'       => (string) get_permalink( $post->ID ),
 		);
 	}
 
@@ -322,17 +322,22 @@ class Cpt_Provider {
 			return $unsupported;
 		}
 
-		$status = isset( $input['status'] ) ? sanitize_key( (string) $input['status'] ) : 'draft';
+		$status       = isset( $input['status'] ) ? sanitize_key( (string) $input['status'] ) : 'draft';
 		$status_check = self::check_status( $type, $status );
 		if ( $status_check instanceof WP_Error ) {
 			return $status_check;
+		}
+
+		$author = Post_Fields::resolve_author( $input, (string) $type->name );
+		if ( is_wp_error( $author ) ) {
+			return $author;
 		}
 
 		$postarr = array(
 			'post_type'   => $type->name,
 			'post_status' => $status,
 			'post_title'  => $title,
-			'post_author' => get_current_user_id(),
+			'post_author' => $author,
 		);
 
 		$html_warnings = array();
@@ -445,6 +450,7 @@ class Cpt_Provider {
 			'title'      => (string) get_the_title( $id ),
 			'slug'       => $stored,
 			'status'     => (string) get_post_status( $id ),
+			'author_id'  => (int) get_post_field( 'post_author', $id ),
 			'edit_url'   => (string) get_edit_post_link( $id, 'raw' ),
 			'view_url'   => (string) get_permalink( $id ),
 			'fields_set' => $fields_set,
@@ -699,14 +705,19 @@ class Cpt_Provider {
 
 		$create_missing = ! empty( $input['create_missing'] );
 
-		$ids      = array();
-		$created  = array();
-		$unknown  = array();
+		$ids     = array();
+		$created = array();
+		$unknown = array();
 
 		foreach ( $requested as $needle ) {
-			$term = is_numeric( $needle )
-				? get_term( (int) $needle, $taxonomy )
-				: ( get_term_by( 'slug', $needle, $taxonomy ) ?: get_term_by( 'name', $needle, $taxonomy ) );
+			if ( is_numeric( $needle ) ) {
+				$term = get_term( (int) $needle, $taxonomy );
+			} else {
+				$term = get_term_by( 'slug', $needle, $taxonomy );
+				if ( ! $term ) {
+					$term = get_term_by( 'name', $needle, $taxonomy );
+				}
+			}
 
 			if ( $term && ! is_wp_error( $term ) ) {
 				$ids[] = (int) $term->term_id;
@@ -870,13 +881,13 @@ class Cpt_Provider {
 		$fresh = get_post( (int) $post->ID );
 
 		return array(
-			'id'          => (int) $post->ID,
-			'post_type'   => (string) $post->post_type,
+			'id'                 => (int) $post->ID,
+			'post_type'          => (string) $post->post_type,
 			'previous_parent_id' => $previous,
-			'parent_id'   => (int) $fresh->post_parent,
-			'menu_order'  => (int) $fresh->menu_order,
-			'changed'     => $previous !== (int) $fresh->post_parent,
-			'warnings'    => array(),
+			'parent_id'          => (int) $fresh->post_parent,
+			'menu_order'         => (int) $fresh->menu_order,
+			'changed'            => $previous !== (int) $fresh->post_parent,
+			'warnings'           => array(),
 		);
 	}
 

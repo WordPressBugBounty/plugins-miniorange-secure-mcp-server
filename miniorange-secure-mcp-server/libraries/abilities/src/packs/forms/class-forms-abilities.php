@@ -117,6 +117,8 @@ class Forms_Abilities {
 	}
 
 	/**
+	 * Whether Contact Form 7 is active.
+	 *
 	 * @return bool
 	 */
 	private static function has_cf7() {
@@ -124,6 +126,8 @@ class Forms_Abilities {
 	}
 
 	/**
+	 * Whether Flamingo is active.
+	 *
 	 * @return bool
 	 */
 	private static function has_flamingo() {
@@ -131,6 +135,8 @@ class Forms_Abilities {
 	}
 
 	/**
+	 * Whether WPForms is active.
+	 *
 	 * @return bool
 	 */
 	private static function has_wpforms() {
@@ -138,6 +144,8 @@ class Forms_Abilities {
 	}
 
 	/**
+	 * Whether Gravity Forms is active.
+	 *
 	 * @return bool
 	 */
 	private static function has_gravityforms() {
@@ -145,6 +153,8 @@ class Forms_Abilities {
 	}
 
 	/**
+	 * Checks that Contact Form 7 is active.
+	 *
 	 * @return true|WP_Error
 	 */
 	private static function require_cf7() {
@@ -155,6 +165,8 @@ class Forms_Abilities {
 	}
 
 	/**
+	 * Checks that Flamingo is active.
+	 *
 	 * @return true|WP_Error
 	 */
 	private static function require_flamingo() {
@@ -165,6 +177,8 @@ class Forms_Abilities {
 	}
 
 	/**
+	 * Checks that WPForms is active.
+	 *
 	 * @return true|WP_Error
 	 */
 	private static function require_wpforms() {
@@ -175,6 +189,8 @@ class Forms_Abilities {
 	}
 
 	/**
+	 * Checks that WPForms and its entry storage are available.
+	 *
 	 * @return true|WP_Error
 	 */
 	private static function require_wpforms_entries() {
@@ -189,6 +205,8 @@ class Forms_Abilities {
 	}
 
 	/**
+	 * Checks that Gravity Forms is active.
+	 *
 	 * @return true|WP_Error
 	 */
 	private static function require_gravityforms() {
@@ -279,6 +297,12 @@ class Forms_Abilities {
 	}
 
 	// ---- Ported provider abilities (register methods + callbacks + summary/CSV helpers) ----
+
+	/**
+	 * Registers the Contact Form 7 and Flamingo abilities.
+	 *
+	 * @return void
+	 */
 	private static function register_cf7_abilities() {
 
 		Naming::register_ability(
@@ -712,6 +736,12 @@ class Forms_Abilities {
 		);
 	}
 
+	/**
+	 * Lists Contact Form 7 forms, paginated.
+	 *
+	 * @param array<string, mixed> $input Ability input.
+	 * @return array<string, mixed>|WP_Error
+	 */
 	public static function cf7_list_forms( $input = array() ) {
 		$check = self::require_cf7();
 		if ( is_wp_error( $check ) ) {
@@ -743,6 +773,12 @@ class Forms_Abilities {
 		);
 	}
 
+	/**
+	 * Gets one Contact Form 7 form with its markup and mail settings.
+	 *
+	 * @param array<string, mixed> $input Ability input.
+	 * @return array<string, mixed>|WP_Error
+	 */
 	public static function cf7_get_form_by_id( $input = array() ) {
 		$check = self::require_cf7();
 		if ( is_wp_error( $check ) ) {
@@ -766,6 +802,12 @@ class Forms_Abilities {
 		);
 	}
 
+	/**
+	 * Lists the fields of a Contact Form 7 form.
+	 *
+	 * @param array<string, mixed> $input Ability input.
+	 * @return array<string, mixed>|WP_Error
+	 */
 	public static function cf7_get_form_fields( $input = array() ) {
 		$check = self::require_cf7();
 		if ( is_wp_error( $check ) ) {
@@ -798,6 +840,12 @@ class Forms_Abilities {
 		);
 	}
 
+	/**
+	 * Gets the mail settings of a Contact Form 7 form.
+	 *
+	 * @param array<string, mixed> $input Ability input.
+	 * @return array<string, mixed>|WP_Error
+	 */
 	public static function cf7_get_mail_settings( $input = array() ) {
 		$check = self::require_cf7();
 		if ( is_wp_error( $check ) ) {
@@ -821,7 +869,7 @@ class Forms_Abilities {
 	/**
 	 * Shapes a Flamingo `flamingo_inbound` post into the ability's entry schema.
 	 *
-	 * @param WP_Post $post
+	 * @param WP_Post $post Flamingo submission post.
 	 * @return array<string, mixed>
 	 */
 	private static function flamingo_entry_summary( $post ) {
@@ -836,6 +884,12 @@ class Forms_Abilities {
 		);
 	}
 
+	/**
+	 * Lists Flamingo submissions, optionally for one form, paginated.
+	 *
+	 * @param array<string, mixed> $input Ability input.
+	 * @return array<string, mixed>|WP_Error
+	 */
 	public static function cf7_flamingo_list_entries( $input = array() ) {
 		$check = self::require_flamingo();
 		if ( is_wp_error( $check ) ) {
@@ -868,6 +922,12 @@ class Forms_Abilities {
 		);
 	}
 
+	/**
+	 * Gets one Flamingo submission.
+	 *
+	 * @param array<string, mixed> $input Ability input.
+	 * @return array<string, mixed>|WP_Error
+	 */
 	public static function cf7_flamingo_get_entry_by_id( $input = array() ) {
 		$check = self::require_flamingo();
 		if ( is_wp_error( $check ) ) {
@@ -885,6 +945,12 @@ class Forms_Abilities {
 		return self::flamingo_entry_summary( $post );
 	}
 
+	/**
+	 * Counts Flamingo submissions, optionally for one form.
+	 *
+	 * @param array<string, mixed> $input Ability input.
+	 * @return array<string, mixed>|WP_Error
+	 */
 	public static function cf7_flamingo_count_entries( $input = array() ) {
 		$check = self::require_flamingo();
 		if ( is_wp_error( $check ) ) {
@@ -912,6 +978,12 @@ class Forms_Abilities {
 		return array( 'count' => count( $posts ) );
 	}
 
+	/**
+	 * Exports Flamingo submissions as CSV, optionally for one form.
+	 *
+	 * @param array<string, mixed> $input Ability input.
+	 * @return array<string, mixed>|WP_Error
+	 */
 	public static function cf7_flamingo_export_entries_csv( $input = array() ) {
 		$check = self::require_flamingo();
 		if ( is_wp_error( $check ) ) {
@@ -942,14 +1014,33 @@ class Forms_Abilities {
 		);
 	}
 
+	/**
+	 * Marks a Flamingo submission as read.
+	 *
+	 * @param array<string, mixed> $input Ability input.
+	 * @return array<string, mixed>|WP_Error
+	 */
 	public static function cf7_flamingo_mark_entry_read( $input = array() ) {
 		return self::cf7_flamingo_set_read( $input, true );
 	}
 
+	/**
+	 * Marks a Flamingo submission as unread.
+	 *
+	 * @param array<string, mixed> $input Ability input.
+	 * @return array<string, mixed>|WP_Error
+	 */
 	public static function cf7_flamingo_mark_entry_unread( $input = array() ) {
 		return self::cf7_flamingo_set_read( $input, false );
 	}
 
+	/**
+	 * Sets the read flag on a Flamingo submission.
+	 *
+	 * @param array<string, mixed> $input Ability input.
+	 * @param bool                 $read  Whether to mark it read.
+	 * @return array<string, mixed>|WP_Error
+	 */
 	private static function cf7_flamingo_set_read( $input, $read ) {
 		$check = self::require_flamingo();
 		if ( is_wp_error( $check ) ) {
@@ -972,6 +1063,12 @@ class Forms_Abilities {
 		);
 	}
 
+	/**
+	 * Moves a Flamingo submission to the trash.
+	 *
+	 * @param array<string, mixed> $input Ability input.
+	 * @return array<string, mixed>|WP_Error
+	 */
 	public static function cf7_flamingo_delete_entry( $input = array() ) {
 		$check = self::require_flamingo();
 		if ( is_wp_error( $check ) ) {
@@ -996,6 +1093,12 @@ class Forms_Abilities {
 		);
 	}
 
+	/**
+	 * Permanently deletes a Flamingo submission.
+	 *
+	 * @param array<string, mixed> $input Ability input.
+	 * @return array<string, mixed>|WP_Error
+	 */
 	public static function cf7_flamingo_permanently_delete_entry( $input = array() ) {
 		$check = self::require_flamingo();
 		if ( is_wp_error( $check ) ) {
@@ -1024,7 +1127,7 @@ class Forms_Abilities {
 	 * Builds a CSV string (with header row) from an array of associative rows.
 	 * Nested values (e.g. the `fields`/`meta` object) are JSON-encoded per cell.
 	 *
-	 * @param array<int, array<string, mixed>> $rows
+	 * @param array<int, array<string, mixed>> $rows Rows sharing the first row's keys.
 	 * @return string
 	 */
 	private static function csv_from_rows( array $rows ) {
@@ -1064,8 +1167,14 @@ class Forms_Abilities {
 	 * storage/CSV export in particular are WPForms Pro (or add-on) features
 	 * in some WPForms configurations — verify wpforms()->form / wpforms()->entry
 	 * availability once WPForms is actually installed.
-	 * ==================================================================== */
+	 * ====================================================================
+	 */
 
+	/**
+	 * Registers the WPForms abilities.
+	 *
+	 * @return void
+	 */
 	private static function register_wpforms_abilities() {
 
 		Naming::register_ability(
@@ -1557,6 +1666,12 @@ class Forms_Abilities {
 		return is_array( $content ) ? $content : null;
 	}
 
+	/**
+	 * Lists WPForms forms, paginated.
+	 *
+	 * @param array<string, mixed> $input Ability input.
+	 * @return array<string, mixed>|WP_Error
+	 */
 	public static function wpforms_list_forms( $input = array() ) {
 		$check = self::require_wpforms();
 		if ( is_wp_error( $check ) ) {
@@ -1590,6 +1705,12 @@ class Forms_Abilities {
 		);
 	}
 
+	/**
+	 * Gets one WPForms form.
+	 *
+	 * @param array<string, mixed> $input Ability input.
+	 * @return array<string, mixed>|WP_Error
+	 */
 	public static function wpforms_get_form_by_id( $input = array() ) {
 		$input   = is_array( $input ) ? $input : array();
 		$id      = isset( $input['id'] ) ? absint( $input['id'] ) : 0;
@@ -1612,6 +1733,12 @@ class Forms_Abilities {
 		);
 	}
 
+	/**
+	 * Lists the fields of a WPForms form.
+	 *
+	 * @param array<string, mixed> $input Ability input.
+	 * @return array<string, mixed>|WP_Error
+	 */
 	public static function wpforms_get_form_fields( $input = array() ) {
 		$input   = is_array( $input ) ? $input : array();
 		$id      = isset( $input['id'] ) ? absint( $input['id'] ) : 0;
@@ -1630,6 +1757,12 @@ class Forms_Abilities {
 		);
 	}
 
+	/**
+	 * Gets the settings of a WPForms form.
+	 *
+	 * @param array<string, mixed> $input Ability input.
+	 * @return array<string, mixed>|WP_Error
+	 */
 	public static function wpforms_get_form_settings( $input = array() ) {
 		$input   = is_array( $input ) ? $input : array();
 		$id      = isset( $input['id'] ) ? absint( $input['id'] ) : 0;
@@ -1648,6 +1781,12 @@ class Forms_Abilities {
 		);
 	}
 
+	/**
+	 * Gets the notifications of a WPForms form.
+	 *
+	 * @param array<string, mixed> $input Ability input.
+	 * @return array<string, mixed>|WP_Error
+	 */
 	public static function wpforms_get_form_notifications( $input = array() ) {
 		$input   = is_array( $input ) ? $input : array();
 		$id      = isset( $input['id'] ) ? absint( $input['id'] ) : 0;
@@ -1669,7 +1808,7 @@ class Forms_Abilities {
 	/**
 	 * Shapes a WPForms entry row (object/array from wpforms()->entry) into the ability's entry schema.
 	 *
-	 * @param object $entry
+	 * @param object $entry WPForms entry row.
 	 * @return array<string, mixed>
 	 */
 	private static function wpforms_entry_summary( $entry ) {
@@ -1685,6 +1824,12 @@ class Forms_Abilities {
 		);
 	}
 
+	/**
+	 * Lists the entries of a WPForms form, paginated.
+	 *
+	 * @param array<string, mixed> $input Ability input.
+	 * @return array<string, mixed>|WP_Error
+	 */
 	public static function wpforms_list_entries( $input = array() ) {
 		$check = self::require_wpforms_entries();
 		if ( is_wp_error( $check ) ) {
@@ -1716,6 +1861,12 @@ class Forms_Abilities {
 		);
 	}
 
+	/**
+	 * Gets one WPForms entry.
+	 *
+	 * @param array<string, mixed> $input Ability input.
+	 * @return array<string, mixed>|WP_Error
+	 */
 	public static function wpforms_get_entry_by_id( $input = array() ) {
 		$check = self::require_wpforms_entries();
 		if ( is_wp_error( $check ) ) {
@@ -1733,6 +1884,12 @@ class Forms_Abilities {
 		return self::wpforms_entry_summary( $entry );
 	}
 
+	/**
+	 * Counts the entries of a WPForms form.
+	 *
+	 * @param array<string, mixed> $input Ability input.
+	 * @return array<string, mixed>|WP_Error
+	 */
 	public static function wpforms_count_entries( $input = array() ) {
 		$check = self::require_wpforms_entries();
 		if ( is_wp_error( $check ) ) {
@@ -1754,6 +1911,12 @@ class Forms_Abilities {
 		);
 	}
 
+	/**
+	 * Exports the entries of a WPForms form as CSV.
+	 *
+	 * @param array<string, mixed> $input Ability input.
+	 * @return array<string, mixed>|WP_Error
+	 */
 	public static function wpforms_export_entries_csv( $input = array() ) {
 		$check = self::require_wpforms_entries();
 		if ( is_wp_error( $check ) ) {
@@ -1777,14 +1940,33 @@ class Forms_Abilities {
 		);
 	}
 
+	/**
+	 * Marks a WPForms entry as read.
+	 *
+	 * @param array<string, mixed> $input Ability input.
+	 * @return array<string, mixed>|WP_Error
+	 */
 	public static function wpforms_mark_entry_read( $input = array() ) {
 		return self::wpforms_set_viewed( $input, true );
 	}
 
+	/**
+	 * Marks a WPForms entry as unread.
+	 *
+	 * @param array<string, mixed> $input Ability input.
+	 * @return array<string, mixed>|WP_Error
+	 */
 	public static function wpforms_mark_entry_unread( $input = array() ) {
 		return self::wpforms_set_viewed( $input, false );
 	}
 
+	/**
+	 * Sets the viewed flag on a WPForms entry.
+	 *
+	 * @param array<string, mixed> $input  Ability input.
+	 * @param bool                 $viewed Whether to mark it viewed.
+	 * @return array<string, mixed>|WP_Error
+	 */
 	private static function wpforms_set_viewed( $input, $viewed ) {
 		$check = self::require_wpforms_entries();
 		if ( is_wp_error( $check ) ) {
@@ -1806,6 +1988,12 @@ class Forms_Abilities {
 		);
 	}
 
+	/**
+	 * Moves a WPForms entry to the trash.
+	 *
+	 * @param array<string, mixed> $input Ability input.
+	 * @return array<string, mixed>|WP_Error
+	 */
 	public static function wpforms_trash_entry( $input = array() ) {
 		$check = self::require_wpforms_entries();
 		if ( is_wp_error( $check ) ) {
@@ -1827,6 +2015,12 @@ class Forms_Abilities {
 		);
 	}
 
+	/**
+	 * Restores a trashed WPForms entry.
+	 *
+	 * @param array<string, mixed> $input Ability input.
+	 * @return array<string, mixed>|WP_Error
+	 */
 	public static function wpforms_restore_entry( $input = array() ) {
 		$check = self::require_wpforms_entries();
 		if ( is_wp_error( $check ) ) {
@@ -1848,6 +2042,12 @@ class Forms_Abilities {
 		);
 	}
 
+	/**
+	 * Permanently deletes a WPForms entry.
+	 *
+	 * @param array<string, mixed> $input Ability input.
+	 * @return array<string, mixed>|WP_Error
+	 */
 	public static function wpforms_delete_entry_permanently( $input = array() ) {
 		$check = self::require_wpforms_entries();
 		if ( is_wp_error( $check ) ) {
@@ -1879,8 +2079,14 @@ class Forms_Abilities {
 	 * public API — highest-confidence provider integration in this file.
 	 * Gravity Forms is not installed on the site this was built on, so it
 	 * is still unverified against real running code.
-	 * ==================================================================== */
+	 * ====================================================================
+	 */
 
+	/**
+	 * Registers the Gravity Forms abilities.
+	 *
+	 * @return void
+	 */
 	private static function register_gravityforms_abilities() {
 
 		Naming::register_ability(
@@ -2349,6 +2555,11 @@ class Forms_Abilities {
 		);
 	}
 
+	/**
+	 * Lists all Gravity Forms forms.
+	 *
+	 * @return array<string, mixed>|WP_Error
+	 */
 	public static function gf_list_forms() {
 		$check = self::require_gravityforms();
 		if ( is_wp_error( $check ) ) {
@@ -2371,6 +2582,11 @@ class Forms_Abilities {
 		);
 	}
 
+	/**
+	 * Lists the active Gravity Forms forms.
+	 *
+	 * @return array<string, mixed>|WP_Error
+	 */
 	public static function gf_list_active_forms() {
 		$check = self::require_gravityforms();
 		if ( is_wp_error( $check ) ) {
@@ -2392,6 +2608,12 @@ class Forms_Abilities {
 		);
 	}
 
+	/**
+	 * Gets one Gravity Forms form.
+	 *
+	 * @param array<string, mixed> $input Ability input.
+	 * @return array<string, mixed>|WP_Error
+	 */
 	public static function gf_get_form_by_id( $input = array() ) {
 		$check = self::require_gravityforms();
 		if ( is_wp_error( $check ) ) {
@@ -2417,6 +2639,8 @@ class Forms_Abilities {
 	}
 
 	/**
+	 * Shapes a Gravity Forms form's fields into the ability's field schema.
+	 *
 	 * @param array<string, mixed> $form GFAPI form array.
 	 * @return array<int, array<string, mixed>>
 	 */
@@ -2437,6 +2661,12 @@ class Forms_Abilities {
 		);
 	}
 
+	/**
+	 * Lists the fields of a Gravity Forms form.
+	 *
+	 * @param array<string, mixed> $input Ability input.
+	 * @return array<string, mixed>|WP_Error
+	 */
 	public static function gf_get_form_fields( $input = array() ) {
 		$check = self::require_gravityforms();
 		if ( is_wp_error( $check ) ) {
@@ -2457,6 +2687,12 @@ class Forms_Abilities {
 		);
 	}
 
+	/**
+	 * Gets the settings of a Gravity Forms form.
+	 *
+	 * @param array<string, mixed> $input Ability input.
+	 * @return array<string, mixed>|WP_Error
+	 */
 	public static function gf_get_form_settings( $input = array() ) {
 		$check = self::require_gravityforms();
 		if ( is_wp_error( $check ) ) {
@@ -2483,6 +2719,8 @@ class Forms_Abilities {
 	}
 
 	/**
+	 * Shapes a Gravity Forms entry into the ability's entry schema.
+	 *
 	 * @param array<string, mixed> $entry GFAPI entry array.
 	 * @return array<string, mixed>
 	 */
@@ -2504,6 +2742,12 @@ class Forms_Abilities {
 		);
 	}
 
+	/**
+	 * Lists the entries of a Gravity Forms form, paginated.
+	 *
+	 * @param array<string, mixed> $input Ability input.
+	 * @return array<string, mixed>|WP_Error
+	 */
 	public static function gf_list_entries( $input = array() ) {
 		$check = self::require_gravityforms();
 		if ( is_wp_error( $check ) ) {
@@ -2536,6 +2780,12 @@ class Forms_Abilities {
 		);
 	}
 
+	/**
+	 * Gets one Gravity Forms entry.
+	 *
+	 * @param array<string, mixed> $input Ability input.
+	 * @return array<string, mixed>|WP_Error
+	 */
 	public static function gf_get_entry_by_id( $input = array() ) {
 		$check = self::require_gravityforms();
 		if ( is_wp_error( $check ) ) {
@@ -2553,6 +2803,12 @@ class Forms_Abilities {
 		return self::gf_entry_summary( $entry );
 	}
 
+	/**
+	 * Counts the entries of a Gravity Forms form.
+	 *
+	 * @param array<string, mixed> $input Ability input.
+	 * @return array<string, mixed>|WP_Error
+	 */
 	public static function gf_count_entries( $input = array() ) {
 		$check = self::require_gravityforms();
 		if ( is_wp_error( $check ) ) {
@@ -2574,6 +2830,12 @@ class Forms_Abilities {
 		);
 	}
 
+	/**
+	 * Exports the entries of a Gravity Forms form as CSV.
+	 *
+	 * @param array<string, mixed> $input Ability input.
+	 * @return array<string, mixed>|WP_Error
+	 */
 	public static function gf_export_entries_csv( $input = array() ) {
 		$check = self::require_gravityforms();
 		if ( is_wp_error( $check ) ) {
@@ -2596,6 +2858,12 @@ class Forms_Abilities {
 		);
 	}
 
+	/**
+	 * The entry ID from the input, once Gravity Forms is active and the entry exists.
+	 *
+	 * @param array<string, mixed> $input Ability input.
+	 * @return int|WP_Error
+	 */
 	private static function gf_require_entry( $input ) {
 		$check = self::require_gravityforms();
 		if ( is_wp_error( $check ) ) {
@@ -2610,14 +2878,33 @@ class Forms_Abilities {
 		return $id;
 	}
 
+	/**
+	 * Marks a Gravity Forms entry as read.
+	 *
+	 * @param array<string, mixed> $input Ability input.
+	 * @return array<string, mixed>|WP_Error
+	 */
 	public static function gf_mark_entry_read( $input = array() ) {
 		return self::gf_set_read( $input, true );
 	}
 
+	/**
+	 * Marks a Gravity Forms entry as unread.
+	 *
+	 * @param array<string, mixed> $input Ability input.
+	 * @return array<string, mixed>|WP_Error
+	 */
 	public static function gf_mark_entry_unread( $input = array() ) {
 		return self::gf_set_read( $input, false );
 	}
 
+	/**
+	 * Sets the read flag on a Gravity Forms entry.
+	 *
+	 * @param array<string, mixed> $input Ability input.
+	 * @param bool                 $read  Whether to mark it read.
+	 * @return array<string, mixed>|WP_Error
+	 */
 	private static function gf_set_read( $input, $read ) {
 		$input = is_array( $input ) ? $input : array();
 		$id    = self::gf_require_entry( $input );
@@ -2636,6 +2923,12 @@ class Forms_Abilities {
 		);
 	}
 
+	/**
+	 * Moves a Gravity Forms entry to the trash.
+	 *
+	 * @param array<string, mixed> $input Ability input.
+	 * @return array<string, mixed>|WP_Error
+	 */
 	public static function gf_trash_entry( $input = array() ) {
 		$input = is_array( $input ) ? $input : array();
 		$id    = self::gf_require_entry( $input );
@@ -2654,6 +2947,12 @@ class Forms_Abilities {
 		);
 	}
 
+	/**
+	 * Restores a trashed Gravity Forms entry.
+	 *
+	 * @param array<string, mixed> $input Ability input.
+	 * @return array<string, mixed>|WP_Error
+	 */
 	public static function gf_restore_entry_from_trash( $input = array() ) {
 		$input = is_array( $input ) ? $input : array();
 		$id    = self::gf_require_entry( $input );
@@ -2672,6 +2971,12 @@ class Forms_Abilities {
 		);
 	}
 
+	/**
+	 * Permanently deletes a Gravity Forms entry.
+	 *
+	 * @param array<string, mixed> $input Ability input.
+	 * @return array<string, mixed>|WP_Error
+	 */
 	public static function gf_permanently_delete_entry( $input = array() ) {
 		$input = is_array( $input ) ? $input : array();
 		$id    = self::gf_require_entry( $input );

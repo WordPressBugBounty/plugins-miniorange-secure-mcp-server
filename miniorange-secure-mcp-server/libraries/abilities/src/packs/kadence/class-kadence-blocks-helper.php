@@ -256,12 +256,12 @@ class Kadence_Blocks_Helper {
 			}
 
 			$out[] = array(
-				'block'      => (string) $block['blockName'],
-				'unique_id'  => self::unique_id( $block ),
-				'kadence'    => $is_kadence,
-				'text'       => self::text_excerpt( $block ),
+				'block'       => (string) $block['blockName'],
+				'unique_id'   => self::unique_id( $block ),
+				'kadence'     => $is_kadence,
+				'text'        => self::text_excerpt( $block ),
 				'child_count' => count( $children ),
-				'children'   => $children,
+				'children'    => $children,
 			);
 		}
 
@@ -360,8 +360,8 @@ class Kadence_Blocks_Helper {
 	 * @return string
 	 */
 	public static function replace_text_node( $html, $new_html ) {
-		$html = (string) $html;
-		$open = strpos( $html, '>' );
+		$html  = (string) $html;
+		$open  = strpos( $html, '>' );
 		$close = strrpos( $html, '<' );
 
 		if ( false === $open || false === $close || $close <= $open ) {

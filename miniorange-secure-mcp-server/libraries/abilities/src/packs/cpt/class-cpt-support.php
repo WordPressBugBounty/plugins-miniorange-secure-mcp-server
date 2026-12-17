@@ -407,13 +407,13 @@ class Cpt_Support {
 		$can_edit    = current_user_can( $caps->edit_posts );
 
 		$access = array(
-			'can_create'          => (bool) $can_create,
-			'can_edit'            => (bool) $can_edit,
-			'can_publish'         => (bool) $can_publish,
+			'can_create'            => (bool) $can_create,
+			'can_edit'              => (bool) $can_edit,
+			'can_publish'           => (bool) $can_publish,
 			// WordPress defines delete_others_posts only for a type with map_meta_cap on.
-			'can_delete_others'   => isset( $caps->delete_others_posts ) && current_user_can( $caps->delete_others_posts ),
-			'create_capability'   => (string) $caps->create_posts,
-			'publish_capability'  => (string) $caps->publish_posts,
+			'can_delete_others'     => isset( $caps->delete_others_posts ) && current_user_can( $caps->delete_others_posts ),
+			'create_capability'     => (string) $caps->create_posts,
+			'publish_capability'    => (string) $caps->publish_posts,
 			'uses_own_capabilities' => 'post' !== (string) $type->capability_type,
 		);
 
@@ -706,6 +706,7 @@ class Cpt_Support {
 			$out[] = array(
 				'key'         => $key,
 				'type'        => self::jetengine_storage_type( $field ),
+
 				/*
 				 * False even for a repeater. "Repeatable" here means several postmeta
 				 * rows under one key, which is what the write path acts on; JetEngine
@@ -885,15 +886,15 @@ class Cpt_Support {
 
 		/*
 		 * 'custom-fields' support only controls whether core shows its own Custom
-         * Fields metabox — it's not a storage or permission rule, and neither
-         * update_post_meta() nor field plugins (JetEngine, Pods, Meta Box, CMB2,
-         * Toolset) consult it, since they render their own meta boxes. Refusing
-         * writes just because it's off used to lock those plugins' fields
-         * permanently.
-         *
-         * So we only refuse when no core editor AND nothing else owns the field
-         * (no plugin, no prior stored value) — a write would go somewhere unreadable.
-         * Everything else falls through to the edit_post_meta check below.
+		 * Fields metabox — it's not a storage or permission rule, and neither
+		 * update_post_meta() nor field plugins (JetEngine, Pods, Meta Box, CMB2,
+		 * Toolset) consult it, since they render their own meta boxes. Refusing
+		 * writes just because it's off used to lock those plugins' fields
+		 * permanently.
+		 *
+		 * So we only refuse when no core editor AND nothing else owns the field
+		 * (no plugin, no prior stored value) — a write would go somewhere unreadable.
+		 * Everything else falls through to the edit_post_meta check below.
 		 */
 		if ( ! post_type_supports( $post->post_type, 'custom-fields' ) && ! self::field_has_owner( $post, $key ) ) {
 			return new WP_Error(
@@ -1035,11 +1036,11 @@ class Cpt_Support {
 
 			/*
 			 * These date types cover plugin-defined fields (JetEngine's, today), so a
-             * human-readable value like "20 Aug 2026 at 7pm" gets converted to whatever
-             * format the field actually stores (e.g. a Unix timestamp).
-             *
-             * strtotime()/gmdate() are paired deliberately: WordPress fixes PHP's
-             * timezone to UTC, so parsing and formatting round-trip without drift.
+			 * human-readable value like "20 Aug 2026 at 7pm" gets converted to whatever
+			 * format the field actually stores (e.g. a Unix timestamp).
+			 *
+			 * strtotime()/gmdate() are paired deliberately: WordPress fixes PHP's
+			 * timezone to UTC, so parsing and formatting round-trip without drift.
 			 */
 			case 'timestamp':
 				if ( is_numeric( $value ) ) {

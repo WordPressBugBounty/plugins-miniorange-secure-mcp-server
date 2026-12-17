@@ -65,7 +65,7 @@ class Kadence_Theme_Abilities {
 	}
 
 	/**
-	 * mosmcp/kadence-page-layout-get.
+	 * Registers mosmcp/kadence-page-layout-get.
 	 *
 	 * @return void
 	 */
@@ -97,7 +97,7 @@ class Kadence_Theme_Abilities {
 	}
 
 	/**
-	 * mosmcp/kadence-page-layout-set.
+	 * Registers mosmcp/kadence-page-layout-set.
 	 *
 	 * @return void
 	 */

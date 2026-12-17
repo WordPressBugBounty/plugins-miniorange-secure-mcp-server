@@ -303,12 +303,15 @@ class Orders_Abilities {
 	}
 
 	/*
-	-------------------------------------------------------------------- *
+	 * --------------------------------------------------------------------
 	 * List / Get
-	 * -------------------------------------------------------------------- */
+	 * --------------------------------------------------------------------
+	 */
 
 	/**
-	 * @param array<string, mixed> $order_item_schema
+	 * Registers the mosmcp/list-orders ability.
+	 *
+	 * @param array<string, mixed> $order_item_schema Order item output schema.
 	 * @return void
 	 */
 	private static function register_list( array $order_item_schema ) {
@@ -389,7 +392,9 @@ class Orders_Abilities {
 	}
 
 	/**
-	 * @param array<string, mixed> $input
+	 * Executes the mosmcp/list-orders ability.
+	 *
+	 * @param array<string, mixed> $input Ability input.
 	 * @return array<string, mixed>|WP_Error
 	 */
 	public static function list_orders( $input = array() ) {
@@ -452,7 +457,9 @@ class Orders_Abilities {
 	}
 
 	/**
-	 * @param array<string, mixed> $order_item_schema
+	 * Registers the mosmcp/get-order ability.
+	 *
+	 * @param array<string, mixed> $order_item_schema Order item output schema.
 	 * @return void
 	 */
 	private static function register_get( array $order_item_schema ) {
@@ -491,7 +498,9 @@ class Orders_Abilities {
 	}
 
 	/**
-	 * @param array<string, mixed> $input
+	 * Executes the mosmcp/get-order ability.
+	 *
+	 * @param array<string, mixed> $input Ability input.
 	 * @return array<string, mixed>|WP_Error
 	 */
 	public static function get_order( $input = array() ) {
@@ -516,14 +525,17 @@ class Orders_Abilities {
 	}
 
 	/*
-	-------------------------------------------------------------------- *
+	 * --------------------------------------------------------------------
 	 * Create
-	 * -------------------------------------------------------------------- */
+	 * --------------------------------------------------------------------
+	 */
 
 	/**
-	 * @param array<string, mixed> $order_item_schema
-	 * @param array<string, mixed> $billing_schema
-	 * @param array<string, mixed> $shipping_schema
+	 * Registers the mosmcp/create-order ability.
+	 *
+	 * @param array<string, mixed> $order_item_schema Order item output schema.
+	 * @param array<string, mixed> $billing_schema    Billing address input schema.
+	 * @param array<string, mixed> $shipping_schema   Shipping address input schema.
 	 * @return void
 	 */
 	private static function register_create( array $order_item_schema, array $billing_schema, array $shipping_schema ) {
@@ -657,7 +669,9 @@ class Orders_Abilities {
 	}
 
 	/**
-	 * @param array<string, mixed> $input
+	 * Executes the mosmcp/create-order ability.
+	 *
+	 * @param array<string, mixed> $input Ability input.
 	 * @return array<string, mixed>|WP_Error
 	 */
 	public static function create_order( $input = array() ) {
@@ -733,8 +747,10 @@ class Orders_Abilities {
 	}
 
 	/**
-	 * @param \WC_Order         $order
-	 * @param array<int, mixed> $line_items
+	 * Adds product line items to an order.
+	 *
+	 * @param \WC_Order         $order      Order to update.
+	 * @param array<int, mixed> $line_items Line items from the input.
 	 * @return true|WP_Error
 	 */
 	private static function add_line_items( $order, array $line_items ) {
@@ -759,8 +775,10 @@ class Orders_Abilities {
 	}
 
 	/**
-	 * @param \WC_Order         $order
-	 * @param array<int, mixed> $shipping_lines
+	 * Adds shipping lines to an order.
+	 *
+	 * @param \WC_Order         $order          Order to update.
+	 * @param array<int, mixed> $shipping_lines Shipping lines from the input.
 	 * @return void
 	 */
 	private static function add_shipping_lines( $order, array $shipping_lines ) {
@@ -778,8 +796,10 @@ class Orders_Abilities {
 	}
 
 	/**
-	 * @param \WC_Order         $order
-	 * @param array<int, mixed> $fee_lines
+	 * Adds fee lines to an order.
+	 *
+	 * @param \WC_Order         $order     Order to update.
+	 * @param array<int, mixed> $fee_lines Fee lines from the input.
 	 * @return void
 	 */
 	private static function add_fee_lines( $order, array $fee_lines ) {
@@ -802,8 +822,10 @@ class Orders_Abilities {
 	}
 
 	/**
-	 * @param \WC_Order         $order
-	 * @param array<int, mixed> $coupon_lines
+	 * Applies coupon codes to an order.
+	 *
+	 * @param \WC_Order         $order        Order to update.
+	 * @param array<int, mixed> $coupon_lines Coupon lines from the input.
 	 * @return true|WP_Error
 	 */
 	private static function add_coupon_lines( $order, array $coupon_lines ) {
@@ -823,8 +845,10 @@ class Orders_Abilities {
 	}
 
 	/**
-	 * @param \WC_Order            $order
-	 * @param array<string, mixed> $input
+	 * Applies the note, payment, and transaction fields present in $input to an order.
+	 *
+	 * @param \WC_Order            $order Order to update.
+	 * @param array<string, mixed> $input Ability input.
 	 * @return void
 	 */
 	private static function apply_order_meta_fields( $order, array $input ) {
@@ -843,9 +867,11 @@ class Orders_Abilities {
 	}
 
 	/**
-	 * @param \WC_Order            $order
-	 * @param string               $type 'billing' or 'shipping'.
-	 * @param array<string, mixed> $address
+	 * Applies a billing or shipping address to an order.
+	 *
+	 * @param \WC_Order            $order   Order to update.
+	 * @param string               $type    'billing' or 'shipping'.
+	 * @param array<string, mixed> $address Caller-supplied address fields.
 	 * @return void
 	 */
 	private static function apply_address( $order, $type, array $address ) {
@@ -860,12 +886,15 @@ class Orders_Abilities {
 	}
 
 	/*
-	-------------------------------------------------------------------- *
+	 * --------------------------------------------------------------------
 	 * Update status / generic update
-	 * -------------------------------------------------------------------- */
+	 * --------------------------------------------------------------------
+	 */
 
 	/**
-	 * @param array<string, mixed> $order_item_schema
+	 * Registers the mosmcp/update-order-status ability.
+	 *
+	 * @param array<string, mixed> $order_item_schema Order item output schema.
 	 * @return void
 	 */
 	private static function register_update_status( array $order_item_schema ) {
@@ -913,7 +942,9 @@ class Orders_Abilities {
 	}
 
 	/**
-	 * @param array<string, mixed> $input
+	 * Executes the mosmcp/update-order-status ability.
+	 *
+	 * @param array<string, mixed> $input Ability input.
 	 * @return array<string, mixed>|WP_Error
 	 */
 	public static function update_order_status( $input = array() ) {
@@ -936,7 +967,17 @@ class Orders_Abilities {
 
 		$note = isset( $input['note'] ) ? sanitize_text_field( (string) $input['note'] ) : '';
 
-		$order->update_status( $status, $note, true );
+		// A failed save is caught and logged by WooCommerce, and update_status() still
+		// returns true, so read the order back. A failed save leaves the old status; any
+		// other status counts as saved, since a plugin may move the order on (for example
+		// auto-completing it). Both sides are unprefixed: STATUSES has no "wc-", and
+		// get_status() never returns it.
+		$from    = $order->get_status();
+		$updated = $order->update_status( $status, $note, true );
+		$saved   = false !== $updated ? wc_get_order( $order_id ) : false;
+		if ( ! $saved || ( $from !== $status && $saved->get_status() === $from ) ) {
+			return WooCommerce_Response::error( 'wcab_status_not_saved', __( 'WooCommerce could not save the new status. WooCommerce > Status > Logs has the details.', 'mosmcp-abilities' ) );
+		}
 
 		WooCommerce_Helper::log(
 			'mosmcp/update-order-status',
@@ -957,9 +998,11 @@ class Orders_Abilities {
 	}
 
 	/**
-	 * @param array<string, mixed> $order_item_schema
-	 * @param array<string, mixed> $billing_schema
-	 * @param array<string, mixed> $shipping_schema
+	 * Registers the mosmcp/update-order ability.
+	 *
+	 * @param array<string, mixed> $order_item_schema Order item output schema.
+	 * @param array<string, mixed> $billing_schema    Billing address input schema.
+	 * @param array<string, mixed> $shipping_schema   Shipping address input schema.
 	 * @return void
 	 */
 	private static function register_update( array $order_item_schema, array $billing_schema, array $shipping_schema ) {
@@ -1021,7 +1064,9 @@ class Orders_Abilities {
 	}
 
 	/**
-	 * @param array<string, mixed> $input
+	 * Executes the mosmcp/update-order ability.
+	 *
+	 * @param array<string, mixed> $input Ability input.
 	 * @return array<string, mixed>|WP_Error
 	 */
 	public static function update_order( $input = array() ) {
@@ -1072,11 +1117,14 @@ class Orders_Abilities {
 	}
 
 	/*
-	-------------------------------------------------------------------- *
+	 * --------------------------------------------------------------------
 	 * Notes
-	 * -------------------------------------------------------------------- */
+	 * --------------------------------------------------------------------
+	 */
 
 	/**
+	 * Registers the mosmcp/create-order-note ability.
+	 *
 	 * @return void
 	 */
 	private static function register_create_note() {
@@ -1134,7 +1182,9 @@ class Orders_Abilities {
 	}
 
 	/**
-	 * @param array<string, mixed> $input
+	 * Executes the mosmcp/create-order-note ability.
+	 *
+	 * @param array<string, mixed> $input Ability input.
 	 * @return array<string, mixed>|WP_Error
 	 */
 	public static function create_order_note( $input = array() ) {
@@ -1182,6 +1232,8 @@ class Orders_Abilities {
 	}
 
 	/**
+	 * Registers the mosmcp/list-order-notes ability.
+	 *
 	 * @return void
 	 */
 	private static function register_list_notes() {
@@ -1248,7 +1300,9 @@ class Orders_Abilities {
 	}
 
 	/**
-	 * @param array<string, mixed> $input
+	 * Executes the mosmcp/list-order-notes ability.
+	 *
+	 * @param array<string, mixed> $input Ability input.
 	 * @return array<string, mixed>|WP_Error
 	 */
 	public static function list_order_notes( $input = array() ) {
@@ -1321,11 +1375,14 @@ class Orders_Abilities {
 	}
 
 	/*
-	-------------------------------------------------------------------- *
+	 * --------------------------------------------------------------------
 	 * Delete
-	 * -------------------------------------------------------------------- */
+	 * --------------------------------------------------------------------
+	 */
 
 	/**
+	 * Registers the mosmcp/delete-order ability.
+	 *
 	 * @return void
 	 */
 	private static function register_delete() {
@@ -1379,7 +1436,9 @@ class Orders_Abilities {
 	}
 
 	/**
-	 * @param array<string, mixed> $input
+	 * Executes the mosmcp/delete-order ability.
+	 *
+	 * @param array<string, mixed> $input Ability input.
 	 * @return array<string, mixed>|WP_Error
 	 */
 	public static function delete_order( $input = array() ) {
@@ -1426,11 +1485,14 @@ class Orders_Abilities {
 	}
 
 	/*
-	-------------------------------------------------------------------- *
+	 * --------------------------------------------------------------------
 	 * Refunds
-	 * -------------------------------------------------------------------- */
+	 * --------------------------------------------------------------------
+	 */
 
 	/**
+	 * Registers the mosmcp/list-order-refunds ability.
+	 *
 	 * @return void
 	 */
 	private static function register_list_refunds() {
@@ -1480,7 +1542,9 @@ class Orders_Abilities {
 	}
 
 	/**
-	 * @param array<string, mixed> $input
+	 * Executes the mosmcp/list-order-refunds ability.
+	 *
+	 * @param array<string, mixed> $input Ability input.
 	 * @return array<string, mixed>|WP_Error
 	 */
 	public static function list_order_refunds( $input = array() ) {
@@ -1518,6 +1582,8 @@ class Orders_Abilities {
 	}
 
 	/**
+	 * Registers the mosmcp/create-order-refund ability.
+	 *
 	 * @return void
 	 */
 	private static function register_create_refund() {
@@ -1582,7 +1648,9 @@ class Orders_Abilities {
 	}
 
 	/**
-	 * @param array<string, mixed> $input
+	 * Executes the mosmcp/create-order-refund ability.
+	 *
+	 * @param array<string, mixed> $input Ability input.
 	 * @return array<string, mixed>|WP_Error
 	 */
 	public static function create_order_refund( $input = array() ) {
@@ -1658,6 +1726,8 @@ class Orders_Abilities {
 	}
 
 	/**
+	 * Output schema for one refund returned by list-order-refunds.
+	 *
 	 * @return array<string, mixed>
 	 */
 	private static function refund_detail_schema() {
@@ -1697,7 +1767,9 @@ class Orders_Abilities {
 	}
 
 	/**
-	 * @param \WC_Order_Refund $refund
+	 * Builds the refund shape returned by list-order-refunds.
+	 *
+	 * @param \WC_Order_Refund $refund Refund to describe.
 	 * @return array<string, mixed>
 	 */
 	private static function refund_detail( $refund ) {

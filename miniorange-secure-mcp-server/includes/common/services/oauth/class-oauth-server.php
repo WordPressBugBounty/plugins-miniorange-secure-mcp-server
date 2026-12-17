@@ -651,10 +651,10 @@ class OAuth_Server {
 
 		$guard = '' === $previous_hash ? "(parent_hash IS NULL OR parent_hash = '')" : $wpdb->prepare( 'parent_hash = %s', $previous_hash );
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- One atomic UPDATE is the claim; a cached read would defeat it.
 		$changed = $wpdb->query(
 			$wpdb->prepare(
-				"UPDATE %i SET parent_hash = %s WHERE token_hash = %s AND type = %s AND {$guard}",
+				"UPDATE %i SET parent_hash = %s WHERE token_hash = %s AND type = %s AND {$guard}", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- $guard is a literal or already prepared.
 				Store::table( 'tokens' ),
 				$new_hash,
 				$marker_hash,

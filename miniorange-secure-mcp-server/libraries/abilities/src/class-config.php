@@ -4,7 +4,8 @@
  *
  * The host plugin sets this once via {@see Abilities_Library::init()}. Everything
  * the library needs to adapt to its host (the ability-name prefix, the version
- * surfaced in developer notices, and an optional pack allow-list) lives here.
+ * surfaced in developer notices, an optional pack allow-list, and how many theme
+ * backups are kept) lives here.
  *
  * @package Mosmcp_Abilities_Library
  */
@@ -71,6 +72,15 @@ class Config {
 	private static $packs = null;
 
 	/**
+	 * How many theme backups are kept. Each publish of a theme draft takes one,
+	 * and the oldest beyond this number are deleted. Lowering it deletes no
+	 * backups already kept; the list just stops growing.
+	 *
+	 * @var int
+	 */
+	private static $theme_backups_keep = 5;
+
+	/**
 	 * Applies host configuration. Unknown keys are ignored; missing keys keep
 	 * their defaults.
 	 *
@@ -103,6 +113,10 @@ class Config {
 					esc_html( self::$version )
 				);
 			}
+		}
+		if ( isset( $config['theme_backups_keep'] ) && is_numeric( $config['theme_backups_keep'] ) ) {
+			// Never fewer than one: the publish that just ran may still need its backup to roll back.
+			self::$theme_backups_keep = max( 1, (int) $config['theme_backups_keep'] );
 		}
 	}
 
@@ -140,6 +154,15 @@ class Config {
 	 */
 	public static function text_domain() {
 		return self::$text_domain;
+	}
+
+	/**
+	 * How many theme backups are kept.
+	 *
+	 * @return int
+	 */
+	public static function theme_backups_keep() {
+		return self::$theme_backups_keep;
 	}
 
 	/**

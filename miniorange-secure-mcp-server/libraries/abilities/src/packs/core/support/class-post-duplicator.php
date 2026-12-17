@@ -55,6 +55,7 @@ class Post_Duplicator {
 	 * @var string[]
 	 */
 	const EXCLUDED_META = array(
+
 		/*
 		 * Editor session state. Copying a lock makes WordPress believe someone is
 		 * mid-edit on a post that was created a moment ago.
@@ -159,7 +160,7 @@ class Post_Duplicator {
 	/**
 	 * Post fields copied verbatim from the source.
 	 *
-	 * post_name is deliberately absent: letting WordPress derive a fresh unique
+	 * The post_name field is deliberately absent: letting WordPress derive a fresh unique
 	 * slug avoids colliding with the source.
 	 *
 	 * @var string[]
@@ -294,6 +295,7 @@ class Post_Duplicator {
 			'post_type'   => $source->post_type,
 			'post_status' => $status,
 			'post_title'  => $title,
+
 			/*
 			 * The clone is authored by the connected account, not the source's
 			 * author. Ownership follows creation, and it keeps the clone editable

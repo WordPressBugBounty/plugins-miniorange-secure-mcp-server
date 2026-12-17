@@ -128,12 +128,15 @@ class Customers_Abilities {
 	}
 
 	/*
-	-------------------------------------------------------------------- *
+	 * --------------------------------------------------------------------
 	 * List / Get
-	 * -------------------------------------------------------------------- */
+	 * --------------------------------------------------------------------
+	 */
 
 	/**
-	 * @param array<string, mixed> $customer_item_schema
+	 * Registers the mosmcp/list-customers ability.
+	 *
+	 * @param array<string, mixed> $customer_item_schema Customer item output schema.
 	 * @return void
 	 */
 	private static function register_list( array $customer_item_schema ) {
@@ -202,7 +205,9 @@ class Customers_Abilities {
 	}
 
 	/**
-	 * @param array<string, mixed> $input
+	 * Executes the mosmcp/list-customers ability.
+	 *
+	 * @param array<string, mixed> $input Ability input.
 	 * @return array<string, mixed>
 	 */
 	public static function list_customers( $input = array() ) {
@@ -251,7 +256,9 @@ class Customers_Abilities {
 	}
 
 	/**
-	 * @param array<string, mixed> $customer_item_schema
+	 * Registers the mosmcp/get-customer ability.
+	 *
+	 * @param array<string, mixed> $customer_item_schema Customer item output schema.
 	 * @return void
 	 */
 	private static function register_get( array $customer_item_schema ) {
@@ -290,7 +297,9 @@ class Customers_Abilities {
 	}
 
 	/**
-	 * @param array<string, mixed> $input
+	 * Executes the mosmcp/get-customer ability.
+	 *
+	 * @param array<string, mixed> $input Ability input.
 	 * @return array<string, mixed>|WP_Error
 	 */
 	public static function get_customer( $input = array() ) {
@@ -314,13 +323,16 @@ class Customers_Abilities {
 	}
 
 	/*
-	-------------------------------------------------------------------- *
+	 * --------------------------------------------------------------------
 	 * Create / Update
-	 * -------------------------------------------------------------------- */
+	 * --------------------------------------------------------------------
+	 */
 
 	/**
-	 * @param array<string, mixed> $customer_item_schema
-	 * @param array<string, mixed> $address_schema
+	 * Registers the mosmcp/create-customer ability.
+	 *
+	 * @param array<string, mixed> $customer_item_schema Customer item output schema.
+	 * @param array<string, mixed> $address_schema       Address input schema.
 	 * @return void
 	 */
 	private static function register_create( array $customer_item_schema, array $address_schema ) {
@@ -377,7 +389,9 @@ class Customers_Abilities {
 	}
 
 	/**
-	 * @param array<string, mixed> $input
+	 * Executes the mosmcp/create-customer ability.
+	 *
+	 * @param array<string, mixed> $input Ability input.
 	 * @return array<string, mixed>|WP_Error
 	 */
 	public static function create_customer( $input = array() ) {
@@ -430,8 +444,10 @@ class Customers_Abilities {
 	}
 
 	/**
-	 * @param array<string, mixed> $customer_item_schema
-	 * @param array<string, mixed> $address_schema
+	 * Registers the mosmcp/update-customer ability.
+	 *
+	 * @param array<string, mixed> $customer_item_schema Customer item output schema.
+	 * @param array<string, mixed> $address_schema       Address input schema.
 	 * @return void
 	 */
 	private static function register_update( array $customer_item_schema, array $address_schema ) {
@@ -488,7 +504,9 @@ class Customers_Abilities {
 	}
 
 	/**
-	 * @param array<string, mixed> $input
+	 * Executes the mosmcp/update-customer ability.
+	 *
+	 * @param array<string, mixed> $input Ability input.
 	 * @return array<string, mixed>|WP_Error
 	 */
 	public static function update_customer( $input = array() ) {
@@ -553,9 +571,11 @@ class Customers_Abilities {
 	}
 
 	/**
-	 * @param WC_Customer          $customer
-	 * @param string               $type 'billing' or 'shipping'.
-	 * @param array<string, mixed> $address
+	 * Applies a billing or shipping address to a customer.
+	 *
+	 * @param WC_Customer          $customer Customer to update.
+	 * @param string               $type     'billing' or 'shipping'.
+	 * @param array<string, mixed> $address  Caller-supplied address fields.
 	 * @return void
 	 */
 	private static function apply_customer_address( $customer, $type, array $address ) {
@@ -574,11 +594,14 @@ class Customers_Abilities {
 	}
 
 	/*
-	-------------------------------------------------------------------- *
+	 * --------------------------------------------------------------------
 	 * Delete
-	 * -------------------------------------------------------------------- */
+	 * --------------------------------------------------------------------
+	 */
 
 	/**
+	 * Registers the mosmcp/delete-customer ability.
+	 *
 	 * @return void
 	 */
 	private static function register_delete() {
@@ -631,7 +654,9 @@ class Customers_Abilities {
 	}
 
 	/**
-	 * @param array<string, mixed> $input
+	 * Executes the mosmcp/delete-customer ability.
+	 *
+	 * @param array<string, mixed> $input Ability input.
 	 * @return array<string, mixed>|WP_Error
 	 */
 	public static function delete_customer( $input = array() ) {
@@ -674,11 +699,14 @@ class Customers_Abilities {
 	}
 
 	/*
-	-------------------------------------------------------------------- *
+	 * --------------------------------------------------------------------
 	 * Purchase history
-	 * -------------------------------------------------------------------- */
+	 * --------------------------------------------------------------------
+	 */
 
 	/**
+	 * Registers the mosmcp/get-customer-purchase-history ability.
+	 *
 	 * @return void
 	 */
 	private static function register_purchase_history() {
@@ -752,7 +780,9 @@ class Customers_Abilities {
 	}
 
 	/**
-	 * @param array<string, mixed> $input
+	 * Executes the mosmcp/get-customer-purchase-history ability.
+	 *
+	 * @param array<string, mixed> $input Ability input.
 	 * @return array<string, mixed>|WP_Error
 	 */
 	public static function get_customer_purchase_history( $input = array() ) {
@@ -813,11 +843,14 @@ class Customers_Abilities {
 	}
 
 	/*
-	-------------------------------------------------------------------- *
+	 * --------------------------------------------------------------------
 	 * Segmentation
-	 * -------------------------------------------------------------------- */
+	 * --------------------------------------------------------------------
+	 */
 
 	/**
+	 * Registers the mosmcp/list-customer-segment ability.
+	 *
 	 * @return void
 	 */
 	private static function register_segment() {
@@ -909,7 +942,9 @@ class Customers_Abilities {
 	}
 
 	/**
-	 * @param array<string, mixed> $input
+	 * Executes the mosmcp/list-customer-segment ability.
+	 *
+	 * @param array<string, mixed> $input Ability input.
 	 * @return array<string, mixed>|WP_Error
 	 */
 	public static function list_customer_segment( $input = array() ) {

@@ -114,6 +114,8 @@ class Site_Overview_Provider {
 		'jetpack'                     => array( 'Jetpack', 'suite' ),
 		'code-snippets'               => array( 'Code Snippets', 'code' ),
 		'insert-headers-and-footers'  => array( 'WPCode', 'code' ),
+		'adrotate'                    => array( 'AdRotate', 'ads' ),
+		'adrotate-pro'                => array( 'AdRotate Pro', 'ads' ),
 	);
 
 	/**

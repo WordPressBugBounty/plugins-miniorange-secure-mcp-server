@@ -105,7 +105,7 @@ class Posts_Pack extends Ability_Pack {
 			'mosmcp/post-create-draft',
 			array(
 				'label'         => __( 'Create Draft', 'mosmcp-abilities' ),
-				'description'   => __( 'Creates a new post as a draft, authored by the current user. The post is not published.', 'mosmcp-abilities' ),
+				'description'   => __( 'Creates a new post as a draft, authored by the current user unless an author is given. The post is not published.', 'mosmcp-abilities' ),
 				'category'      => self::CATEGORY,
 				'capability'    => 'edit_posts',
 				'annotations'   => self::annotations( false, false, false, false ),
@@ -116,6 +116,7 @@ class Posts_Pack extends Ability_Pack {
 						'content' => Schema::str( __( 'Optional content/body of the new draft.', 'mosmcp-abilities' ) . ' ' . Html_Policy::rule_summary() . ' ' . Schema::block_content_hint(), array( 'default' => '' ) ),
 						'excerpt' => Schema::str( __( 'Optional excerpt for the new draft.', 'mosmcp-abilities' ), array( 'default' => '' ) ),
 						'slug'    => Schema::str( __( 'New URL slug. Omit to leave the address unchanged. Reduced to a URL-safe form, and a suffix is added if it is already taken.', 'mosmcp-abilities' ) ),
+						'author'  => Schema::author_input(),
 					),
 					array( 'title' )
 				),
@@ -126,6 +127,7 @@ class Posts_Pack extends Ability_Pack {
 						'status'    => Schema::str(),
 						'slug'      => Schema::str( __( 'The URL slug as stored, which may differ from a requested one.', 'mosmcp-abilities' ) ),
 						'edit_url'  => Schema::str(),
+						'author_id' => Schema::author_id_output(),
 						'view_url'  => Schema::str(),
 						'post_type' => Schema::str(),
 						'warnings'  => Schema::warnings( __( 'Notes about the save, such as attributes that could not be kept or content that WordPress changed while saving.', 'mosmcp-abilities' ) ),
@@ -241,7 +243,7 @@ class Posts_Pack extends Ability_Pack {
 			'mosmcp/post-update',
 			array(
 				'label'            => __( 'Update Post', 'mosmcp-abilities' ),
-				'description'      => __( 'Edits the title, content and/or excerpt of any post the current user has permission to edit, including posts written by other authors. Does not change the post status. If the post is built with Elementor, what visitors read comes from the Elementor layout rather than from this content, so change the text on the Elementor elements instead. This replaces a whole field with the text you supply. To change only part of the text, use mosmcp/content-replace-in-post instead: it is far cheaper on a long page and cannot lose formatting, shortcodes or block markup the way rewriting the whole field can.', 'mosmcp-abilities' ),
+				'description'      => __( 'Edits the title, content, excerpt and/or author of any post the current user has permission to edit, including posts written by other authors. Does not change the post status. If the post is built with Elementor, what visitors read comes from the Elementor layout rather than from this content, so change the text on the Elementor elements instead. This replaces a whole field with the text you supply. To change only part of the text, use mosmcp/content-replace-in-post instead: it is far cheaper on a long page and cannot lose formatting, shortcodes or block markup the way rewriting the whole field can.', 'mosmcp-abilities' ),
 				'category'         => self::CATEGORY,
 				'capability'       => 'edit_post',
 				'cap_args'         => self::id_args(),
@@ -255,6 +257,7 @@ class Posts_Pack extends Ability_Pack {
 						'content' => Schema::str( __( 'New content. Omit to keep the current content.', 'mosmcp-abilities' ) . ' ' . Html_Policy::rule_summary() . ' ' . Schema::block_content_hint() ),
 						'excerpt' => Schema::str( __( 'New excerpt. Omit to keep the current excerpt; pass an empty string to clear it.', 'mosmcp-abilities' ) ),
 						'slug'    => Schema::str( __( 'New URL slug. Omit to leave the address unchanged. Reduced to a URL-safe form, and a suffix is added if it is already taken.', 'mosmcp-abilities' ) ),
+						'author'  => Schema::author_input( true ),
 					),
 					array( 'id' )
 				),
@@ -1294,7 +1297,7 @@ class Posts_Pack extends Ability_Pack {
 	 * Requires the post type's create capability in addition to edit_post on the
 	 * source (permission_extra).
 	 *
-	 * wp_insert_post enforces no capabilities of its own, so without this a user
+	 * Since wp_insert_post enforces no capabilities of its own, without this a user
 	 * who may edit a post could create new ones they have no right to.
 	 *
 	 * @return callable

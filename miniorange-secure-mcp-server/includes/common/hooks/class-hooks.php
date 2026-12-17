@@ -25,6 +25,7 @@ use MoSMCP\Common\Services\Diagnostics\Connectivity_Checker;
 use MoSMCP\Common\Services\Discovery\Discovery;
 use MoSMCP\Common\Services\Http\No_Cache;
 use MoSMCP\Common\Services\Http\Output_Guard;
+use MoSMCP\Common\Services\Logging\Audit_Logger;
 use MoSMCP\Common\Services\Logging\Debug_Logger;
 use MoSMCP\Common\Services\OAuth\Account_Revocation;
 use MoSMCP\Common\Services\OAuth\OAuth_Server;
@@ -83,6 +84,10 @@ class Hooks {
 
 		// Abilities that write through rest_do_request() honor the REST bridge write switches too.
 		add_filter( 'mosmcp_pre_rest_write', array( Rest_Bridge::class, 'refuse_ability_write' ), 10, 3 );
+
+		// A direct upload's file arrives outside any tool call: log it against the AI app that opened it.
+		add_filter( 'mosmcp_direct_upload_context', array( Audit_Logger::class, 'upload_context' ) );
+		add_action( 'mosmcp_direct_upload_received', array( Audit_Logger::class, 'record_direct_upload' ) );
 
 		// Daily retention cleanup for the audit and debug logs.
 		add_action( Audit_Store::CRON_HOOK, array( Audit_Store::class, 'purge' ) );
@@ -311,7 +316,8 @@ class Hooks {
 	 * OAuth/MCP endpoints, so a site-wide "REST requires auth" block can't stop the
 	 * OAuth handshake. Those endpoints enforce their own authentication. The public
 	 * health probe is included because the gateway checks it before it links a site:
-	 * without it, such a block stops the site being linked at all.
+	 * without it, such a block stops the site being linked at all. So is the direct
+	 * upload endpoint, which its one-time upload token authorizes.
 	 *
 	 * @param \WP_Error|null|true $result The current authentication result.
 	 * @return \WP_Error|null|true
@@ -336,8 +342,10 @@ class Hooks {
 		}
 
 		$prefix = '/' . MOSMCP_REST_NAMESPACE;
+		$route  = untrailingslashit( $route );
 		// The whole route only: a substring would also match another plugin's route that contains it.
-		if ( in_array( untrailingslashit( $route ), array( $prefix . '/mcp', $prefix . '/token', $prefix . '/register', $prefix . '/health' ), true ) ) {
+		if ( in_array( $route, array( $prefix . '/mcp', $prefix . '/token', $prefix . '/register', $prefix . '/health' ), true )
+			|| 1 === preg_match( '#^' . preg_quote( $prefix, '#' ) . '/uploads/[a-z0-9]{12}$#', $route ) ) {
 			return null; // Clear the block; our own permission_callback decides.
 		}
 

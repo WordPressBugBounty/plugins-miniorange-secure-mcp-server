@@ -128,7 +128,7 @@ class Plan_Registry {
 					return array() === array_diff( $manifest['requires'], array_keys( $selected ) );
 				}
 			);
-		} while ( count( $selected ) !== $count );
+		} while ( count( $selected ) !== $count ); // phpcs:ignore Squiz.PHP.DisallowSizeFunctionsInLoops.Found -- The body shrinks $selected; the loop runs until its size stops changing.
 
 		uasort(
 			$selected,

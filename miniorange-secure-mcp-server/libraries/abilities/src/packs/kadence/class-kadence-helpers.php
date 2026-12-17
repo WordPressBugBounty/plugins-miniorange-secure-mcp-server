@@ -76,7 +76,7 @@ class Kadence_Helpers {
 	 * governed door, so abilities are never exposed on the public REST surface, and
 	 * every ability carries its explicit MCP annotation hints.
 	 *
-	 * @param string              $key         Ability key without namespace, e.g. 'page-read'.
+	 * @param string               $key         Ability key without namespace, e.g. 'page-read'.
 	 * @param array<string, mixed> $args        Ability registration args (label, description, schemas, callbacks).
 	 * @param array<string, bool>  $annotations The four MCP hints from {@see self::ann()}.
 	 * @return void
@@ -107,15 +107,15 @@ class Kadence_Helpers {
 	/**
 	 * Builds the four MCP annotation hints.
 	 *
-	 * @param bool $readonly    Read-only hint.
+	 * @param bool $read_only   Read-only hint.
 	 * @param bool $destructive Destructive hint.
 	 * @param bool $idempotent  Idempotent hint.
 	 * @param bool $open_world  Open-world hint (touches publicly rendered output).
 	 * @return array<string, bool>
 	 */
-	public static function ann( $readonly, $destructive, $idempotent, $open_world ) {
+	public static function ann( $read_only, $destructive, $idempotent, $open_world ) {
 		return array(
-			'readonly'    => (bool) $readonly,
+			'readonly'    => (bool) $read_only,
 			'destructive' => (bool) $destructive,
 			'idempotent'  => (bool) $idempotent,
 			'open_world'  => (bool) $open_world,

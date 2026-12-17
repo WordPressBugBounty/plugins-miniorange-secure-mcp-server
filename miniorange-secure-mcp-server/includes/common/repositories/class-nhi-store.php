@@ -124,13 +124,19 @@ class NHI_Store {
 	/**
 	 * Inserts a new NHI and its per-role grants.
 	 *
-	 * @param array{name:string, role_ability_map?:array<string,string[]>, role_route_map?:array<string,string[]>} $data NHI fields.
+	 * @param array{name:string, uuid?:string, is_enabled?:bool, role_ability_map?:array<string,string[]>, role_route_map?:array<string,string[]>} $data NHI fields.
 	 * @return array{id:int,uuid:string}|false Inserted id + uuid, or false on failure.
 	 */
 	public static function create( array $data ) {
 		global $wpdb;
 
-		$uuid = wp_generate_uuid4();
+		// Import may preserve the source uuid so merge can match agents across sites.
+		$uuid = isset( $data['uuid'] ) ? sanitize_text_field( (string) $data['uuid'] ) : '';
+		if ( '' === $uuid || ! wp_is_uuid( $uuid ) ) {
+			$uuid = wp_generate_uuid4();
+		}
+
+		$enabled = array_key_exists( 'is_enabled', $data ) ? ( $data['is_enabled'] ? 1 : 0 ) : 1;
 
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 		$ok = $wpdb->insert(
@@ -138,7 +144,7 @@ class NHI_Store {
 			array(
 				'uuid'       => $uuid,
 				'name'       => isset( $data['name'] ) ? (string) $data['name'] : '',
-				'is_enabled' => 1,
+				'is_enabled' => $enabled,
 				'created'    => time(),
 			)
 		);
@@ -205,14 +211,15 @@ class NHI_Store {
 
 	/**
 	 * Updates an NHI. Recognized keys: name, is_enabled (entity columns) and
-	 * role_ability_map / role_route_map, each of which replaces the NHI's grants of
-	 * that type wholesale while leaving the other type untouched.
+	 * role_ability_map / role_route_map. Replace mode clears all grants of that type
+	 * then writes the map; merge mode only rewrites roles present in the map.
 	 *
-	 * @param int                  $id   The NHI id.
-	 * @param array<string, mixed> $data Fields to update.
+	 * @param int                  $id         The NHI id.
+	 * @param array<string, mixed> $data       Fields to update.
+	 * @param string               $grant_mode `replace` or `merge` for grant maps.
 	 * @return bool True on success.
 	 */
-	public static function update( $id, array $data ) {
+	public static function update( $id, array $data, $grant_mode = 'replace' ) {
 		global $wpdb;
 
 		$columns = array();
@@ -242,13 +249,23 @@ class NHI_Store {
 			}
 		}
 
+		$merge_grants = 'merge' === $grant_mode;
+
 		if ( array_key_exists( 'role_ability_map', $data ) && is_array( $data['role_ability_map'] ) ) {
 			// Evaluated first so the grants are always written, whatever the column update did.
-			$ok = self::replace_grants( (int) $id, $data['role_ability_map'] ) && $ok;
+			if ( $merge_grants ) {
+				$ok = self::merge_grants( (int) $id, $data['role_ability_map'] ) && $ok;
+			} else {
+				$ok = self::replace_grants( (int) $id, $data['role_ability_map'] ) && $ok;
+			}
 		}
 
 		if ( array_key_exists( 'role_route_map', $data ) && is_array( $data['role_route_map'] ) ) {
-			$ok = self::replace_grants( (int) $id, $data['role_route_map'], self::RESOURCE_TYPE_REST_ROUTE ) && $ok;
+			if ( $merge_grants ) {
+				$ok = self::merge_grants( (int) $id, $data['role_route_map'], self::RESOURCE_TYPE_REST_ROUTE ) && $ok;
+			} else {
+				$ok = self::replace_grants( (int) $id, $data['role_route_map'], self::RESOURCE_TYPE_REST_ROUTE ) && $ok;
+			}
 		}
 
 		return $ok;
@@ -902,6 +919,90 @@ class NHI_Store {
 	}
 
 	/**
+	 * Lowercase trim of a display name for import/export matching.
+	 *
+	 * @param string $name Agent display name.
+	 * @return string Empty when the name is blank after trim.
+	 */
+	public static function normalize_agent_name_for_match( $name ) {
+		$name = trim( sanitize_text_field( (string) $name ) );
+		if ( '' === $name ) {
+			return '';
+		}
+
+		return strtolower( $name );
+	}
+
+	/**
+	 * Agents on this site whose display name normalizes to the same key.
+	 *
+	 * @param string $name Display name from file or UI.
+	 * @return list<array{id:int,uuid:string,name:string}>
+	 */
+	public static function find_agents_by_normalized_name( $name ) {
+		$key = self::normalize_agent_name_for_match( $name );
+		if ( '' === $key ) {
+			return array();
+		}
+
+		$out = array();
+		foreach ( self::list_all() as $nhi ) {
+			if ( ! is_array( $nhi ) ) {
+				continue;
+			}
+			$display = isset( $nhi['name'] ) ? (string) $nhi['name'] : '';
+			if ( self::normalize_agent_name_for_match( $display ) !== $key ) {
+				continue;
+			}
+			$uuid = isset( $nhi['uuid'] ) ? (string) $nhi['uuid'] : '';
+			$id   = '' !== $uuid ? self::find_id_by_uuid( $uuid ) : null;
+			if ( null === $id ) {
+				continue;
+			}
+			$out[] = array(
+				'id'   => (int) $id,
+				'uuid' => $uuid,
+				'name' => $display,
+			);
+		}
+
+		return $out;
+	}
+
+	/**
+	 * Normalized names that appear on more than one agent (case-insensitive).
+	 *
+	 * @return list<string> Display name from the first agent in each duplicate group.
+	 */
+	public static function duplicate_display_names_on_site() {
+		$by_key = array();
+		foreach ( self::list_all() as $nhi ) {
+			if ( ! is_array( $nhi ) ) {
+				continue;
+			}
+			$display = isset( $nhi['name'] ) ? (string) $nhi['name'] : '';
+			$key     = self::normalize_agent_name_for_match( $display );
+			if ( '' === $key ) {
+				continue;
+			}
+			if ( ! isset( $by_key[ $key ] ) ) {
+				$by_key[ $key ] = array();
+			}
+			$by_key[ $key ][] = $display;
+		}
+
+		$dups = array();
+		foreach ( $by_key as $rows ) {
+			if ( count( $rows ) < 2 ) {
+				continue;
+			}
+			$dups[] = (string) $rows[0];
+		}
+
+		return $dups;
+	}
+
+	/**
 	 * Internal id for a public UUID (server-side only — never expose the id), or null.
 	 *
 	 * @param string $uuid The public UUID.
@@ -937,9 +1038,9 @@ class NHI_Store {
 			$created[ $row['role'] . "\n" . $row['resource'] ] = (int) $row['created'];
 		}
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 		// Scoped to one resource type so saving an ability policy leaves the NHI's REST
 		// route grants (and any future grant type) untouched.
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- The plugin's own grants table; no WordPress API writes it.
 		$cleared = $wpdb->delete(
 			self::grants_table(),
 			array(
@@ -1008,6 +1109,54 @@ class NHI_Store {
 				'roles'  => array_keys( $map ),
 			)
 		);
+
+		return true;
+	}
+
+	/**
+	 * Adds grants from $map without removing existing ones (union merge per role).
+	 *
+	 * @param int                     $nhi_id        The NHI id.
+	 * @param array<string, string[]> $map           Role slug => list of resource identifiers.
+	 * @param string                  $resource_type A RESOURCE_TYPE_* constant.
+	 * @return bool True when each incoming grant was written or already present.
+	 */
+	private static function merge_grants( $nhi_id, array $map, $resource_type = self::RESOURCE_TYPE_ABILITY ) {
+		global $wpdb;
+
+		if ( empty( $map ) ) {
+			return true;
+		}
+
+		$attempted = 0;
+		$failed    = 0;
+		foreach ( $map as $role => $abilities ) {
+			if ( ! is_array( $abilities ) ) {
+				continue;
+			}
+
+			foreach ( $abilities as $ability ) {
+				++$attempted;
+				if ( ! self::add_grant( (int) $nhi_id, (string) $role, (string) $ability, $resource_type ) ) {
+					++$failed;
+				}
+			}
+		}
+
+		if ( $failed > 0 ) {
+			Debug_Logger::error(
+				Debug_Logger::CHANNEL_NHI,
+				'One or more grants could not be written during merge.',
+				array(
+					'nhi_id'    => (int) $nhi_id,
+					'attempted' => $attempted,
+					'failed'    => $failed,
+					'error'     => $wpdb->last_error,
+				)
+			);
+
+			return false;
+		}
 
 		return true;
 	}

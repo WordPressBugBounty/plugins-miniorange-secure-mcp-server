@@ -139,7 +139,7 @@ class Consent_View {
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="robots" content="noindex,nofollow" />
 <title><?php esc_html_e( 'Authorize access', 'miniorange-secure-mcp-server' ); ?></title>
-<?php wp_print_styles( array( 'mosmcp-consent' ) ); ?>
+		<?php wp_print_styles( array( 'mosmcp-consent' ) ); ?>
 </head>
 <body>
 <main class="mosmcp-card" role="main" aria-labelledby="mosmcp-title">

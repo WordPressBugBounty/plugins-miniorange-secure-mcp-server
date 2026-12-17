@@ -26,7 +26,9 @@ use WP_REST_Response;
 class Deactivation_Controller extends Abstract_Contact_Controller {
 
 	/**
-	 * @param WP_REST_Request $request
+	 * Forwards deactivation feedback to the notification API.
+	 *
+	 * @param WP_REST_Request $request Request with reason, comments and contact_ok.
 	 * @return WP_REST_Response|WP_Error
 	 */
 	public static function submit( WP_REST_Request $request ) {

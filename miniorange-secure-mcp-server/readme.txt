@@ -2,13 +2,13 @@
 Contributors: cyberlord92
 Tags: mcp-server, mcp, chatgpt, claude, wordpress mcp
 Requires at least: 6.9
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.5.13
+Stable tag: 1.6.0
 License: Expat
 License URI: https://plugins.miniorange.com/mit-license
 
-Secure WordPress MCP server: connect Claude, ChatGPT, Cursor & AI agents to 772 MCP tools for WooCommerce, SEO, page builders, approvals & Undo.
+Secure WordPress MCP server: connect Claude, ChatGPT, Cursor & AI agents to 820 MCP tools for WooCommerce, SEO, page builders, approvals & Undo.
 
 == Description ==
 
@@ -16,7 +16,7 @@ Secure WordPress MCP server: connect Claude, ChatGPT, Cursor & AI agents to 772 
 
 **<a href="https://plugins.miniorange.com/mcp-server-ai-policy-enforcement-wordpress" target="_blank">WordPress MCP server </a>** built for security: miniOrange Secure MCP Server connects Claude, ChatGPT, Gemini, Cursor, Claude Code and any MCP client to your site through the Model Context Protocol (MCP). Each team member connects their own AI agent, limited to their WordPress role. Every tool call is checked, logged and reversible.
 
-It is the WordPress MCP server built for teams and agencies: 772 MCP tools for WordPress and 45+ popular plugins (518 free, 254 Pro), OAuth 2.1 with PKCE, role-based access, human approval, data loss prevention (DLP) and a full audit log. Connect Claude to WordPress or connect ChatGPT to WordPress in about 2 minutes.
+It is the WordPress MCP server built for teams and agencies: 820 MCP tools for WordPress and 45+ popular plugins (531 free, 289 Pro), OAuth 2.1 with PKCE, role-based access, human approval, data loss prevention (DLP) and a full audit log. Connect Claude to WordPress or connect ChatGPT to WordPress in about 2 minutes.
 
 Ask your AI agent to write and publish blog posts, edit Elementor and Kadence layouts block by block, manage custom post types and ACF fields, update WooCommerce products, edit Yoast SEO and Rank Math fields, moderate comments, manage users and handle form entries. You decide which tools each AI agent can use.
 
@@ -32,7 +32,7 @@ Without guardrails, an AI agent connected to WordPress can do anything its accou
 == Key features of the secure WordPress MCP server ==
 
 * **Every user connects their own AI** – each person uses their own ChatGPT or Claude, limited to the tools you allow their role.
-* **518 MCP tools in 36 categories** – WordPress core, the block editor, menus and widgets, WooCommerce, Yoast SEO, Rank Math, Advanced Custom Fields, Elementor, Kadence, Contact Form 7, WPForms, Gravity Forms, Fluent Forms, Wordfence, UpdraftPlus and more.
+* **531 MCP tools in 36 categories** – WordPress core, the block editor, menus and widgets, WooCommerce, Yoast SEO, Rank Math, Advanced Custom Fields, Elementor, Kadence, Contact Form 7, WPForms, Gravity Forms, Fluent Forms, Wordfence, UpdraftPlus and more.
 * **Role-based MCP adapter** – abilities that other plugins register appear in the Agent Registry, ready to grant per role.
 * **Block-by-block page editing** – AI changes one heading, paragraph or button and leaves the rest of the page exactly as it was.
 * **Changes show straight away** – page caches are cleared automatically after every AI change, and drafts can be shared with an expiring preview link.
@@ -91,11 +91,11 @@ The Secure MCP Server plugin follows the open Model Context Protocol standard, s
 Your MCP server endpoint:
 **https://gateway.miniorange.ai/v2/mcp**
 
-= What your WordPress AI agent can do: 772 MCP tools =
+= What your WordPress AI agent can do: 820 MCP tools =
 
 Tools for a plugin appear only while that plugin is active.
 
-**Free – 518 tools (every plan)**
+**Free – 531 abilities (every plan)**
 
 * **Posts (31) and Pages (25)** – create, update, duplicate, publish, schedule, unpublish, trash, restore and delete; set status, templates, featured images, categories and tags.
 * **Categories (11), Tags (10) and Custom Content (19)** – create, rename and delete terms; create and update custom post type items and custom fields.
@@ -106,19 +106,19 @@ Tools for a plugin appear only while that plugin is active.
 * **Site Administration (73)** – update site settings, activate and update plugins, check site health, clear caches, run cron events, manage menus, widgets, preview links and REST API routes.
 * **Theme Editing (41)** – edit block templates, global styles, patterns, theme files and custom CSS in a draft, then preview, publish or restore a backup.
 * **Page Builders (30)** – Elementor (12) and Kadence (18): read and write layouts, edit element content and styling, insert rows, columns and blocks.
-* **WooCommerce (41)** – create, update and delete products, orders, customers and coupons; change order status, add notes, issue refunds; sales and top-seller reports.
+* **WooCommerce (54)** – create, update and delete products, product variations, orders, customers and coupons; change order status, add notes, issue refunds; read shipping zones, tax rates and payment gateways; sales and top-seller reports.
 * **SEO (17)** – Yoast SEO (14): update SEO titles, meta descriptions, focus keywords, canonicals, robots, schema and social cards. Rank Math (1) and read-only SEO data (2).
 * **Advanced Custom Fields (25)** – create field groups; get, update and bulk update fields, repeaters, flexible content and options pages.
 * **Forms & Leads (54)** – Contact Form 7 (with Flamingo), WPForms, Gravity Forms (40) and Fluent Forms (14): list, read, export as CSV and manage entries and notifications.
 * **Security & Backups (29)** – Wordfence (17): check protection, run scans and resolve findings, review attacks, traffic and failed logins, block or unblock IPs, and audit 2FA. UpdraftPlus (12): see backup history, start, cancel or delete backups, back up before a risky change, follow progress and logs, and change the schedule. Administrators only.
 
-**Pro – 254 more tools (Pro and Business plans)**
+**Pro – 289 more abilities (Pro and Business plans)**
 
 * **Page Builders (75)** – Elementor Pro (16) popups, Theme Builder and global styles; Divi (9), Divi 5 (13), WPBakery (7), Beaver Builder (7), Bricks (8), Oxygen (5), Breakdance (5) and Avada (5) layouts and elements.
 * **Custom Fields (17)** – ACF PRO (7), Meta Box (6), JetEngine (4).
 * **SEO & Performance (27)** – Rank Math Pro (8), All in One SEO (5), SEOPress (5), Yoast SEO Premium (5): redirects, schema, focus keywords, social meta. WP Rocket (4): clear and preload cache.
 * **Multilingual (16)** – WPML (7), Polylang (5), TranslatePress (4): create translations, set languages, update strings.
-* **E-commerce & Subscriptions (36)** – Easy Digital Downloads (7), WooCommerce Bookings (7), WooCommerce Subscriptions (9), Subscriptions for WooCommerce by WP Swings (7), WooCommerce Memberships (6).
+* **E-commerce & Subscriptions (47)** – WooCommerce (11): bulk price, stock, product, variation and order-status updates, variation generation, shipping zones, tax rates and payment gateways; Easy Digital Downloads (7), WooCommerce Bookings (7), WooCommerce Subscriptions (9), Subscriptions for WooCommerce by WP Swings (7), WooCommerce Memberships (6).
 * **Memberships (11)** – MemberPress (6), Paid Memberships Pro (5).
 * **Learning / LMS (26)** – LearnDash (9), LifterLMS (5), Tutor LMS (12): create courses, lessons and quizzes, enroll students, track progress.
 * **Events (10)** – The Events Calendar (5), Events Calendar Pro (1), Event Tickets (4).
@@ -126,6 +126,8 @@ Tools for a plugin appear only while that plugin is active.
 * **Email Marketing & CRM (11)** – FluentCRM (7), MailPoet (4).
 * **Real Estate (8)** – Houzez properties, agents and listing media.
 * **Media (4)** – find media used nowhere on the site and delete it, resize large images and set alt text in bulk.
+* **Advertising (17)** – AdRotate and AdRotate Pro (17): create and schedule adverts, manage groups and read statistics.
+* **Code Snippets (7)** – WPCode (7): read and write snippets, switch them on and off with your approval, and restore earlier versions.
 
 Example prompts:
 
@@ -215,7 +217,7 @@ Theme and code edits happen in a draft copy first, with a backup and rollback. Y
 
 = Does it work with WooCommerce? =
 
-Yes. 41 free WooCommerce tools cover products, stock, prices, orders, customers and coupons.
+Yes. 54 free WooCommerce abilities cover products and variations, stock, prices, orders, customers, coupons, shipping, tax and payment gateways.
 
 = Can I connect multiple AI clients? =
 
@@ -242,6 +244,14 @@ Check the audit log to see exactly what changed, then restore from the revision,
 7. WordPress MCP Server Your AI Access page showing permitted tools and connection details
 
 == Changelog ==
+
+= 1.6.0 =
+* Added 13 WooCommerce abilities: create, update and delete product variations, and read shipping zones and classes, tax classes and rates, payment gateways and an order's payment details.
+* Added Import / Export: move your Secure MCP Server setup to another site, or keep a backup before big changes. You review every change before it is applied and can undo the last import. Passwords, client secrets, access tokens and your license key are never written to the file.
+* Added an author option to the post, page and custom post type abilities.
+* Improved how abilities from other plugins are shown to AI apps.
+* Improved theme draft checks.
+* Minor bug fixes.
 
 = 1.5.13 =
 * AI apps are now signed out when a person's password changes, unless whoever changes it chooses to keep them connected, or when their account is removed. They connect again by approving access once more.
@@ -486,6 +496,9 @@ Fixed: Object-level abilities no longer show false capability conflicts in the r
 * Initial release: read-only viewer for abilities registered through the WordPress Abilities API.
 
 == Upgrade Notice ==
+
+= 1.6.0 =
+Adds 13 WooCommerce abilities and Import / Export of your setup. Improves theme draft checks. Minor bug fixes.
 
 = 1.5.13 =
 Signs AI apps out when a person's password changes, with an option to keep them connected, and shows which roles can use abilities from WordPress and other plugins in the role matrix. Minor bug fixes.

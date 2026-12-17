@@ -345,6 +345,27 @@ class Preview_Links {
 			);
 		}
 
+		/*
+		 * A preview link makes unpublished content publicly viewable without signing
+		 * in, which is the editorial gate publish_posts exists to guard. Checking only
+		 * edit_post (the ability's own gate) would let a contributor publish a draft
+		 * that still needs an editor's approval, so the publish capability is required
+		 * here as well. Uses the post type's own mapped capability so pages and custom
+		 * post types are covered too.
+		 */
+		if ( ! current_user_can( $type->cap->publish_posts ) ) {
+			return Site_Support::error(
+				'mosmcp_preview_requires_publish',
+				sprintf(
+					/* translators: %s: capability name. */
+					__( 'A preview link makes unpublished content public, so it requires the "%s" capability. Content from a contributor whose drafts need an editor\'s approval cannot be shared this way.', 'mosmcp-abilities' ),
+					(string) $type->cap->publish_posts
+				),
+				Site_Support::CAUSE_CAPABILITY,
+				false
+			);
+		}
+
 		if ( 'publish' === $post->post_status ) {
 			return Site_Support::error(
 				'mosmcp_preview_already_published',

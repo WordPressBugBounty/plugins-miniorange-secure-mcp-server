@@ -318,8 +318,7 @@ class Migration {
 			);
 
 			if ( ! $inserted ) {
-				// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
-				error_log( sprintf( 'MoSMCP: failed to migrate legacy OAuth client "%s" to an NHI: %s', $name, $wpdb->last_error ) ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.runtime_configuration_error_log
+				error_log( sprintf( 'MoSMCP: failed to migrate legacy OAuth client "%s" to an NHI: %s', $name, $wpdb->last_error ) ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- A failed one-time migration must reach the server log.
 			}
 		}
 	}
@@ -575,7 +574,7 @@ class Migration {
 	 */
 	public static function maybe_upgrade() {
 		$stored = get_option( self::DB_VERSION_OPTION );
-		if ( $stored !== MOSMCP_VERSION ) {
+		if ( MOSMCP_VERSION !== $stored ) {
 			if ( false !== $stored && version_compare( (string) $stored, MOSMCP_VERSION, '<' ) ) {
 				// Flag the upgrade so the app shows an in-registry migration notice.
 				update_option( self::MIGRATED_VERSION_OPTION, MOSMCP_VERSION, false );
